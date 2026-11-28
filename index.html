@@ -1,0 +1,4529 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KiemTraBaiCu_GoiNgauNhien</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-grad-1: #0f172a;
+      --bg-grad-2: #1e1b4b;
+      --bg-grad-3: #312e81;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at 15% 15%, #3b267d 0%, #16143a 48%, #0b1120 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.45);
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .tab-btn {
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.35);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #fbbf24 0%, #f97316 50%, #ec4899 100%);
+      box-shadow: 0 10px 25px rgba(249, 115, 22, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(236, 72, 153, 0.5);
+      filter: brightness(1.06);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      filter: grayscale(0.3);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes boxWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-6deg) scale(1.05); }
+      40% { transform: rotate(6deg) scale(1.07); }
+      60% { transform: rotate(-5deg) scale(1.05); }
+      80% { transform: rotate(4deg) scale(1.03); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.65); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .gift-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .gift-card:hover:not(.opened):not(.disabled) {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 14px 28px rgba(250, 204, 21, 0.28);
+    }
+    .gift-wiggle {
+      animation: boxWiggle 0.45s ease-in-out infinite;
+    }
+    .modal-pop {
+      animation: popIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.36);
+    }
+    .stage-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+    }
+    @media (max-width: 1023px) {
+      .stage-canvas-wrap {
+        height: 420px;
+        min-height: 360px;
+      }
+    }
+    body.present-full {
+      overflow: hidden;
+    }
+    body.present-full #appShell {
+      max-width: 100% !important;
+      padding: 8px 12px !important;
+      height: 100vh !important;
+    }
+    body.present-full #rightDock {
+      display: none !important;
+    }
+    body.present-full #stageCol {
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 18px;
+    }
+    body.present-full #exitPresentBtn {
+      display: inline-flex !important;
+    }
+    .star-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 12% 24%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(2px 2px at 38% 12%, rgba(253,224,71,0.4), transparent),
+        radial-gradient(1.5px 1.5px at 66% 18%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(2px 2px at 84% 34%, rgba(244,114,182,0.4), transparent),
+        radial-gradient(1.5px 1.5px at 22% 76%, rgba(56,189,248,0.4), transparent),
+        radial-gradient(2px 2px at 74% 82%, rgba(255,255,255,0.35), transparent);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-500 selection:text-white">
+  <div class="star-bg"></div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Welcome / Login & Register Screen (Shown on Entry) -->
+  <div id="welcomeLoginScreen" class="fixed inset-0 z-40 flex items-center justify-center p-4 overflow-y-auto" style="background: radial-gradient(circle at 18% 18%, #3b267d 0%, #16143a 52%, #0b1120 100%);">
+    <div class="modal-pop glass-panel max-w-md w-full rounded-3xl p-6 border border-white/20 relative overflow-hidden my-auto">
+      <div class="absolute -top-24 -right-24 w-56 h-56 bg-amber-400/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-56 h-56 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col gap-4">
+        <!-- Brand Header -->
+        <div class="text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-pink-500 flex items-center justify-center shadow-lg shadow-orange-500/35 mb-3">
+            <i data-lucide="sparkles" class="w-8 h-8 text-white"></i>
+          </div>
+          <h1 class="text-2xl font-black tracking-tight text-white">
+            Kiểm Tra Bài Cũ <span class="text-amber-300">Siêu Vui</span>
+          </h1>
+          <p class="text-xs text-slate-300 mt-1">Đăng nhập hoặc tạo tài khoản để lưu riêng danh sách lớp của bạn</p>
+        </div>
+
+        <!-- Mode Switcher: Đăng nhập / Tạo tài khoản -->
+        <div class="grid grid-cols-2 gap-1.5 bg-slate-900/70 p-1 rounded-xl border border-white/10">
+          <button type="button" data-welcometab="login" class="welcome-tab active py-2 rounded-lg text-xs font-extrabold bg-indigo-500 text-white transition">
+            🔑 Đăng nhập
+          </button>
+          <button type="button" data-welcometab="register" class="welcome-tab py-2 rounded-lg text-xs font-extrabold text-slate-300 hover:text-white transition">
+            ✨ Tạo tài khoản
+          </button>
+        </div>
+
+        <!-- Form Fields -->
+        <form id="welcomeAuthForm" class="flex flex-col gap-2.5">
+          <div id="welcomeDisplayNameWrap" class="hidden flex-col gap-1">
+            <label for="welcomeDisplayNameInput" class="text-[11px] font-bold text-slate-300">Họ tên hiển thị (VD: Cô Lan, Thầy Nam)</label>
+            <input id="welcomeDisplayNameInput" type="text" placeholder="Nhập tên hiển thị của thầy/cô..." class="w-full bg-slate-950/75 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="welcomeUserIdInput" class="text-[11px] font-bold text-slate-300">Tên đăng nhập (viết liền không dấu)</label>
+            <input id="welcomeUserIdInput" type="text" required placeholder="VD: thaytruong, colan..." class="w-full bg-slate-950/75 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="welcomePinInput" class="text-[11px] font-bold text-slate-300">Mật khẩu / Mã PIN</label>
+            <input id="welcomePinInput" type="password" maxlength="32" required placeholder="Nhập mật khẩu hoặc mã PIN..." class="w-full bg-slate-950/75 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+          </div>
+
+          <p id="welcomeErrorMsg" class="hidden text-xs font-semibold text-rose-300 bg-rose-500/15 border border-rose-400/30 rounded-xl px-3 py-2"></p>
+
+          <button id="welcomeSubmitBtn" type="submit" class="btn-primary w-full py-3 rounded-2xl text-sm font-extrabold text-white flex items-center justify-center gap-2 mt-1">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span id="welcomeSubmitLabel">ĐĂNG NHẬP & VÀO LỚP</span>
+          </button>
+        </form>
+
+        <!-- Quick Saved Profiles -->
+        <div id="welcomeQuickProfilesWrap" class="flex flex-col gap-1.5 pt-1 border-t border-white/10">
+          <p class="text-[11px] font-bold text-slate-400">Chọn nhanh tài khoản đã lưu trên máy:</p>
+          <div id="welcomeQuickProfiles" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Clean User Footer -->
+        <p class="text-center text-[11px] text-slate-400">
+          Danh sách lớp và lịch sử gọi tên được tự động lưu riêng theo từng tài khoản.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="appShell" class="relative z-10 w-full max-w-[1680px] mx-auto p-2.5 sm:p-3.5 flex flex-col lg:flex-row gap-3 lg:h-screen lg:overflow-hidden">
+    <!-- LEFT: Maximized Interactive Game Stage -->
+    <section id="stageCol" class="flex-1 min-w-0 glass-panel rounded-3xl p-3.5 sm:p-4 flex flex-col gap-3 lg:h-full">
+      <!-- Stage Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2">
+          <span id="stageBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-400/30">
+            🎡 Vòng Quay Kỳ Diệu
+          </span>
+          <span id="poolCountBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-400/15 text-emerald-200 border border-emerald-400/25">
+            Còn 20 / 20 học sinh
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="shufflePoolBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-slate-100 transition">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5 text-sky-300"></i>
+            <span>Xáo trộn</span>
+          </button>
+          <button id="resetCalledBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-slate-100 transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span>Gọi lại từ đầu</span>
+          </button>
+          <button id="exitPresentBtn" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/30 hover:bg-rose-500/45 border border-rose-400/40 text-xs font-bold text-rose-100 transition">
+            <i data-lucide="minimize-2" class="w-3.5 h-3.5"></i>
+            <span>Thoát chiếu lớn</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage Display Area (Fills Remaining Height) -->
+      <div id="stageFrame" class="relative flex-1 min-h-0 rounded-2xl bg-slate-950/60 border border-white/10 overflow-hidden shadow-inner flex flex-col">
+        <!-- Canvas Stage (Wheel, Duck, Rocket, Melon) -->
+        <div id="canvasStageWrap" class="stage-canvas-wrap flex-1">
+          <canvas id="gameCanvas" class="w-full h-full block"></canvas>
+
+          <!-- On-Screen Farmer D-Pad Controls (Melon Game Only) -->
+          <div id="melonControlsOverlay" class="hidden absolute bottom-3 left-3 z-10 flex items-end gap-2.5 select-none">
+            <div class="bg-slate-950/75 backdrop-blur-md border border-white/20 rounded-2xl p-2 grid grid-cols-3 gap-1.5 shadow-xl">
+              <div></div>
+              <button type="button" data-dir="up" aria-label="Đi lên" class="melon-dpad w-10 h-10 rounded-xl bg-white/15 hover:bg-amber-400/35 active:bg-amber-400 active:text-slate-950 text-white flex items-center justify-center transition">
+                <i data-lucide="chevron-up" class="w-5 h-5"></i>
+              </button>
+              <div></div>
+              <button type="button" data-dir="left" aria-label="Đi trái" class="melon-dpad w-10 h-10 rounded-xl bg-white/15 hover:bg-amber-400/35 active:bg-amber-400 active:text-slate-950 text-white flex items-center justify-center transition">
+                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+              </button>
+              <button type="button" data-dir="down" aria-label="Đi xuống" class="melon-dpad w-10 h-10 rounded-xl bg-white/15 hover:bg-amber-400/35 active:bg-amber-400 active:text-slate-950 text-white flex items-center justify-center transition">
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+              </button>
+              <button type="button" data-dir="right" aria-label="Đi phải" class="melon-dpad w-10 h-10 rounded-xl bg-white/15 hover:bg-amber-400/35 active:bg-amber-400 active:text-slate-950 text-white flex items-center justify-center transition">
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+              </button>
+            </div>
+            <button type="button" id="melonPickBtn" class="px-4 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-xs sm:text-sm shadow-xl border border-emerald-200/60 flex items-center gap-1.5 transition">
+              <span>🍉</span>
+              <span>HÁI QUẢ NÀY</span>
+            </button>
+          </div>
+
+          <!-- On-Screen Claw Machine Controls (Claw Game Only) -->
+          <div id="clawControlsOverlay" class="hidden absolute bottom-3 left-3 z-10 flex items-center gap-2 select-none">
+            <div class="bg-slate-950/75 backdrop-blur-md border border-white/20 rounded-2xl p-1.5 flex items-center gap-1.5 shadow-xl">
+              <button type="button" data-clawdir="left" aria-label="Càng sang trái" class="claw-dpad w-11 h-11 rounded-xl bg-white/15 hover:bg-pink-400/35 active:bg-pink-400 active:text-slate-950 text-white flex items-center justify-center transition">
+                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+              </button>
+              <button type="button" data-clawdir="right" aria-label="Càng sang phải" class="claw-dpad w-11 h-11 rounded-xl bg-white/15 hover:bg-pink-400/35 active:bg-pink-400 active:text-slate-950 text-white flex items-center justify-center transition">
+                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+              </button>
+            </div>
+            <button type="button" id="clawDropBtn" class="px-4 py-3 rounded-2xl bg-pink-500 hover:bg-pink-400 active:scale-95 text-white font-extrabold text-xs sm:text-sm shadow-xl border border-pink-200/60 flex items-center gap-1.5 transition">
+              <span>🧸</span>
+              <span>THẢ CÀNG GẮP</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mystery Gift Box Stage -->
+        <div id="giftStageWrap" class="hidden flex-1 h-full p-4 sm:p-6 flex flex-col justify-between gap-4 bg-gradient-to-b from-indigo-950/70 via-purple-950/60 to-slate-950/80 overflow-y-auto custom-scroll">
+          <div class="text-center">
+            <p class="text-sm sm:text-base font-bold text-amber-200">Chọn một hộp quà bất kỳ hoặc bấm "Mở Hộp Ngẫu Nhiên" bên dưới!</p>
+            <p class="text-xs text-slate-300 mt-0.5">Mỗi hộp quà ẩn giấu một gương mặt may mắn lên bảng hôm nay</p>
+          </div>
+          <div id="giftGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 my-auto">
+          </div>
+          <div class="text-center text-xs text-slate-400">
+            Hiển thị tối đa 12 hộp quà bí ẩn mỗi lượt — bấm "Xáo trộn" để đổi vị trí
+          </div>
+        </div>
+
+        <!-- Empty Pool Overlay -->
+        <div id="emptyPoolOverlay" class="hidden absolute inset-0 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-20">
+          <div class="text-5xl mb-3">🎉</div>
+          <h3 class="text-xl font-extrabold text-amber-300">Cả lớp đã được gọi hết!</h3>
+          <p class="text-sm text-slate-300 mt-1 max-w-md">Tất cả học sinh trong danh sách đã hoàn thành lượt kiểm tra bài cũ. Bấm nút bên dưới để bắt đầu vòng mới.</p>
+          <button id="emptyResetBtn" class="mt-4 btn-primary px-5 py-2.5 rounded-xl font-bold text-white text-sm flex items-center gap-2">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Đặt lại danh sách lớp</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage Action Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2 text-xs text-slate-300">
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">
+            <kbd class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[11px] text-amber-200">Space</kbd>
+            <span>Bắt đầu nhanh</span>
+          </span>
+          <span id="stageHint" class="hidden sm:inline text-slate-400">Âm thanh sống động khi bật loa lớp học</span>
+        </div>
+
+        <button id="playActionBtn" class="btn-primary px-7 py-3 rounded-2xl text-base sm:text-lg font-extrabold text-white flex items-center gap-2.5 ml-auto">
+          <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+          <span id="playActionLabel">QUAY NGAY!</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- RIGHT VERTICAL DOCK: Title, Quick Tools, Game Switcher & Class Sidebar -->
+    <aside id="rightDock" class="w-full lg:w-[345px] xl:w-[370px] shrink-0 glass-panel rounded-3xl p-3.5 flex flex-col gap-3 lg:h-full lg:overflow-hidden">
+      <!-- Vertical Header & Title + Multi-User Account Button -->
+      <header id="mainHeader" class="flex flex-col gap-2 pb-2.5 border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-pink-500 flex items-center justify-center shadow-lg shadow-orange-500/30 shrink-0">
+            <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight truncate">
+              Kiểm Tra Bài Cũ <span class="text-amber-300">Siêu Vui</span>
+            </h1>
+            <p class="text-[11px] text-slate-300 truncate">Nhiều người dùng • Tự lưu dữ liệu lớp</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="openAccountModalBtn" type="button" class="flex-1 min-w-0 flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900/70 hover:bg-slate-800/90 border border-white/15 transition text-left">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-indigo-500/40 border border-indigo-300/40 flex items-center justify-center text-xs shrink-0">👤</span>
+              <div class="min-w-0">
+                <p id="currentUserNameLabel" class="text-xs font-bold text-white truncate">Thầy Trường (thaytruong)</p>
+                <p id="cloudSyncStatusLabel" class="text-[10px] text-emerald-300 truncate">Tự động lưu theo tài khoản</p>
+              </div>
+            </div>
+            <i data-lucide="cloud" class="w-4 h-4 text-sky-300 shrink-0"></i>
+          </button>
+          <button id="openAdminPanelBtn" type="button" title="Quản trị ẩn/hiện trò chơi & Sheet" class="hidden p-2.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/45 text-amber-200 transition shrink-0">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </button>
+          <button id="logoutBtn" type="button" title="Đăng xuất / Đổi tài khoản" class="p-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/30 text-rose-200 transition shrink-0">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Quick Controls Row: Class + Sound + Fullscreen -->
+      <div class="flex flex-col gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 bg-slate-900/65 border border-white/15 rounded-xl px-2.5 py-1.5">
+          <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-300 shrink-0"></i>
+          <select id="classSelect" class="flex-1 bg-transparent text-xs sm:text-sm font-semibold text-white focus:outline-none cursor-pointer min-w-0">
+          </select>
+          <button id="addClassBtn" title="Thêm lớp mới" class="p-1 rounded-lg hover:bg-white/10 text-emerald-300 transition shrink-0">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="soundToggleBtn" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-900/65 hover:bg-slate-800/80 border border-white/15 text-xs font-semibold transition">
+            <i data-lucide="volume-2" class="w-4 h-4 text-emerald-400"></i>
+            <span>Âm thanh: Bật</span>
+          </button>
+          <button id="presentModeBtn" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-indigo-500/30 hover:bg-indigo-500/45 border border-indigo-400/35 text-xs font-bold text-indigo-100 transition">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+            <span>Chiếu lớn</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Vertical Game Mode Switcher (2x2 compact grid) -->
+      <nav id="mainNav" class="grid grid-cols-2 gap-1.5 bg-slate-900/50 p-1.5 rounded-2xl border border-white/10 shrink-0" aria-label="Chọn trò chơi">
+        <button data-game="wheel" class="tab-btn active flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold border border-transparent text-slate-200 hover:bg-white/10">
+          <span>🎡</span>
+          <span class="truncate">Vòng Quay</span>
+        </button>
+        <button data-game="duck" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold border border-transparent text-slate-200 hover:bg-white/10">
+          <span>🦆</span>
+          <span class="truncate">Đua Vịt</span>
+        </button>
+        <button data-game="rocket" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold border border-transparent text-slate-200 hover:bg-white/10">
+          <span>🚀</span>
+          <span class="truncate">Tên Lửa</span>
+        </button>
+        <button data-game="gift" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold border border-transparent text-slate-200 hover:bg-white/10">
+          <span>🎁</span>
+          <span class="truncate">Hộp Quà</span>
+        </button>
+        <button data-game="melon" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold border border-transparent text-slate-200 hover:bg-white/10">
+          <span>🍉</span>
+          <span class="truncate">Hái Dưa</span>
+        </button>
+        <button data-game="claw" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold border border-transparent text-slate-200 hover:bg-white/10">
+          <span>🧸</span>
+          <span class="truncate">Gắp Thú</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Tabs -->
+      <div class="grid grid-cols-3 gap-1 bg-slate-900/60 p-1 rounded-xl border border-white/10 shrink-0">
+        <button data-side="students" class="side-tab active py-1.5 rounded-lg text-xs font-bold bg-indigo-500 text-white transition">
+          Học sinh (<span id="sideCountStudents">20</span>)
+        </button>
+        <button data-side="history" class="side-tab py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+          Đã gọi (<span id="sideCountHistory">0</span>)
+        </button>
+        <button data-side="settings" class="side-tab py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+          Cài đặt
+        </button>
+      </div>
+
+      <!-- Panel 1: Students List -->
+      <div id="sidePanelStudents" class="flex-1 min-h-0 flex flex-col gap-2">
+        <div class="flex gap-1.5 shrink-0">
+          <input id="quickAddInput" type="text" placeholder="Nhập tên học sinh mới..." class="flex-1 min-w-0 bg-slate-900/70 border border-white/15 rounded-xl px-3 py-1.5 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+          <button id="quickAddBtn" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition flex items-center gap-1 shrink-0">
+            <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+            <span>Thêm</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-1.5 shrink-0">
+          <button id="openBulkModalBtn" class="flex-1 flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-[11px] font-semibold text-amber-200 transition">
+            <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
+            <span>Dán danh sách</span>
+          </button>
+          <label class="flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-[11px] font-semibold text-sky-200 transition cursor-pointer">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>.txt/.csv</span>
+            <input id="importFileInput" type="file" accept=".txt,.csv" class="hidden">
+          </label>
+        </div>
+
+        <div id="studentListEl" class="custom-scroll flex-1 min-h-[180px] overflow-y-auto flex flex-col gap-1.5 pr-1">
+        </div>
+      </div>
+
+      <!-- Panel 2: History -->
+      <div id="sidePanelHistory" class="hidden flex-1 min-h-0 flex-col gap-2">
+        <div class="flex items-center justify-between gap-2 shrink-0">
+          <span class="text-xs text-slate-300 font-medium">Lịch sử đã gọi</span>
+          <div class="flex items-center gap-1.5">
+            <button id="exportCsvBtn" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 text-xs font-semibold transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Xuất CSV</span>
+            </button>
+            <button id="clearHistoryBtn" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-200 text-xs font-semibold transition">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>Xóa</span>
+            </button>
+          </div>
+        </div>
+        <div id="historyListEl" class="custom-scroll flex-1 min-h-[180px] overflow-y-auto flex flex-col gap-2 pr-1">
+        </div>
+      </div>
+
+      <!-- Panel 3: Settings -->
+      <div id="sidePanelSettings" class="hidden flex-1 min-h-0 overflow-y-auto custom-scroll flex-col gap-2.5 pr-1">
+        <div class="glass-card rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-white">Không gọi trùng lặp</p>
+            <p class="text-[11px] text-slate-400">Ẩn bạn đã chọn bỏ khỏi vòng</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input id="noRepeatToggle" type="checkbox" checked class="sr-only peer">
+            <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div>
+          </label>
+        </div>
+
+        <div class="glass-card rounded-2xl p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-white">Đồng hồ trả lời bài cũ</p>
+            <span class="text-xs text-amber-300 font-semibold" id="timerSettingLabel">60 giây</span>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button data-timer="0" class="timer-opt py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-300 hover:bg-white/15">Tắt</button>
+            <button data-timer="30" class="timer-opt py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-300 hover:bg-white/15">30s</button>
+            <button data-timer="60" class="timer-opt active py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">60s</button>
+            <button data-timer="90" class="timer-opt py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-300 hover:bg-white/15">90s</button>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-3 flex flex-col gap-2">
+          <p class="text-xs font-bold text-white">Quản lý lớp hiện tại</p>
+          <div class="flex gap-2">
+            <button id="renameClassBtn" class="flex-1 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition">Đổi tên lớp</button>
+            <button id="deleteClassBtn" class="flex-1 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/30 text-xs font-semibold text-rose-200 transition">Xóa lớp này</button>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-3 flex flex-col gap-1.5">
+          <p class="text-xs font-bold text-white">Thẻ cổ vũ / thử thách vui</p>
+          <label class="inline-flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+            <input id="showPromptToggle" type="checkbox" checked class="rounded accent-amber-400 w-4 h-4">
+            <span>Hiện lời chúc khi học sinh lên bảng</span>
+          </label>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Winner Celebration Modal -->
+  <div id="winnerModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="modal-pop glass-panel max-w-lg w-full rounded-3xl p-6 border border-amber-300/40 relative overflow-hidden">
+      <div class="absolute -top-20 -right-20 w-52 h-52 bg-amber-400/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 -left-20 w-52 h-52 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold mb-3">
+          <span>🏆</span>
+          <span>XIN CHÚC MỪNG HỌC SINH LÊN BẢNG</span>
+        </div>
+
+        <h2 id="winnerNameText" class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-pink-300 py-1 leading-tight">
+          Nguyễn Minh Anh
+        </h2>
+
+        <p id="winnerFunPrompt" class="text-sm text-indigo-200 mt-2 bg-indigo-500/20 border border-indigo-400/25 rounded-xl px-3.5 py-2">
+          ✨ Cả lớp vỗ tay cổ vũ bạn nào! Tự tin trả lời thật tốt nhé!
+        </p>
+
+        <!-- Countdown Timer Box -->
+        <div id="winnerTimerBox" class="mt-4 flex items-center justify-center gap-3 bg-slate-900/70 border border-white/10 rounded-2xl p-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="timer" class="w-5 h-5 text-amber-300"></i>
+            <span id="winnerTimerDisplay" class="text-2xl font-black font-mono text-white">01:00</span>
+          </div>
+          <button id="timerStartPauseBtn" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
+            Bắt đầu đếm
+          </button>
+          <button id="timerResetBtn" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-semibold text-xs transition">
+            Đặt lại
+          </button>
+        </div>
+
+        <!-- Choice Notice -->
+        <p class="mt-4 text-xs text-slate-300">Chọn cách xử lý học sinh vừa quay để tiếp tục lượt mới:</p>
+
+        <!-- Modal Actions -->
+        <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="winnerKeepBtn" class="px-4 py-3 rounded-xl bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/45 text-xs sm:text-sm font-extrabold text-sky-100 transition flex items-center justify-center gap-2">
+            <i data-lucide="repeat" class="w-4 h-4 text-sky-300"></i>
+            <span>Giữ lại bạn này & Quay tiếp</span>
+          </button>
+          <button id="winnerRemoveBtn" class="btn-primary px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-white flex items-center justify-center gap-2">
+            <i data-lucide="user-minus" class="w-4 h-4"></i>
+            <span>Bỏ bạn này & Quay tiếp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulk Paste Modal -->
+  <div id="bulkModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="modal-pop glass-panel max-w-lg w-full rounded-3xl p-5 border border-white/20">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+          <i data-lucide="clipboard-list" class="w-5 h-5 text-amber-300"></i>
+          <span>Nhập danh sách học sinh</span>
+        </h3>
+        <button id="closeBulkModalBtn" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-300 mb-2">Dán danh sách từ Word/Excel vào ô dưới đây (mỗi dòng 1 học sinh). Số thứ tự ở đầu dòng sẽ tự động được làm sạch nếu muốn.</p>
+      <textarea id="bulkTextarea" rows="9" placeholder="Nguyễn Minh Anh&#10;Trần Gia Bảo&#10;Lê Thảo Vy&#10;..." class="w-full bg-slate-950/75 border border-white/15 rounded-2xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 custom-scroll"></textarea>
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+          <input id="bulkReplaceToggle" type="checkbox" checked class="accent-amber-400 rounded w-4 h-4">
+          <span>Thay thế danh sách hiện tại</span>
+        </label>
+        <div class="flex items-center gap-2">
+          <button id="cancelBulkBtn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-slate-200">Hủy</button>
+          <button id="saveBulkBtn" class="btn-primary px-5 py-2 rounded-xl text-xs font-extrabold text-white">Lưu danh sách</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simple Prompt Modal (Add/Rename Class) -->
+  <div id="textInputModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="modal-pop glass-panel max-w-sm w-full rounded-3xl p-5 border border-white/20">
+      <h3 id="textInputModalTitle" class="text-base font-extrabold text-white mb-2">Thêm lớp mới</h3>
+      <input id="textInputModalField" type="text" placeholder="Ví dụ: Lớp 11A4" class="w-full bg-slate-950/75 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+      <div class="mt-4 flex justify-end gap-2">
+        <button id="textInputCancelBtn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-slate-200">Hủy</button>
+        <button id="textInputConfirmBtn" class="btn-primary px-5 py-2 rounded-xl text-xs font-extrabold text-white">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean Multi-User Account Modal (Normal Users) -->
+  <div id="accountModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="modal-pop glass-panel max-w-md w-full rounded-3xl p-5 border border-white/20 max-h-[90vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+          <i data-lucide="users" class="w-5 h-5 text-amber-300"></i>
+          <span>Quản lý tài khoản</span>
+        </h3>
+        <button id="closeAccountModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="accPanelUsers" class="flex flex-col gap-3">
+        <div class="glass-card rounded-2xl p-3.5 flex flex-col gap-2.5">
+          <p class="text-xs font-bold text-amber-200">Đăng nhập hoặc tạo tài khoản mới</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="loginUserIdInput" type="text" placeholder="Tên đăng nhập (VD: cohoa)" class="bg-slate-950/75 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+            <input id="loginDisplayNameInput" type="text" placeholder="Tên hiển thị (VD: Cô Hoa)" class="bg-slate-950/75 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+          </div>
+          <div class="flex gap-2">
+            <input id="loginPinInput" type="password" maxlength="32" placeholder="Mật khẩu / Mã PIN" class="flex-1 bg-slate-950/75 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+            <button id="loginSubmitBtn" type="button" class="btn-primary px-4 py-2 rounded-xl text-xs font-extrabold text-white shrink-0">
+              Đăng nhập / Tạo
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <p class="text-xs font-bold text-slate-300">Tài khoản đã lưu trên máy:</p>
+          <div id="savedUsersList" class="flex flex-col gap-1.5 max-h-44 overflow-y-auto custom-scroll pr-1">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Control Center Modal (Only Accessible by admin / kiemtrabaicu) -->
+  <div id="adminPanelModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="modal-pop glass-panel max-w-xl w-full rounded-3xl p-5 border border-amber-400/35 max-h-[90vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base sm:text-lg font-extrabold text-amber-300 flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+          <span>Bảng Quản Trị Admin — Phân Quyền Trò Chơi</span>
+        </h3>
+        <button id="closeAdminPanelBtn" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-900/60 p-1 rounded-xl border border-white/10 mb-4">
+        <button type="button" data-admintab="perms" class="admin-tab active py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition">
+          🎮 Ẩn / Hiện trò chơi theo tài khoản
+        </button>
+        <button type="button" data-admintab="sheet" class="admin-tab py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+          ☁️ Kết nối Google Sheet
+        </button>
+      </div>
+
+      <!-- Admin Tab 1: Per-Account Game & Feature Permissions -->
+      <div id="adminPanelPerms" class="flex flex-col gap-3">
+        <div class="glass-card rounded-2xl p-3.5 flex flex-col gap-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="adminTargetUserSelect" class="text-xs font-bold text-white">Chọn tài khoản cần cấp quyền:</label>
+            <div class="flex items-center gap-1.5">
+              <input id="adminAddTargetUserInput" type="text" placeholder="Thêm mã TK (VD: colan)" class="w-36 bg-slate-950/80 border border-white/15 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-amber-400">
+              <button id="adminAddTargetUserBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">+ Thêm</button>
+            </div>
+          </div>
+          <select id="adminTargetUserSelect" class="w-full bg-slate-950/80 border border-white/15 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-amber-200 focus:outline-none focus:border-amber-400">
+          </select>
+        </div>
+
+        <div class="glass-card rounded-2xl p-3.5 flex flex-col gap-2.5">
+          <p class="text-xs font-bold text-amber-200">Chọn các trò chơi được phép hiển thị:</p>
+          <div id="adminGamesCheckList" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-3.5 flex flex-col gap-2">
+          <p class="text-xs font-bold text-sky-200">Chức năng bổ trợ được phép dùng:</p>
+          <div id="adminFeaturesCheckList" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button id="adminEnableAllBtn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-slate-200 transition">
+            Bật tất cả trò
+          </button>
+          <button id="adminSavePermsBtn" type="button" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-extrabold text-white">
+            💾 Lưu phân quyền & Đồng bộ Sheet
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Tab 2: Owner Google Sheet Cloud Sync -->
+      <div id="adminPanelSheet" class="hidden flex-col gap-3">
+        <div class="glass-card rounded-2xl p-3.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-emerald-300">Bảng tính Google Sheet lưu dữ liệu</span>
+            <a href="https://docs.google.com/spreadsheets/d/1q6SIOob6AvC-rKJ3qTqnuk38Cz4luiJsK77IizrqU0A/edit" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-sky-300 hover:underline flex items-center gap-1">
+              <span>Mở Google Sheet</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+          <input id="cloudUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-slate-950/80 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
+          <div class="flex flex-wrap items-center gap-2 mt-1">
+            <button id="saveCloudUrlBtn" type="button" class="btn-primary px-4 py-2 rounded-xl text-xs font-extrabold text-white">
+              Lưu & Đồng bộ ngay
+            </button>
+            <button id="pullCloudNowBtn" type="button" class="px-3 py-2 rounded-xl bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/40 text-xs font-bold text-sky-100 transition">
+              Tải từ Sheet về
+            </button>
+            <button id="copyAppsScriptBtn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-amber-200 transition ml-auto">
+              📋 Sao chép mã Apps Script
+            </button>
+          </div>
+          <p id="cloudDiagText" class="text-[11px] text-slate-400 mt-1"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== AUDIO SYNTHESIZER (WEB AUDIO API) ====================
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function tick(pitch = 680) {
+        const c = ensureCtx();
+        if (!c) return;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(pitch, c.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(180, c.currentTime + 0.045);
+        gain.gain.setValueAtTime(0.14, c.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.05);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start();
+        osc.stop(c.currentTime + 0.055);
+      }
+
+      function quack() {
+        const c = ensureCtx();
+        if (!c) return;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(420, c.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(240, c.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.08, c.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.13);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start();
+        osc.stop(c.currentTime + 0.14);
+      }
+
+      function rocketBoost() {
+        const c = ensureCtx();
+        if (!c) return;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(140, c.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(520, c.currentTime + 0.35);
+        gain.gain.setValueAtTime(0.12, c.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.38);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start();
+        osc.stop(c.currentTime + 0.4);
+      }
+
+      function fanfare() {
+        const c = ensureCtx();
+        if (!c) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'triangle';
+          const start = c.currentTime + i * 0.095;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.18, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.42);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(start);
+          osc.stop(start + 0.45);
+        });
+      }
+
+      function alarm() {
+        const c = ensureCtx();
+        if (!c) return;
+        [0, 0.22, 0.44].forEach(offset => {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'square';
+          const start = c.currentTime + offset;
+          osc.frequency.setValueAtTime(880, start);
+          gain.gain.setValueAtTime(0.1, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.16);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(start);
+          osc.stop(start + 0.17);
+        });
+      }
+
+      function knock() {
+        const c = ensureCtx();
+        if (!c) return;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(240, c.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(95, c.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.18, c.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start();
+        osc.stop(c.currentTime + 0.095);
+      }
+
+      function slip() {
+        const c = ensureCtx();
+        if (!c) return;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(520, c.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(140, c.currentTime + 0.28);
+        gain.gain.setValueAtTime(0.11, c.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.3);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start();
+        osc.stop(c.currentTime + 0.31);
+      }
+
+      return {
+        setEnabled(v) { enabled = v; },
+        isEnabled() { return enabled; },
+        tick, quack, rocketBoost, fanfare, alarm, knock, slip
+      };
+    })();
+
+    // ==================== MULTI-USER & GOOGLE DRIVE CLOUD SYNC ====================
+    const DRIVE_SPREADSHEET_ID = '1q6SIOob6AvC-rKJ3qTqnuk38Cz4luiJsK77IizrqU0A';
+    // Nếu thầy muốn chia sẻ file HTML cho nhiều giáo viên dùng chung mà không cần dán lại URL,
+    // hãy dán URL Web App Apps Script vào giữa dấu nháy đơn bên dưới:
+    const DEFAULT_CLOUD_API_URL = '';
+
+    const ADMIN_USERNAME = 'admin';
+    const ADMIN_PASSWORD = 'kiemtrabaicu';
+    const USERS_INDEX_KEY = 'kiem_tra_bai_cu_users_index_v2';
+    const ACTIVE_USER_KEY = 'kiem_tra_bai_cu_active_user_v2';
+    const CLOUD_URL_KEY = 'kiem_tra_bai_cu_cloud_url_v2';
+    const PERMS_KEY = 'kiem_tra_bai_cu_permissions_v2';
+
+    const ALL_GAMES_META = [
+      { id: 'wheel', label: '🎡 Vòng Quay' },
+      { id: 'duck', label: '🦆 Đua Vịt' },
+      { id: 'rocket', label: '🚀 Tên Lửa' },
+      { id: 'gift', label: '🎁 Hộp Quà' },
+      { id: 'melon', label: '🍉 Hái Dưa' },
+      { id: 'claw', label: '🧸 Gắp Thú' }
+    ];
+    const ALL_FEATURES_META = [
+      { id: 'exportCsv', label: '📥 Xuất tệp CSV' },
+      { id: 'presentMode', label: '🖥️ Chiếu lớn full' },
+      { id: 'timer', label: '⏱️ Đồng hồ trả lời' }
+    ];
+
+    function getDefaultPermissions() {
+      return {
+        __default__: {
+          games: ['wheel', 'duck', 'rocket', 'gift'],
+          features: ['exportCsv', 'presentMode', 'timer']
+        }
+      };
+    }
+
+    function loadPermissions() {
+      try {
+        const raw = localStorage.getItem(PERMS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.__default__) return parsed;
+        }
+      } catch (e) {}
+      return getDefaultPermissions();
+    }
+
+    function savePermissions(permsObj) {
+      try {
+        localStorage.setItem(PERMS_KEY, JSON.stringify(permsObj));
+      } catch (e) {}
+    }
+
+    let permissionsMap = loadPermissions();
+    let isAdminSession = false;
+
+    function getEffectivePermissions(userId) {
+      if (isAdminSession || userId === ADMIN_USERNAME) {
+        return {
+          games: ALL_GAMES_META.map(g => g.id),
+          features: ALL_FEATURES_META.map(f => f.id)
+        };
+      }
+      return permissionsMap[userId] || permissionsMap.__default__ || getDefaultPermissions().__default__;
+    }
+
+    const APPS_SCRIPT_TEMPLATE = `const SPREADSHEET_ID = '${DRIVE_SPREADSHEET_ID}';
+const SHEET_NAME = 'NguoiDung_Lop';
+
+function getSheet() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  let sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) {
+    sh = ss.insertSheet(SHEET_NAME);
+    sh.appendRow(['user_id', 'display_name', 'pin', 'updated_at', 'data_json']);
+  }
+  return sh;
+}
+
+function doGet(e) {
+  const userId = String((e && e.parameter && e.parameter.user_id) || '').trim().toLowerCase();
+  const pin = String((e && e.parameter && e.parameter.pin) || '').trim();
+  const sh = getSheet();
+  const rows = sh.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    if (String(rows[i][0]).trim().toLowerCase() === userId) {
+      if (String(rows[i][2]).trim() !== pin) {
+        return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Sai ma PIN' })).setMimeType(ContentService.MimeType.JSON);
+      }
+      let permsJson = '';
+      for (let j = 1; j < rows.length; j++) {
+        if (String(rows[j][0]).trim().toLowerCase() === '__admin_permissions__') {
+          permsJson = String(rows[j][4] || '');
+          break;
+        }
+      }
+      return ContentService.createTextOutput(JSON.stringify({
+        ok: true,
+        found: true,
+        user_id: rows[i][0],
+        display_name: rows[i][1],
+        updated_at: rows[i][3],
+        data_json: rows[i][4],
+        perms_json: permsJson
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, found: false })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  try {
+    const body = JSON.parse(e.postData.contents);
+    const userId = String(body.user_id || '').trim().toLowerCase();
+    const displayName = String(body.display_name || userId).trim();
+    const pin = String(body.pin || '').trim();
+    const dataJson = String(body.data_json || '{}');
+    if (!userId) throw new Error('Thieu user_id');
+
+    const sh = getSheet();
+    const rows = sh.getDataRange().getValues();
+    const nowStr = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm:ss');
+    for (let i = 1; i < rows.length; i++) {
+      if (String(rows[i][0]).trim().toLowerCase() === userId) {
+        if (String(rows[i][2]).trim() && String(rows[i][2]).trim() !== pin) {
+          return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Sai ma PIN' })).setMimeType(ContentService.MimeType.JSON);
+        }
+        sh.getRange(i + 1, 2, 1, 4).setValues([[displayName, pin, nowStr, dataJson]]);
+        return ContentService.createTextOutput(JSON.stringify({ ok: true, updated_at: nowStr })).setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+    sh.appendRow([userId, displayName, pin, nowStr, dataJson]);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, created: true, updated_at: nowStr })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) })).setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+    function getCloudUrl() {
+      try {
+        return localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_CLOUD_API_URL;
+      } catch (e) {
+        return DEFAULT_CLOUD_API_URL;
+      }
+    }
+
+    function setCloudUrl(url) {
+      try {
+        localStorage.setItem(CLOUD_URL_KEY, url.trim());
+      } catch (e) {}
+    }
+
+    function loadUsersIndex() {
+      try {
+        const raw = localStorage.getItem(USERS_INDEX_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return [{ id: 'thaytruong', displayName: 'Thầy Trường', pin: '1234' }];
+    }
+
+    function saveUsersIndex(list) {
+      try {
+        localStorage.setItem(USERS_INDEX_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    let usersIndex = loadUsersIndex();
+    let currentUser = (() => {
+      try {
+        const savedId = localStorage.getItem(ACTIVE_USER_KEY);
+        const found = usersIndex.find(u => u.id === savedId);
+        if (found) return found;
+      } catch (e) {}
+      return usersIndex[0];
+    })();
+
+    function getUserStorageKey(userId) {
+      return `kiem_tra_bai_cu_data_${userId}`;
+    }
+
+    // ==================== STATE & DEFAULT DATA ====================
+    const STORAGE_KEY = 'kiem_tra_bai_cu_app_v1';
+    const PALETTE = [
+      '#f43f5e', '#f97316', '#f59e0b', '#10b981', '#06b6d4',
+      '#3b82f6', '#6366f1', '#8b5cf6', '#d946ef', '#ec4899',
+      '#14b8a6', '#84cc16'
+    ];
+    const FUN_PROMPTS = [
+      '✨ Cả lớp vỗ tay cổ vũ bạn nào! Tự tin trả lời thật xuất sắc nhé!',
+      '🌟 Ngôi sao may mắn đã gọi tên bạn — Chúc bạn giành trọn điểm 10!',
+      '🎯 Hít thở sâu, bình tĩnh trình bày thật mạch lạc nhé!',
+      '⚡ Thử thách tốc độ: Trả lời chính xác trong thời gian đếm ngược!',
+      '🎁 Quyền trợ giúp vui: Được nghe 1 gợi ý nhỏ từ bạn cùng bàn nếu cần!',
+      '🔥 Sân khấu hôm nay thuộc về bạn — Chúc bạn bứt phá ngoạn mục!'
+    ];
+    const SAMPLE_STUDENTS = [
+      'Nguyễn Minh Anh', 'Trần Gia Bảo', 'Lê Thảo Vy', 'Phạm Quốc Huy',
+      'Hoàng Khánh Linh', 'Vũ Đức Anh', 'Đặng Ngọc Hân', 'Bùi Hoàng Nam',
+      'Đỗ Phương Anh', 'Ngô Tuấn Kiệt', 'Dương Hải Yến', 'Lý Minh Quân',
+      'Võ Thanh Trúc', 'Trịnh Nhật Minh', 'Phan Bảo Ngọc', 'Nguyễn Duy Khang',
+      'Trần Lan Chi', 'Lê Anh Tuấn', 'Phạm Tú Uyên', 'Hoàng Gia Hưng'
+    ];
+
+    function uid() {
+      return 'id_' + Math.random().toString(36).slice(2, 9);
+    }
+
+    function createDefaultState() {
+      const classId = uid();
+      return {
+        activeGame: 'claw',
+        activeClassId: classId,
+        noRepeat: true,
+        timerSeconds: 60,
+        showFunPrompt: true,
+        soundEnabled: true,
+        presentMode: false,
+        classes: [
+          {
+            id: classId,
+            name: 'Lớp 11A4',
+            students: SAMPLE_STUDENTS.map(name => ({ id: uid(), name, called: false })),
+            history: []
+          }
+        ]
+      };
+    }
+
+    function loadStateForUser(userId) {
+      try {
+        const raw = localStorage.getItem(getUserStorageKey(userId)) || (userId === 'thaytruong' ? localStorage.getItem(STORAGE_KEY) : null);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.classes) && parsed.classes.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return createDefaultState();
+    }
+
+    function loadState() {
+      return loadStateForUser(currentUser.id);
+    }
+
+    let cloudSyncTimer = null;
+    function setSyncStatus(text, tone = 'ok') {
+      const el = document.getElementById('cloudSyncStatusLabel');
+      if (!el) return;
+      el.textContent = text;
+      const clsMap = {
+        ok: 'text-[10px] text-emerald-300 truncate',
+        syncing: 'text-[10px] text-amber-300 truncate',
+        warn: 'text-[10px] text-rose-300 truncate'
+      };
+      el.className = clsMap[tone] || clsMap.ok;
+    }
+
+    async function pushStateToCloud(showNotify = false) {
+      const url = getCloudUrl();
+      if (!url) {
+        setSyncStatus('Tự động lưu theo tài khoản', 'ok');
+        return;
+      }
+      setSyncStatus('Đang tự động lưu lên Google Drive...', 'syncing');
+      try {
+        const payload = {
+          user_id: currentUser.id,
+          display_name: currentUser.displayName,
+          pin: currentUser.pin || '',
+          data_json: JSON.stringify(state)
+        };
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({ ok: res.ok }));
+        if (data && data.ok === false) {
+          setSyncStatus(`Lỗi đồng bộ: ${data.error || 'Sai mã PIN'}`, 'warn');
+          if (showNotify) showToast(`Không đồng bộ được: ${data.error || 'Kiểm tra lại mã PIN'}`, 'warn');
+        } else {
+          const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+          setSyncStatus(`☁️ Đã lưu Google Drive lúc ${nowStr}`, 'ok');
+          if (showNotify) showToast('Đã đồng bộ dữ liệu lớp lên Google Drive!', 'success');
+        }
+      } catch (err) {
+        setSyncStatus('Đã lưu cục bộ (chưa kết nối được Drive)', 'warn');
+        if (showNotify) showToast('Chưa kết nối được Apps Script — dữ liệu vẫn đã lưu trên máy!', 'warn');
+      }
+    }
+
+    async function pullStateFromCloud(userObj, showNotify = false) {
+      const url = getCloudUrl();
+      if (!url) return false;
+      setSyncStatus('Đang tải dữ liệu từ Google Drive...', 'syncing');
+      try {
+        const q = `${url}${url.includes('?') ? '&' : '?'}user_id=${encodeURIComponent(userObj.id)}&pin=${encodeURIComponent(userObj.pin || '')}`;
+        const res = await fetch(q, { method: 'GET' });
+        const data = await res.json();
+        if (data && data.ok === false) {
+          setSyncStatus(`Lỗi tải Drive: ${data.error || 'Sai PIN'}`, 'warn');
+          if (showNotify) showToast(data.error || 'Sai mã PIN tài khoản trên Google Drive!', 'warn');
+          return false;
+        }
+        if (data && data.found && data.data_json) {
+          const parsed = JSON.parse(data.data_json);
+          if (parsed && Array.isArray(parsed.classes) && parsed.classes.length > 0) {
+            state = parsed;
+            if (data.display_name) userObj.displayName = data.display_name;
+            try {
+              localStorage.setItem(getUserStorageKey(userObj.id), JSON.stringify(state));
+            } catch (e) {}
+            SoundFX.setEnabled(state.soundEnabled);
+            refreshAllUI();
+            setSyncStatus('☁️ Đã tải dữ liệu mới nhất từ Google Drive', 'ok');
+            if (showNotify) showToast(`Đã tải dữ liệu lớp của ${userObj.displayName} từ Drive!`, 'success');
+            return true;
+          }
+        }
+        setSyncStatus('☁️ Tài khoản mới — sẵn sàng lưu lên Drive', 'ok');
+        if (showNotify) showToast('Chưa có dữ liệu cũ trên Drive cho tài khoản này — sẽ tự tạo khi lưu!', 'info');
+        return false;
+      } catch (err) {
+        setSyncStatus('Dùng dữ liệu cục bộ (không kết nối được Drive)', 'warn');
+        if (showNotify) showToast('Không tải được từ Drive — đang dùng dữ liệu trên máy.', 'warn');
+        return false;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(getUserStorageKey(currentUser.id), JSON.stringify(state));
+        localStorage.setItem(ACTIVE_USER_KEY, currentUser.id);
+      } catch (e) {}
+      if (getCloudUrl()) {
+        clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = setTimeout(() => pushStateToCloud(false), 1200);
+      } else {
+        setSyncStatus('Tự động lưu theo tài khoản', 'ok');
+      }
+    }
+
+    let state = loadState();
+    SoundFX.setEnabled(state.soundEnabled);
+
+    function getActiveClass() {
+      let cls = state.classes.find(c => c.id === state.activeClassId);
+      if (!cls) {
+        cls = state.classes[0];
+        state.activeClassId = cls.id;
+      }
+      return cls;
+    }
+
+    function getAvailableStudents() {
+      const cls = getActiveClass();
+      return state.noRepeat ? cls.students.filter(s => !s.called) : cls.students.slice();
+    }
+
+    // ==================== TOAST HELPER ====================
+    function showToast(msg, type = 'info') {
+      const wrap = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = {
+        info: 'bg-slate-900/95 border-indigo-400/50 text-indigo-100',
+        success: 'bg-emerald-950/95 border-emerald-400/50 text-emerald-100',
+        warn: 'bg-amber-950/95 border-amber-400/50 text-amber-100'
+      };
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold shadow-xl backdrop-blur-md transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateX(20px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    // ==================== GAME ENGINE (CANVAS & GIFT) ====================
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    let animId = null;
+    let isPlaying = false;
+    let currentWinner = null;
+
+    // Wheel State
+    const wheelState = {
+      angle: 0,
+      velocity: 0,
+      lastSliceIndex: -1,
+      ledPhase: 0
+    };
+
+    // Duck Race State
+    const duckState = {
+      racers: [],
+      wavePhase: 0,
+      finished: false,
+      winnerId: null
+    };
+
+    // Rocket State
+    const rocketState = {
+      rockets: [],
+      stars: [],
+      particles: [],
+      countdown: 0,
+      launched: false,
+      winnerId: null
+    };
+
+    // Gift State
+    const giftState = {
+      boxes: [],
+      opening: false
+    };
+
+    // Melon Harvest State (Random scattered mystery melons + controllable farmer + suspenseful fakeouts)
+    const melonState = {
+      melons: [],
+      farmerX: 0.5,
+      farmerY: 0.58,
+      targetX: null,
+      targetY: null,
+      autoPickIdx: -1,
+      autoMode: false,
+      visitQueue: [],
+      inspectUntil: 0,
+      inspectMelonIdx: -1,
+      inspectKnockDone: false,
+      speechText: '',
+      speechUntil: 0,
+      stepPhase: 0,
+      cloudOffset: 0,
+      nearIdx: -1,
+      pickedIdx: -1,
+      keys: { up: false, down: false, left: false, right: false },
+      loopId: null
+    };
+
+    const FARMER_FAKEOUT_LINES = [
+      'Hmm... quả này hơi non!',
+      'Bộp bộp... nghe chưa chín lắm!',
+      'Đổi ý! Qua xem quả kia xem sao...',
+      'Thôi bỏ qua, tìm quả ngọt hơn!',
+      'Quả này nặng tay nhưng... để sau!'
+    ];
+
+    // Claw Machine State
+    const PLUSH_TYPES = [
+      { kind: 'bear', body: '#c08457', ear: '#9a5b32', belly: '#fde68a' },
+      { kind: 'bunny', body: '#f472b6', ear: '#db2777', belly: '#fce7f3' },
+      { kind: 'frog', body: '#4ade80', ear: '#16a34a', belly: '#dcfce7' },
+      { kind: 'duck', body: '#facc15', ear: '#eab308', belly: '#fef9c3' },
+      { kind: 'panda', body: '#f8fafc', ear: '#1e293b', belly: '#e2e8f0' },
+      { kind: 'cat', body: '#38bdf8', ear: '#0284c7', belly: '#e0f2fe' },
+      { kind: 'fox', body: '#fb923c', ear: '#ea580c', belly: '#ffedd5' },
+      { kind: 'koala', body: '#a78bfa', ear: '#7c3aed', belly: '#ede9fe' }
+    ];
+    const CLAW_SLIP_LINES = [
+      'Úi tuột tay rồi! Hú hồn nha!',
+      'Bé này trơn quá, thử bé khác xem!',
+      'Suýt nữa thì trúng! Gắp tiếp nào...',
+      'Ồ rơi mất rồi! Thử lại cú nữa!'
+    ];
+
+    const clawState = {
+      plushies: [],
+      clawX: 0.56,
+      clawY: 0.2,
+      jawOpen: 1, // 1 = open, 0 = closed
+      phase: 'idle', // idle, moving, dropping, grabbing, lifting, slipping, carrying, won
+      autoMode: false,
+      attemptQueue: [],
+      currentAttempt: null, // { idx, willSlip }
+      grabbedIdx: -1,
+      fallingPlush: null, // { idx, vy }
+      speechText: '',
+      speechUntil: 0,
+      pauseUntil: 0,
+      ledPhase: 0,
+      keys: { left: false, right: false },
+      loopId: null
+    };
+
+    function resizeCanvas() {
+      const wrap = document.getElementById('canvasStageWrap');
+      if (!wrap || wrap.classList.contains('hidden')) return;
+      const rect = wrap.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(300, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initRocketStars(rect.width, rect.height);
+      drawCurrentFrame();
+    }
+
+    function initRocketStars(w, h) {
+      rocketState.stars = Array.from({ length: 75 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.5,
+        speed: Math.random() * 0.6 + 0.2,
+        alpha: Math.random() * 0.7 + 0.3
+      }));
+    }
+
+    function pickSubset(pool, maxCount) {
+      const arr = pool.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr.slice(0, maxCount);
+    }
+
+    function setupGameParticipants() {
+      const pool = getAvailableStudents();
+      // Setup Ducks (up to 10 visible lanes for crisp graphics)
+      const duckList = pickSubset(pool, Math.min(10, pool.length));
+      duckState.racers = duckList.map((s, idx) => ({
+        student: s,
+        x: 0.06,
+        speed: 0,
+        bobOffset: Math.random() * Math.PI * 2,
+        boostTimer: 0,
+        color: PALETTE[idx % PALETTE.length]
+      }));
+      duckState.finished = false;
+      duckState.winnerId = null;
+
+      // Setup Rockets (up to 8 launch pads)
+      const rocketList = pickSubset(pool, Math.min(8, pool.length));
+      rocketState.rockets = rocketList.map((s, idx) => ({
+        student: s,
+        y: 0.84,
+        vy: 0,
+        flame: 0,
+        color: PALETTE[(idx * 2) % PALETTE.length]
+      }));
+      rocketState.launched = false;
+      rocketState.winnerId = null;
+      rocketState.particles = [];
+
+      // Setup Gifts (up to 12 mystery boxes)
+      const giftList = pickSubset(pool, Math.min(12, pool.length));
+      giftState.boxes = giftList.map((s, idx) => ({
+        student: s,
+        opened: false,
+        boxNumber: idx + 1,
+        gradient: [
+          'from-rose-500 to-pink-600',
+          'from-amber-400 to-orange-500',
+          'from-emerald-400 to-teal-600',
+          'from-sky-400 to-indigo-600',
+          'from-fuchsia-500 to-purple-600',
+          'from-yellow-400 to-amber-600'
+        ][idx % 6]
+      }));
+      giftState.opening = false;
+      renderGiftGrid();
+
+      // Setup Melon Harvest (up to 16 mystery watermelons randomly scattered across the garden)
+      const melonList = pickSubset(pool, Math.min(16, pool.length));
+      const placed = [];
+      melonList.forEach((s, idx) => {
+        let rx = 0.5, ry = 0.58;
+        for (let attempt = 0; attempt < 90; attempt++) {
+          const cx = 0.1 + Math.random() * 0.8;
+          const cy = 0.31 + Math.random() * 0.54;
+          // Keep clear of D-pad bottom-left corner and farmer start center
+          const inDpadZone = cx < 0.34 && cy > 0.72;
+          const tooCloseCenter = Math.hypot(cx - 0.5, cy - 0.58) < 0.11;
+          const overlaps = placed.some(p => Math.hypot((p.nx - cx) * 1.35, p.ny - cy) < 0.135);
+          if (!inDpadZone && !tooCloseCenter && !overlaps) {
+            rx = cx;
+            ry = cy;
+            break;
+          }
+          rx = cx;
+          ry = cy;
+        }
+        placed.push({
+          student: s,
+          idx,
+          nx: rx,
+          ny: ry,
+          wobble: 0,
+          revealed: false
+        });
+      });
+      melonState.melons = placed;
+      melonState.farmerX = 0.5;
+      melonState.farmerY = 0.58;
+      melonState.targetX = null;
+      melonState.targetY = null;
+      melonState.autoPickIdx = -1;
+      melonState.autoMode = false;
+      melonState.visitQueue = [];
+      melonState.autoMode = false;
+      melonState.inspectUntil = 0;
+      melonState.inspectMelonIdx = -1;
+      melonState.inspectKnockDone = false;
+      melonState.speechText = '';
+      melonState.speechUntil = 0;
+      melonState.nearIdx = -1;
+      melonState.pickedIdx = -1;
+
+      // Setup Claw Machine Plushies (up to 14 cute plush toys piled in 2 neat rows inside cabinet)
+      const clawList = pickSubset(pool, Math.min(14, pool.length));
+      const backCount = Math.ceil(clawList.length / 2);
+      const frontCount = clawList.length - backCount;
+      const plushies = [];
+      clawList.forEach((s, idx) => {
+        const isBack = idx < backCount;
+        const rowIdx = isBack ? idx : (idx - backCount);
+        const rowTotal = isBack ? backCount : Math.max(1, frontCount);
+        const minX = 0.29;
+        const maxX = 0.88;
+        const nx = rowTotal === 1
+          ? 0.58
+          : minX + (rowIdx / (rowTotal - 1)) * (maxX - minX) + (isBack ? 0 : 0.02);
+        const ny = isBack ? (0.69 + (rowIdx % 2) * 0.015) : (0.81 + (rowIdx % 2) * 0.015);
+        plushies.push({
+          student: s,
+          idx,
+          nx: Math.max(0.28, Math.min(0.89, nx)),
+          ny,
+          baseNx: Math.max(0.28, Math.min(0.89, nx)),
+          baseNy: ny,
+          style: PLUSH_TYPES[idx % PLUSH_TYPES.length],
+          rot: (Math.random() - 0.5) * 0.16,
+          revealed: false
+        });
+      });
+      clawState.plushies = plushies;
+      clawState.clawX = 0.58;
+      clawState.clawY = 0.2;
+      clawState.jawOpen = 1;
+      clawState.phase = 'idle';
+      clawState.autoMode = false;
+      clawState.attemptQueue = [];
+      clawState.currentAttempt = null;
+      clawState.grabbedIdx = -1;
+      clawState.fallingPlush = null;
+      clawState.speechText = '';
+      clawState.speechUntil = 0;
+      clawState.pauseUntil = 0;
+    }
+
+    // ==================== DRAW: LUCKY WHEEL ====================
+    function drawWheel() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle radial glow
+      const bgGrad = ctx.createRadialGradient(w / 2, h / 2, 20, w / 2, h / 2, Math.max(w, h) * 0.6);
+      bgGrad.addColorStop(0, '#1e1b4b');
+      bgGrad.addColorStop(1, '#090d1f');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      const pool = getAvailableStudents();
+      if (pool.length === 0) return;
+
+      const cx = w / 2;
+      const cy = h / 2;
+      const radius = Math.min(w, h) * 0.42;
+      const sliceAngle = (Math.PI * 2) / pool.length;
+
+      // Outer golden rim
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius + 14, 0, Math.PI * 2);
+      const rimGrad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+      rimGrad.addColorStop(0, '#fde047');
+      rimGrad.addColorStop(0.5, '#f97316');
+      rimGrad.addColorStop(1, '#ec4899');
+      ctx.fillStyle = rimGrad;
+      ctx.shadowColor = 'rgba(249, 115, 22, 0.45)';
+      ctx.shadowBlur = 24;
+      ctx.fill();
+      ctx.restore();
+
+      // LED bulbs around rim
+      const ledCount = 24;
+      for (let i = 0; i < ledCount; i++) {
+        const a = (i / ledCount) * Math.PI * 2;
+        const lx = cx + Math.cos(a) * (radius + 7);
+        const ly = cy + Math.sin(a) * (radius + 7);
+        const lit = (i + Math.floor(wheelState.ledPhase)) % 2 === 0;
+        ctx.beginPath();
+        ctx.arc(lx, ly, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = lit ? '#ffffff' : 'rgba(255,255,255,0.28)';
+        ctx.fill();
+      }
+
+      // Draw slices
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(wheelState.angle);
+
+      pool.forEach((student, i) => {
+        const start = i * sliceAngle;
+        const end = start + sliceAngle;
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, radius, start, end);
+        ctx.closePath();
+        ctx.fillStyle = PALETTE[i % PALETTE.length];
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.stroke();
+
+        // Student name text
+        ctx.save();
+        ctx.rotate(start + sliceAngle / 2);
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#ffffff';
+        const fontSize = Math.max(10, Math.min(15, Math.floor(240 / Math.max(8, pool.length))));
+        ctx.font = `700 ${fontSize}px "Be Vietnam Pro", sans-serif`;
+        ctx.shadowColor = 'rgba(0,0,0,0.45)';
+        ctx.shadowBlur = 3;
+        let label = student.name;
+        if (label.length > 18) label = label.slice(0, 17) + '…';
+        ctx.fillText(label, radius - 14, 0);
+        ctx.restore();
+      });
+
+      ctx.restore();
+
+      // Center cap
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+      ctx.fillStyle = '#0f172a';
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#fde047';
+      ctx.stroke();
+      ctx.fillStyle = '#fde047';
+      ctx.font = '800 13px "Be Vietnam Pro", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('GO!', cx, cy);
+      ctx.restore();
+
+      // Top Pointer (at 12 o'clock: -PI/2)
+      ctx.save();
+      ctx.translate(cx, cy - radius - 18);
+      ctx.beginPath();
+      ctx.moveTo(0, 28);
+      ctx.lineTo(-14, -4);
+      ctx.lineTo(14, -4);
+      ctx.closePath();
+      ctx.fillStyle = '#fde047';
+      ctx.shadowColor = 'rgba(0,0,0,0.6)';
+      ctx.shadowBlur = 8;
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // ==================== DRAW: DUCK RACE ====================
+    function drawDuckRace() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      // Sky & Water background
+      const waterGrad = ctx.createLinearGradient(0, 0, 0, h);
+      waterGrad.addColorStop(0, '#0284c7');
+      waterGrad.addColorStop(0.5, '#0369a1');
+      waterGrad.addColorStop(1, '#0c4a6e');
+      ctx.fillStyle = waterGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Animated water waves
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 2;
+      for (let row = 0; row < 10; row++) {
+        const y = (row + 0.5) * (h / 10);
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 24) {
+          const wy = y + Math.sin(x * 0.03 + duckState.wavePhase + row) * 4;
+          if (x === 0) ctx.moveTo(x, wy);
+          else ctx.lineTo(x, wy);
+        }
+        ctx.stroke();
+      }
+
+      // Checkered Finish Line
+      const finishX = w * 0.89;
+      const sq = 12;
+      for (let y = 0; y < h; y += sq) {
+        ctx.fillStyle = (Math.floor(y / sq) % 2 === 0) ? '#ffffff' : '#0f172a';
+        ctx.fillRect(finishX, y, sq, sq);
+        ctx.fillStyle = (Math.floor(y / sq) % 2 === 1) ? '#ffffff' : '#0f172a';
+        ctx.fillRect(finishX + sq, y, sq, sq);
+      }
+
+      // Racers
+      const count = duckState.racers.length;
+      if (count === 0) return;
+      const laneH = (h - 32) / count;
+
+      duckState.racers.forEach((r, idx) => {
+        const laneTop = 16 + idx * laneH;
+        const cy = laneTop + laneH / 2;
+
+        // Lane divider
+        ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+        ctx.setLineDash([8, 8]);
+        ctx.beginPath();
+        ctx.moveTo(12, laneTop + laneH);
+        ctx.lineTo(finishX - 4, laneTop + laneH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const dx = r.x * w;
+        const bob = Math.sin(duckState.wavePhase * 2.2 + r.bobOffset) * 3;
+        const duckSize = Math.min(18, laneH * 0.34);
+
+        // Water wake behind duck
+        if (isPlaying) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(dx - duckSize * 1.2, cy + bob + 4);
+          ctx.lineTo(dx - duckSize * 2.4, cy + bob + 8);
+          ctx.moveTo(dx - duckSize * 1.2, cy + bob + 4);
+          ctx.lineTo(dx - duckSize * 2.2, cy + bob);
+          ctx.stroke();
+        }
+
+        // Duck body
+        ctx.save();
+        ctx.translate(dx, cy + bob);
+        // Body
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.ellipse(0, 3, duckSize, duckSize * 0.68, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ca8a04';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Colored racing ribbon
+        ctx.fillStyle = r.color;
+        ctx.fillRect(-duckSize * 0.4, 0, duckSize * 0.7, duckSize * 0.45);
+
+        // Head
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.arc(duckSize * 0.65, -duckSize * 0.45, duckSize * 0.52, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Beak
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath();
+        ctx.moveTo(duckSize * 1.05, -duckSize * 0.5);
+        ctx.lineTo(duckSize * 1.55, -duckSize * 0.35);
+        ctx.lineTo(duckSize * 1.05, -duckSize * 0.2);
+        ctx.closePath();
+        ctx.fill();
+
+        // Eye
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(duckSize * 0.8, -duckSize * 0.56, Math.max(1.8, duckSize * 0.12), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Name Tag
+        const shortName = r.student.name.length > 16 ? r.student.name.slice(0, 15) + '…' : r.student.name;
+        ctx.font = `700 ${Math.max(10, Math.min(13, laneH * 0.36))}px "Be Vietnam Pro", sans-serif`;
+        const tagW = ctx.measureText(shortName).width + 14;
+        const tagX = Math.max(8, dx - duckSize - tagW - 8);
+        const tagY = cy - 11;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+        roundRect(ctx, tagX, tagY, tagW, 22, 7);
+        ctx.fill();
+        ctx.strokeStyle = r.color;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(shortName, tagX + 7, cy);
+      });
+
+      // Finish Banner Label
+      ctx.save();
+      ctx.fillStyle = '#fde047';
+      ctx.font = '900 12px "Be Vietnam Pro", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('ĐÍCH', finishX + sq, 14);
+      ctx.restore();
+    }
+
+    // ==================== DRAW: SPACE ROCKET ====================
+    function drawRocketGame() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      // Deep Space Gradient
+      const spaceGrad = ctx.createLinearGradient(0, 0, 0, h);
+      spaceGrad.addColorStop(0, '#020617');
+      spaceGrad.addColorStop(0.6, '#1e1b4b');
+      spaceGrad.addColorStop(1, '#312e81');
+      ctx.fillStyle = spaceGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Twinkling stars
+      rocketState.stars.forEach(s => {
+        ctx.fillStyle = `rgba(255,255,255,${s.alpha})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Target Planet / Finish Orbit Line at top
+      const goalY = h * 0.14;
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.5)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([10, 6]);
+      ctx.beginPath();
+      ctx.moveTo(16, goalY);
+      ctx.lineTo(w - 16, goalY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#fde047';
+      ctx.font = '800 12px "Be Vietnam Pro", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('🌟 QUỸ ĐẠO CHIẾN THẮNG 🌟', w / 2, goalY - 12);
+
+      // Launch Pad
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(0, h - 26, w, 26);
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(0, h - 28, w, 4);
+
+      // Flame particles
+      rocketState.particles.forEach(p => {
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      const count = rocketState.rockets.length;
+      if (count === 0) return;
+      const colW = w / count;
+
+      rocketState.rockets.forEach((r, idx) => {
+        const cx = colW * idx + colW / 2;
+        const cy = r.y * h;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // Exhaust flame when launching
+        if (isPlaying && rocketState.launched) {
+          const fh = 18 + Math.random() * 18;
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath();
+          ctx.moveTo(-7, 18);
+          ctx.lineTo(0, 18 + fh);
+          ctx.lineTo(7, 18);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          ctx.moveTo(-4, 18);
+          ctx.lineTo(0, 18 + fh * 0.65);
+          ctx.lineTo(4, 18);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Rocket Fins
+        ctx.fillStyle = r.color;
+        ctx.beginPath();
+        ctx.moveTo(-11, 8);
+        ctx.lineTo(-19, 20);
+        ctx.lineTo(-10, 18);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(11, 8);
+        ctx.lineTo(19, 20);
+        ctx.lineTo(10, 18);
+        ctx.closePath();
+        ctx.fill();
+
+        // Rocket Body
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.moveTo(0, -24);
+        ctx.quadraticCurveTo(13, -8, 11, 18);
+        ctx.lineTo(-11, 18);
+        ctx.quadraticCurveTo(-13, -8, 0, -24);
+        ctx.closePath();
+        ctx.fill();
+
+        // Nose Cone
+        ctx.fillStyle = r.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -24);
+        ctx.quadraticCurveTo(8, -14, 9, -8);
+        ctx.lineTo(-9, -8);
+        ctx.quadraticCurveTo(-8, -14, 0, -24);
+        ctx.closePath();
+        ctx.fill();
+
+        // Window
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(0, 1, 5.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.restore();
+
+        // Name label under rocket
+        const parts = r.student.name.trim().split(/\s+/);
+        const display = parts.length >= 2 ? parts.slice(-2).join(' ') : r.student.name;
+        ctx.font = '700 11px "Be Vietnam Pro", sans-serif';
+        const tw = Math.min(colW - 6, ctx.measureText(display).width + 12);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+        roundRect(ctx, cx - tw / 2, cy + 26, tw, 20, 6);
+        ctx.fill();
+        ctx.strokeStyle = r.color;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(display.length > 12 ? display.slice(0, 11) + '…' : display, cx, cy + 36);
+      });
+    }
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.lineTo(x + w - r, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, y + h - r);
+      c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      c.lineTo(x + r, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - r);
+      c.lineTo(x, y + r);
+      c.quadraticCurveTo(x, y, x + r, y);
+      c.closePath();
+    }
+
+    // ==================== DRAW: MELON HARVEST ====================
+    function drawWatermelon(x, y, radius, isHighlighted, isPicked, wobble, numLabel, revealedName, tagName) {
+      ctx.save();
+      ctx.translate(x, y);
+      if (isPicked) {
+        ctx.translate(0, -14);
+        ctx.scale(1.24, 1.24);
+      } else if (wobble > 0) {
+        ctx.rotate(Math.sin(wobble * 14) * 0.14);
+      }
+
+      // Highlight glow when farmer is nearby
+      if (isHighlighted || isPicked) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, radius + 11, 0, Math.PI * 2);
+        ctx.fillStyle = isPicked ? 'rgba(253, 224, 71, 0.55)' : 'rgba(250, 204, 21, 0.34)';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Ground shadow
+      ctx.fillStyle = 'rgba(20, 35, 15, 0.38)';
+      ctx.beginPath();
+      ctx.ellipse(0, radius * 0.78, radius * 0.95, radius * 0.32, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Small leaf beside melon
+      ctx.fillStyle = '#15803d';
+      ctx.beginPath();
+      ctx.ellipse(-radius * 0.72, -radius * 0.62, radius * 0.36, radius * 0.2, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Curly stem
+      ctx.strokeStyle = '#65a30d';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(0, -radius * 0.85);
+      ctx.quadraticCurveTo(5, -radius * 1.25, 11, -radius * 1.08);
+      ctx.stroke();
+
+      // Main melon body
+      const grad = ctx.createRadialGradient(-radius * 0.3, -radius * 0.3, radius * 0.15, 0, 0, radius);
+      grad.addColorStop(0, '#4ade80');
+      grad.addColorStop(0.55, '#16a34a');
+      grad.addColorStop(1, '#14532d');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, radius * 1.08, radius * 0.92, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Dark green stripes
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(0, 0, radius * 1.08, radius * 0.92, 0, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.strokeStyle = 'rgba(5, 46, 22, 0.55)';
+      ctx.lineWidth = Math.max(2.2, radius * 0.16);
+      [-0.55, -0.18, 0.18, 0.55].forEach(offset => {
+        ctx.beginPath();
+        ctx.moveTo(offset * radius, -radius);
+        ctx.quadraticCurveTo(offset * radius * 1.55, 0, offset * radius, radius);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      // Gloss highlight
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+      ctx.beginPath();
+      ctx.ellipse(-radius * 0.35, -radius * 0.32, radius * 0.26, radius * 0.13, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Mystery badge (only in manual hidden mode; hidden when names are shown in auto mode)
+      if (!revealedName && !tagName) {
+        ctx.fillStyle = isHighlighted ? '#fef08a' : 'rgba(15, 23, 42, 0.72)';
+        ctx.beginPath();
+        ctx.arc(0, 2, radius * 0.42, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = isHighlighted ? '#0f172a' : '#fef08a';
+        ctx.font = `800 ${Math.max(10, Math.floor(radius * 0.52))}px "Be Vietnam Pro", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('?', 0, 2.5);
+      }
+
+      ctx.restore();
+
+      // Name tag under watermelon in Auto Mode for maximum suspense
+      if (tagName) {
+        const parts = tagName.trim().split(/\s+/);
+        const shortName = parts.length >= 2 ? parts.slice(-2).join(' ') : tagName;
+        const label = shortName.length > 13 ? shortName.slice(0, 12) + '…' : shortName;
+        ctx.font = '800 11px "Be Vietnam Pro", sans-serif';
+        const tw = ctx.measureText(label).width + 12;
+        const ty = y + radius + 5;
+        ctx.fillStyle = (isHighlighted || isPicked) ? '#fef08a' : 'rgba(15, 23, 42, 0.84)';
+        roundRect(ctx, x - tw / 2, ty, tw, 19, 6);
+        ctx.fill();
+        ctx.strokeStyle = (isHighlighted || isPicked) ? '#ea580c' : 'rgba(255,255,255,0.3)';
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+        ctx.fillStyle = (isHighlighted || isPicked) ? '#0f172a' : '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, x, ty + 9.5);
+      }
+
+      // Prompt bubble above highlighted melon or revealed name after picking
+      if (revealedName) {
+        ctx.font = '800 12px "Be Vietnam Pro", sans-serif';
+        const tw = ctx.measureText(revealedName).width + 16;
+        ctx.fillStyle = '#fef08a';
+        roundRect(ctx, x - tw / 2, y - radius - 34, tw, 22, 8);
+        ctx.fill();
+        ctx.strokeStyle = '#ea580c';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.fillStyle = '#0f172a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(revealedName, x, y - radius - 23);
+      } else if (isHighlighted && !isPicked) {
+        const hint = 'Bấm HÁI!';
+        ctx.font = '800 11px "Be Vietnam Pro", sans-serif';
+        const tw = ctx.measureText(hint).width + 14;
+        ctx.fillStyle = '#fef08a';
+        roundRect(ctx, x - tw / 2, y - radius - 26, tw, 20, 7);
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(hint, x, y - radius - 16);
+      }
+    }
+
+    function drawFarmer(x, y, stepPhase, isCelebrating) {
+      ctx.save();
+      const bounce = isCelebrating
+        ? Math.abs(Math.sin(stepPhase * 0.5)) * -10
+        : Math.abs(Math.sin(stepPhase)) * -5;
+      ctx.translate(x, y + bounce);
+
+      // Shadow
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.34)';
+      ctx.beginPath();
+      ctx.ellipse(0, 26 - bounce, 18, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Legs
+      const legSwing = isCelebrating ? 0 : Math.sin(stepPhase) * 6;
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-5, 12);
+      ctx.lineTo(-6 - legSwing, 24);
+      ctx.moveTo(5, 12);
+      ctx.lineTo(6 + legSwing, 24);
+      ctx.stroke();
+
+      // Traditional shirt (Áo bà ba nâu ấm)
+      ctx.fillStyle = '#92400e';
+      roundRect(ctx, -12, -5, 24, 20, 7);
+      ctx.fill();
+      ctx.strokeStyle = '#fde68a';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(0, -3);
+      ctx.lineTo(0, 14);
+      ctx.stroke();
+
+      // Scarf
+      ctx.fillStyle = '#f8fafc';
+      roundRect(ctx, -9, -6, 18, 4.5, 2);
+      ctx.fill();
+
+      // Basket in hand
+      ctx.fillStyle = '#d97706';
+      ctx.beginPath();
+      ctx.arc(15, 8, 8, 0, Math.PI);
+      ctx.fill();
+      ctx.strokeStyle = '#fef08a';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(15, 8, 7, Math.PI, Math.PI * 2);
+      ctx.stroke();
+
+      // Head
+      ctx.fillStyle = '#fed7aa';
+      ctx.beginPath();
+      ctx.arc(0, -14, 10, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eyes & Smile
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(-3.5, -14.5, 1.5, 0, Math.PI * 2);
+      ctx.arc(3.5, -14.5, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#9a3412';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(0, -12, 4, 0.2, Math.PI - 0.2);
+      ctx.stroke();
+
+      // Conical Hat (Nón lá)
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.moveTo(0, -34);
+      ctx.lineTo(-22, -18);
+      ctx.quadraticCurveTo(0, -14, 22, -18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#ca8a04';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Hat ribbon
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-7, -18);
+      ctx.quadraticCurveTo(0, -5, 7, -18);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawMelonHarvest() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      // Sunny Sky
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.23);
+      skyGrad.addColorStop(0, '#38bdf8');
+      skyGrad.addColorStop(1, '#bae6fd');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h * 0.23);
+
+      // Sun
+      ctx.save();
+      ctx.fillStyle = '#fde047';
+      ctx.shadowColor = 'rgba(253, 224, 71, 0.7)';
+      ctx.shadowBlur = 24;
+      ctx.beginPath();
+      ctx.arc(w - 56, 38, 20, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Fluffy clouds
+      const cOff = melonState.cloudOffset % (w + 180);
+      [[90 + cOff * 0.3, 32, 1], [w * 0.45 + cOff * 0.2, 24, 0.85]].forEach(([cx, cy, sc]) => {
+        const x = cx % (w + 120) - 60;
+        ctx.fillStyle = 'rgba(255,255,255,0.88)';
+        ctx.beginPath();
+        ctx.arc(x, cy, 13 * sc, 0, Math.PI * 2);
+        ctx.arc(x + 13 * sc, cy - 5 * sc, 15 * sc, 0, Math.PI * 2);
+        ctx.arc(x + 26 * sc, cy, 12 * sc, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Rolling Green Garden Field
+      const fieldGrad = ctx.createLinearGradient(0, h * 0.2, 0, h);
+      fieldGrad.addColorStop(0, '#4ade80');
+      fieldGrad.addColorStop(0.28, '#22c55e');
+      fieldGrad.addColorStop(1, '#15803d');
+      ctx.fillStyle = fieldGrad;
+      ctx.fillRect(0, h * 0.21, w, h * 0.79);
+
+      // Soft garden soil rows
+      ctx.fillStyle = 'rgba(120, 82, 42, 0.16)';
+      for (let r = 0; r < 5; r++) {
+        const ry = h * (0.31 + r * 0.14);
+        roundRect(ctx, w * 0.05, ry - 12, w * 0.9, 24, 12);
+        ctx.fill();
+      }
+
+      // Wooden fence along horizon
+      ctx.fillStyle = '#a16207';
+      ctx.fillRect(0, h * 0.21 - 8, w, 4);
+      ctx.fillRect(0, h * 0.21 - 17, w, 4);
+      for (let fx = 14; fx < w; fx += 34) {
+        ctx.fillStyle = '#b45309';
+        ctx.fillRect(fx, h * 0.21 - 22, 7, 24);
+      }
+
+      // Top instruction banner inside garden
+      ctx.save();
+      const bannerText = 'Dùng phím mũi tên / nút điều khiển hoặc bấm lên vườn để đi hái quả dưa bí ẩn!';
+      ctx.font = '700 12px "Be Vietnam Pro", sans-serif';
+      const bw = Math.min(w - 24, ctx.measureText(bannerText).width + 24);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.68)';
+      roundRect(ctx, (w - bw) / 2, h * 0.21 + 8, bw, 24, 12);
+      ctx.fill();
+      ctx.fillStyle = '#fef08a';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(bannerText, w / 2, h * 0.21 + 20, bw - 14);
+      ctx.restore();
+
+      const melons = melonState.melons;
+      const melonRadius = Math.max(16, Math.min(25, Math.min(w, h) * 0.045));
+      const fx = melonState.farmerX * w;
+      const fy = melonState.farmerY * h;
+
+      // Draw watermelons sorted by Y along with farmer for natural depth overlap
+      const drawables = melons.map((m, idx) => ({
+        type: 'melon',
+        y: m.ny * h,
+        m,
+        idx
+      }));
+      drawables.push({ type: 'farmer', y: fy + 10 });
+      drawables.sort((a, b) => a.y - b.y);
+
+      drawables.forEach(item => {
+        if (item.type === 'melon') {
+          const m = item.m;
+          const mx = m.nx * w;
+          const my = m.ny * h;
+          const isNear = item.idx === melonState.nearIdx || (melonState.inspectUntil > 0 && item.idx === melonState.inspectMelonIdx);
+          const isPicked = item.idx === melonState.pickedIdx;
+          drawWatermelon(
+            mx, my, melonRadius,
+            isNear, isPicked, m.wobble,
+            item.idx + 1,
+            m.revealed ? m.student.name : '',
+            melonState.autoMode ? m.student.name : ''
+          );
+        } else {
+          drawFarmer(fx, fy, melonState.stepPhase, melonState.pickedIdx >= 0);
+          if (melonState.speechText && performance.now() < melonState.speechUntil) {
+            ctx.save();
+            ctx.font = '800 12px "Be Vietnam Pro", sans-serif';
+            const msg = melonState.speechText;
+            const bw = ctx.measureText(msg).width + 20;
+            const bx = Math.max(10, Math.min(w - bw - 10, fx - bw / 2));
+            const by = Math.max(h * 0.22 + 34, fy - 66);
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.35)';
+            ctx.shadowBlur = 10;
+            roundRect(ctx, bx, by, bw, 26, 12);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = '#0f172a';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(msg, bx + bw / 2, by + 13);
+            ctx.restore();
+          }
+        }
+      });
+    }
+
+    // ==================== DRAW: CLAW MACHINE ====================
+    function drawPlushToy(x, y, radius, p, isGrabbed, showName) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(isGrabbed ? Math.sin(performance.now() * 0.012) * 0.12 : p.rot);
+      const st = p.style;
+
+      // Soft shadow when resting
+      if (!isGrabbed) {
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+        ctx.beginPath();
+        ctx.ellipse(0, radius * 0.9, radius * 0.9, radius * 0.28, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Ears
+      ctx.fillStyle = st.ear;
+      if (st.kind === 'bunny') {
+        ctx.beginPath();
+        ctx.ellipse(-radius * 0.45, -radius * 1.12, radius * 0.26, radius * 0.56, -0.15, 0, Math.PI * 2);
+        ctx.ellipse(radius * 0.45, -radius * 1.12, radius * 0.26, radius * 0.56, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (st.kind === 'cat' || st.kind === 'fox') {
+        ctx.beginPath();
+        ctx.moveTo(-radius * 0.78, -radius * 0.45);
+        ctx.lineTo(-radius * 0.55, -radius * 1.18);
+        ctx.lineTo(-radius * 0.15, -radius * 0.75);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(radius * 0.78, -radius * 0.45);
+        ctx.lineTo(radius * 0.55, -radius * 1.18);
+        ctx.lineTo(radius * 0.15, -radius * 0.75);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.arc(-radius * 0.65, -radius * 0.72, radius * 0.34, 0, Math.PI * 2);
+        ctx.arc(radius * 0.65, -radius * 0.72, radius * 0.34, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Chubby body
+      ctx.fillStyle = st.body;
+      ctx.beginPath();
+      ctx.ellipse(0, radius * 0.22, radius * 0.88, radius * 0.78, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Belly patch
+      ctx.fillStyle = st.belly;
+      ctx.beginPath();
+      ctx.ellipse(0, radius * 0.3, radius * 0.52, radius * 0.44, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Head
+      ctx.fillStyle = st.body;
+      ctx.beginPath();
+      ctx.arc(0, -radius * 0.35, radius * 0.74, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cute cheeks
+      ctx.fillStyle = 'rgba(244, 114, 182, 0.45)';
+      ctx.beginPath();
+      ctx.arc(-radius * 0.42, -radius * 0.24, radius * 0.15, 0, Math.PI * 2);
+      ctx.arc(radius * 0.42, -radius * 0.24, radius * 0.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eyes
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(-radius * 0.26, -radius * 0.42, Math.max(2, radius * 0.1), 0, Math.PI * 2);
+      ctx.arc(radius * 0.26, -radius * 0.42, Math.max(2, radius * 0.1), 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eye shine
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-radius * 0.29, -radius * 0.45, Math.max(0.8, radius * 0.04), 0, Math.PI * 2);
+      ctx.arc(radius * 0.23, -radius * 0.45, Math.max(0.8, radius * 0.04), 0, Math.PI * 2);
+      ctx.fill();
+
+      // Nose / Beak
+      ctx.fillStyle = st.kind === 'duck' ? '#f97316' : '#334155';
+      ctx.beginPath();
+      ctx.ellipse(0, -radius * 0.26, radius * 0.16, radius * 0.1, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Mystery '?' badge on belly when manual mode & not revealed
+      if (!showName && !p.revealed) {
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.76)';
+        ctx.beginPath();
+        ctx.arc(0, radius * 0.32, radius * 0.34, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fef08a';
+        ctx.font = `800 ${Math.max(9, Math.floor(radius * 0.44))}px "Be Vietnam Pro", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('?', 0, radius * 0.34);
+      }
+
+      ctx.restore();
+
+      // Name tag in Auto Mode or when revealed
+      if (showName || p.revealed) {
+        const parts = p.student.name.trim().split(/\s+/);
+        const shortName = parts.length >= 2 ? parts.slice(-2).join(' ') : p.student.name;
+        const label = shortName.length > 12 ? shortName.slice(0, 11) + '…' : shortName;
+        ctx.font = '800 10.5px "Be Vietnam Pro", sans-serif';
+        const tw = ctx.measureText(label).width + 10;
+        const ty = y + radius * 0.72;
+        ctx.fillStyle = isGrabbed ? '#fef08a' : 'rgba(15, 23, 42, 0.85)';
+        roundRect(ctx, x - tw / 2, ty, tw, 18, 6);
+        ctx.fill();
+        ctx.strokeStyle = isGrabbed ? '#ec4899' : 'rgba(255,255,255,0.32)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.fillStyle = isGrabbed ? '#0f172a' : '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, x, ty + 9);
+      }
+    }
+
+    function drawClawMachine() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      // Arcade wall background
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, '#311042');
+      bg.addColorStop(0.5, '#1e1b4b');
+      bg.addColorStop(1, '#0f172a');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Cabinet Outer Frame
+      const cabX = w * 0.04;
+      const cabY = h * 0.04;
+      const cabW = w * 0.92;
+      const cabH = h * 0.91;
+
+      const frameGrad = ctx.createLinearGradient(cabX, cabY, cabX + cabW, cabY + cabH);
+      frameGrad.addColorStop(0, '#ec4899');
+      frameGrad.addColorStop(0.5, '#a855f7');
+      frameGrad.addColorStop(1, '#6366f1');
+      ctx.fillStyle = frameGrad;
+      roundRect(ctx, cabX, cabY, cabW, cabH, 22);
+      ctx.fill();
+
+      // Top marquee banner
+      const marqH = Math.max(36, h * 0.1);
+      ctx.fillStyle = '#1e1b4b';
+      roundRect(ctx, cabX + 12, cabY + 10, cabW - 24, marqH, 12);
+      ctx.fill();
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Marquee LEDs
+      for (let i = 0; i < 16; i++) {
+        const lx = cabX + 26 + (i / 15) * (cabW - 52);
+        const lit = (i + Math.floor(clawState.ledPhase)) % 2 === 0;
+        ctx.fillStyle = lit ? '#fde047' : 'rgba(253,224,71,0.25)';
+        ctx.beginPath();
+        ctx.arc(lx, cabY + 16, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#fef08a';
+      ctx.font = `900 ${Math.max(13, Math.min(18, w * 0.024))}px "Be Vietnam Pro", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🧸 MÁY GẮP THÚ BÔNG SIÊU CẤP 🧸', cabX + cabW / 2, cabY + 10 + marqH * 0.58);
+
+      // Inner Glass Play Area
+      const glassX = cabX + 14;
+      const glassY = cabY + marqH + 18;
+      const glassW = cabW - 28;
+      const glassH = cabH - marqH - 32;
+
+      const glassBg = ctx.createLinearGradient(glassX, glassY, glassX, glassY + glassH);
+      glassBg.addColorStop(0, '#1e293b');
+      glassBg.addColorStop(0.7, '#334155');
+      glassBg.addColorStop(1, '#475569');
+      ctx.fillStyle = glassBg;
+      roundRect(ctx, glassX, glassY, glassW, glassH, 14);
+      ctx.fill();
+
+      // Subtle diagonal glass shine
+      ctx.save();
+      roundRect(ctx, glassX, glassY, glassW, glassH, 14);
+      ctx.clip();
+      ctx.fillStyle = 'rgba(255,255,255,0.05)';
+      ctx.beginPath();
+      ctx.moveTo(glassX + glassW * 0.15, glassY);
+      ctx.lineTo(glassX + glassW * 0.35, glassY);
+      ctx.lineTo(glassX + glassW * 0.12, glassY + glassH);
+      ctx.lineTo(glassX - glassW * 0.05, glassY + glassH);
+      ctx.closePath();
+      ctx.fill();
+
+      // Prize Drop Chute (left side inside glass)
+      const chuteW = glassW * 0.18;
+      const chuteH = glassH * 0.36;
+      const chuteX = glassX + 6;
+      const chuteY = glassY + glassH - chuteH;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+      roundRect(ctx, chuteX, chuteY, chuteW, chuteH + 10, 10);
+      ctx.fill();
+      ctx.strokeStyle = '#f472b6';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.fillStyle = '#f9a8d4';
+      ctx.font = '800 10px "Be Vietnam Pro", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Ô NHẬN', chuteX + chuteW / 2, chuteY + 18);
+      ctx.fillText('THƯỞNG', chuteX + chuteW / 2, chuteY + 31);
+
+      // Floor cushion for plush toys
+      ctx.fillStyle = 'rgba(244, 114, 182, 0.16)';
+      ctx.fillRect(chuteX + chuteW + 6, glassY + glassH - 22, glassW - chuteW - 12, 22);
+
+      // Top Horizontal Rail
+      const railY = glassY + 14;
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(glassX, railY - 4, glassW, 8);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(glassX, railY - 3, glassW, 2.5);
+
+      // Claw Trolley & Cable
+      const cx = clawState.clawX * w;
+      const cy = clawState.clawY * h;
+      const plushRadius = Math.max(17, Math.min(25, Math.min(w, h) * 0.044));
+
+      // Draw non-grabbed plushies sorted by Y
+      const restPlush = clawState.plushies.filter((_, i) => i !== clawState.grabbedIdx);
+      restPlush.sort((a, b) => a.ny - b.ny);
+      restPlush.forEach(p => {
+        drawPlushToy(p.nx * w, p.ny * h, plushRadius, p, false, clawState.autoMode);
+      });
+
+      // Vertical Cable
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cx, railY);
+      ctx.lineTo(cx, cy);
+      ctx.stroke();
+
+      // Trolley block on rail
+      ctx.fillStyle = '#f59e0b';
+      roundRect(ctx, cx - 18, railY - 9, 36, 18, 5);
+      ctx.fill();
+      ctx.strokeStyle = '#fef08a';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Draw grabbed plush right beneath the claw prongs
+      if (clawState.grabbedIdx >= 0 && clawState.plushies[clawState.grabbedIdx]) {
+        const gp = clawState.plushies[clawState.grabbedIdx];
+        drawPlushToy(cx, cy + 32, plushRadius, gp, true, clawState.autoMode || gp.revealed);
+      }
+
+      // Claw Head & Prongs
+      ctx.save();
+      ctx.translate(cx, cy);
+      const spread = 0.25 + clawState.jawOpen * 0.55;
+
+      // Left prong
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-6, 4);
+      ctx.lineTo(-16 - spread * 14, 18);
+      ctx.lineTo(-10 - spread * 6, 36);
+      ctx.stroke();
+
+      // Right prong
+      ctx.beginPath();
+      ctx.moveTo(6, 4);
+      ctx.lineTo(16 + spread * 14, 18);
+      ctx.lineTo(10 + spread * 6, 36);
+      ctx.stroke();
+
+      // Center hub
+      ctx.fillStyle = '#ec4899';
+      ctx.beginPath();
+      ctx.arc(0, 4, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
+      // Speech / Status Bubble inside glass
+      if (clawState.speechText && performance.now() < clawState.speechUntil) {
+        ctx.font = '800 12px "Be Vietnam Pro", sans-serif';
+        const msg = clawState.speechText;
+        const bw = ctx.measureText(msg).width + 22;
+        const bx = Math.max(glassX + 10, Math.min(glassX + glassW - bw - 10, cx - bw / 2));
+        const by = glassY + 28;
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = 'rgba(15, 23, 42, 0.45)';
+        ctx.shadowBlur = 10;
+        roundRect(ctx, bx, by, bw, 26, 12);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = '#ec4899';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#0f172a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(msg, bx + bw / 2, by + 13);
+      }
+
+      ctx.restore();
+    }
+
+    function drawCurrentFrame() {
+      if (state.activeGame === 'wheel') drawWheel();
+      else if (state.activeGame === 'duck') drawDuckRace();
+      else if (state.activeGame === 'rocket') drawRocketGame();
+      else if (state.activeGame === 'melon') drawMelonHarvest();
+      else if (state.activeGame === 'claw') drawClawMachine();
+    }
+
+    // ==================== GIFT BOXES RENDER ====================
+    function renderGiftGrid() {
+      const grid = document.getElementById('giftGrid');
+      grid.innerHTML = '';
+      giftState.boxes.forEach((box, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `gift-card relative rounded-2xl p-4 bg-gradient-to-br ${box.gradient} border border-white/30 shadow-lg flex flex-col items-center justify-center gap-1.5 min-h-[108px] cursor-pointer`;
+        btn.dataset.idx = idx;
+        btn.innerHTML = `
+          <span class="absolute top-2 left-2.5 text-[11px] font-black bg-black/25 px-2 py-0.5 rounded-full text-white/90">#${box.boxNumber}</span>
+          <span class="text-4xl drop-shadow">🎁</span>
+          <span class="text-xs font-extrabold text-white tracking-wide uppercase">Hộp bí ẩn</span>
+        `;
+        btn.addEventListener('click', () => openGiftBox(idx, btn));
+        grid.appendChild(btn);
+      });
+    }
+
+    function openGiftBox(idx, btnEl) {
+      if (isPlaying || giftState.opening) return;
+      const box = giftState.boxes[idx];
+      if (!box) return;
+      isPlaying = true;
+      giftState.opening = true;
+      updatePlayButtonState();
+
+      btnEl.classList.add('gift-wiggle');
+      let ticks = 0;
+      const tickInt = setInterval(() => {
+        SoundFX.tick(520 + ticks * 60);
+        ticks++;
+        if (ticks >= 7) {
+          clearInterval(tickInt);
+          btnEl.classList.remove('gift-wiggle');
+          btnEl.innerHTML = `
+            <span class="text-3xl">🎉</span>
+            <span class="text-xs sm:text-sm font-black text-white text-center leading-tight">${escapeHtml(box.student.name)}</span>
+          `;
+          isPlaying = false;
+          giftState.opening = false;
+          updatePlayButtonState();
+          triggerWinner(box.student);
+        }
+      }, 110);
+    }
+
+    // ==================== START / ANIMATE GAMES ====================
+    function startActiveGame() {
+      const pool = getAvailableStudents();
+      if (pool.length === 0) {
+        showToast('Danh sách học sinh trống hoặc đã gọi hết!', 'warn');
+        return;
+      }
+      if (isPlaying) return;
+
+      if (state.activeGame === 'gift') {
+        const cards = document.querySelectorAll('#giftGrid button');
+        if (cards.length > 0) {
+          const randIdx = Math.floor(Math.random() * cards.length);
+          openGiftBox(randIdx, cards[randIdx]);
+        }
+        return;
+      }
+
+      isPlaying = true;
+      updatePlayButtonState();
+
+      if (state.activeGame === 'wheel') {
+        wheelState.velocity = 0.34 + Math.random() * 0.16;
+        wheelState.lastSliceIndex = -1;
+        animateWheel();
+      } else if (state.activeGame === 'duck') {
+        // Reset positions
+        duckState.racers.forEach(r => {
+          r.x = 0.06;
+          r.speed = 0.002 + Math.random() * 0.002;
+          r.boostTimer = Math.floor(Math.random() * 60);
+        });
+        duckState.finished = false;
+        SoundFX.quack();
+        animateDuckRace();
+      } else if (state.activeGame === 'rocket') {
+        rocketState.rockets.forEach(r => {
+          r.y = 0.84;
+          r.vy = 0.002 + Math.random() * 0.0025;
+        });
+        rocketState.launched = true;
+        rocketState.particles = [];
+        SoundFX.rocketBoost();
+        animateRocketGame();
+      } else if (state.activeGame === 'melon') {
+        const total = melonState.melons.length;
+        if (total === 0) {
+          isPlaying = false;
+          updatePlayButtonState();
+          return;
+        }
+        // If farmer is already near a melon, pick it with a quick suspense knock; otherwise go on a suspenseful fakeout tour!
+        if (melonState.nearIdx >= 0) {
+          isPlaying = false;
+          pickMelonByIndex(melonState.nearIdx);
+        } else {
+          const indices = Array.from({ length: total }, (_, i) => i);
+          for (let i = indices.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [indices[i], indices[j]] = [indices[j], indices[i]];
+          }
+          const stopCount = Math.min(total, total >= 4 ? (3 + Math.floor(Math.random() * 2)) : total);
+          melonState.visitQueue = indices.slice(0, stopCount);
+          const firstIdx = melonState.visitQueue.shift();
+          melonState.autoMode = true;
+          melonState.autoPickIdx = firstIdx;
+          melonState.targetX = melonState.melons[firstIdx].nx;
+          melonState.targetY = melonState.melons[firstIdx].ny;
+          melonState.inspectUntil = 0;
+          melonState.speechText = 'Đi dạo xem quả nào ngon nào...';
+          melonState.speechUntil = performance.now() + 2000;
+          SoundFX.tick(460);
+        }
+      } else if (state.activeGame === 'claw') {
+        const total = clawState.plushies.length;
+        if (total === 0) {
+          isPlaying = false;
+          updatePlayButtonState();
+          return;
+        }
+        // Build suspenseful auto-claw sequence: 1-2 hilarious slip-outs, then 1 solid grab!
+        const indices = Array.from({ length: total }, (_, i) => i);
+        for (let i = indices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+        const slipCount = total >= 3 ? (1 + Math.floor(Math.random() * 2)) : 0; // 1 or 2 fakeout slips
+        const queue = [];
+        for (let k = 0; k < slipCount; k++) {
+          queue.push({ idx: indices[k], willSlip: true });
+        }
+        queue.push({ idx: indices[slipCount], willSlip: false });
+
+        clawState.autoMode = true;
+        clawState.attemptQueue = queue;
+        clawState.currentAttempt = clawState.attemptQueue.shift();
+        clawState.phase = 'moving';
+        clawState.jawOpen = 1;
+        clawState.grabbedIdx = -1;
+        clawState.speechText = 'Bắt đầu săn thú bông nào...';
+        clawState.speechUntil = performance.now() + 2000;
+        SoundFX.tick(540);
+      }
+    }
+
+    function triggerManualClawDrop() {
+      if (state.activeGame !== 'claw' || clawState.phase !== 'idle' || clawState.plushies.length === 0) return;
+      // Find plush closest horizontally to clawX
+      let bestIdx = 0;
+      let bestDx = 999;
+      clawState.plushies.forEach((p, idx) => {
+        const d = Math.abs(p.nx - clawState.clawX);
+        if (d < bestDx) {
+          bestDx = d;
+          bestIdx = idx;
+        }
+      });
+      isPlaying = true;
+      updatePlayButtonState();
+      clawState.autoMode = false;
+      clawState.attemptQueue = [];
+      clawState.currentAttempt = { idx: bestIdx, willSlip: false };
+      clawState.phase = 'dropping';
+      clawState.jawOpen = 1;
+      clawState.grabbedIdx = -1;
+      SoundFX.tick(480);
+    }
+
+    function startClawLoop() {
+      if (clawState.loopId) cancelAnimationFrame(clawState.loopId);
+      function tick() {
+        if (state.activeGame !== 'claw') {
+          clawState.loopId = null;
+          return;
+        }
+        const now = performance.now();
+        clawState.ledPhase += 0.08;
+        const modalOpen = !document.getElementById('winnerModal').classList.contains('hidden');
+
+        // Animate any plushie that slipped and is falling back down
+        if (clawState.fallingPlush) {
+          const fp = clawState.fallingPlush;
+          const p = clawState.plushies[fp.idx];
+          if (p) {
+            fp.vy += 0.0018;
+            p.ny += fp.vy;
+            if (p.ny >= p.baseNy) {
+              p.ny = p.baseNy;
+              p.nx = p.baseNx;
+              clawState.fallingPlush = null;
+              SoundFX.knock();
+            }
+          } else {
+            clawState.fallingPlush = null;
+          }
+        }
+
+        if (!modalOpen) {
+          const topY = 0.2;
+          if (clawState.phase === 'idle') {
+            let dx = 0;
+            if (clawState.keys.left) dx -= 1;
+            if (clawState.keys.right) dx += 1;
+            if (dx !== 0) {
+              clawState.autoMode = false;
+              clawState.clawX = Math.max(0.27, Math.min(0.9, clawState.clawX + dx * 0.0052));
+            }
+          } else if (clawState.phase === 'moving' && clawState.currentAttempt) {
+            const target = clawState.plushies[clawState.currentAttempt.idx];
+            if (target) {
+              const diff = target.nx - clawState.clawX;
+              if (Math.abs(diff) > 0.008) {
+                clawState.clawX += Math.sign(diff) * Math.min(Math.abs(diff), 0.0042);
+              } else {
+                clawState.clawX = target.nx;
+                clawState.phase = 'dropping';
+                clawState.speechText = 'Thả càng xuống nào...';
+                clawState.speechUntil = now + 1300;
+                SoundFX.tick(520);
+              }
+            }
+          } else if (clawState.phase === 'dropping' && clawState.currentAttempt) {
+            const target = clawState.plushies[clawState.currentAttempt.idx];
+            const dropTargetY = target ? (target.ny - 0.075) : 0.68;
+            if (clawState.clawY < dropTargetY) {
+              clawState.clawY += 0.0062;
+            } else {
+              clawState.clawY = dropTargetY;
+              clawState.phase = 'grabbing';
+              clawState.pauseUntil = now + 450;
+              SoundFX.knock();
+            }
+          } else if (clawState.phase === 'grabbing' && clawState.currentAttempt) {
+            clawState.jawOpen = Math.max(0, clawState.jawOpen - 0.09);
+            if (now >= clawState.pauseUntil) {
+              clawState.grabbedIdx = clawState.currentAttempt.idx;
+              clawState.phase = 'lifting';
+              clawState.speechText = 'Kéo lên... hồi hộp quá!';
+              clawState.speechUntil = now + 1500;
+            }
+          } else if (clawState.phase === 'lifting' && clawState.currentAttempt) {
+            const att = clawState.currentAttempt;
+            const slipHeight = 0.44;
+            clawState.clawY -= 0.0042;
+            if (att.willSlip && clawState.clawY <= slipHeight) {
+              // Hilarious slip-out!
+              const droppedIdx = clawState.grabbedIdx;
+              const p = clawState.plushies[droppedIdx];
+              if (p) {
+                p.nx = clawState.clawX;
+                p.ny = clawState.clawY + 0.07;
+                clawState.fallingPlush = { idx: droppedIdx, vy: 0.002 };
+              }
+              clawState.grabbedIdx = -1;
+              clawState.jawOpen = 1;
+              clawState.phase = 'slipping';
+              clawState.pauseUntil = now + 1100;
+              clawState.speechText = CLAW_SLIP_LINES[Math.floor(Math.random() * CLAW_SLIP_LINES.length)];
+              clawState.speechUntil = now + 1800;
+              SoundFX.slip();
+            } else if (clawState.clawY <= topY) {
+              clawState.clawY = topY;
+              clawState.phase = 'carrying';
+              clawState.speechText = 'CHỐT BẠN NÀY! Kéo về ô thưởng!';
+              clawState.speechUntil = now + 1800;
+              SoundFX.tick(760);
+            }
+          } else if (clawState.phase === 'slipping') {
+            if (clawState.clawY > topY) {
+              clawState.clawY = Math.max(topY, clawState.clawY - 0.006);
+            } else if (now >= clawState.pauseUntil) {
+              if (clawState.attemptQueue.length > 0) {
+                clawState.currentAttempt = clawState.attemptQueue.shift();
+                clawState.phase = 'moving';
+              } else {
+                clawState.phase = 'idle';
+                isPlaying = false;
+                updatePlayButtonState();
+              }
+            }
+          } else if (clawState.phase === 'carrying') {
+            const chuteTargetX = 0.14;
+            if (clawState.clawX > chuteTargetX) {
+              clawState.clawX = Math.max(chuteTargetX, clawState.clawX - 0.0055);
+            } else {
+              clawState.phase = 'won';
+              const winIdx = clawState.grabbedIdx;
+              const winnerObj = clawState.plushies[winIdx];
+              if (winnerObj) winnerObj.revealed = true;
+              clawState.jawOpen = 1;
+              setTimeout(() => {
+                isPlaying = false;
+                clawState.phase = 'idle';
+                updatePlayButtonState();
+                if (winnerObj) triggerWinner(winnerObj.student);
+              }, 480);
+            }
+          }
+        }
+
+        drawClawMachine();
+        clawState.loopId = requestAnimationFrame(tick);
+      }
+      clawState.loopId = requestAnimationFrame(tick);
+    }
+
+    function pickMelonByIndex(idx) {
+      if (isPlaying || idx < 0 || idx >= melonState.melons.length) return;
+      isPlaying = true;
+      melonState.autoPickIdx = -1;
+      melonState.visitQueue = [];
+      melonState.inspectUntil = 0;
+      melonState.targetX = null;
+      melonState.targetY = null;
+      melonState.melons[idx].wobble = 1;
+      melonState.speechText = 'Bộp bộp... Chốt quả này!';
+      melonState.speechUntil = performance.now() + 1400;
+      SoundFX.knock();
+      updatePlayButtonState();
+      drawMelonHarvest();
+
+      setTimeout(() => {
+        melonState.melons[idx].wobble = 1;
+        SoundFX.knock();
+      }, 260);
+
+      setTimeout(() => {
+        melonState.pickedIdx = idx;
+        melonState.melons[idx].revealed = true;
+        drawMelonHarvest();
+        setTimeout(() => {
+          isPlaying = false;
+          updatePlayButtonState();
+          const winner = melonState.melons[idx];
+          if (winner) triggerWinner(winner.student);
+        }, 550);
+      }, 620);
+    }
+
+    function startMelonLoop() {
+      if (melonState.loopId) cancelAnimationFrame(melonState.loopId);
+      function tick() {
+        if (state.activeGame !== 'melon') {
+          melonState.loopId = null;
+          return;
+        }
+        melonState.cloudOffset += 0.25;
+        const modalOpen = !document.getElementById('winnerModal').classList.contains('hidden');
+
+        if (!modalOpen && melonState.pickedIdx < 0) {
+          const now = performance.now();
+          let dx = 0, dy = 0;
+          if (melonState.keys.left) dx -= 1;
+          if (melonState.keys.right) dx += 1;
+          if (melonState.keys.up) dy -= 1;
+          if (melonState.keys.down) dy += 1;
+
+          const manualSpeed = 0.0042;
+          const autoSpeed = 0.0033;
+
+          if (dx !== 0 || dy !== 0) {
+            // Manual control overrides click/auto target
+            melonState.targetX = null;
+            melonState.targetY = null;
+            melonState.autoPickIdx = -1;
+            melonState.autoMode = false;
+            melonState.visitQueue = [];
+            melonState.inspectUntil = 0;
+            if (isPlaying) {
+              isPlaying = false;
+              updatePlayButtonState();
+            }
+            const len = Math.hypot(dx, dy);
+            melonState.farmerX += (dx / len) * manualSpeed;
+            melonState.farmerY += (dy / len) * manualSpeed * 1.25;
+            melonState.stepPhase += 0.19;
+          } else if (melonState.inspectUntil > 0) {
+            // Farmer pauses beside a melon, knocks twice to listen, then either switches or picks!
+            const mIdx = melonState.inspectMelonIdx;
+            if (!melonState.inspectKnockDone && now >= melonState.inspectUntil - 650) {
+              melonState.inspectKnockDone = true;
+              if (mIdx >= 0 && melonState.melons[mIdx]) {
+                melonState.melons[mIdx].wobble = 1;
+                SoundFX.knock();
+              }
+            }
+            if (now >= melonState.inspectUntil) {
+              melonState.inspectUntil = 0;
+              melonState.inspectKnockDone = false;
+              if (melonState.visitQueue.length > 0) {
+                // Fakeout! Say something funny and walk to another melon instead
+                const nextIdx = melonState.visitQueue.shift();
+                melonState.autoPickIdx = nextIdx;
+                melonState.targetX = melonState.melons[nextIdx].nx;
+                melonState.targetY = melonState.melons[nextIdx].ny;
+                melonState.speechText = FARMER_FAKEOUT_LINES[Math.floor(Math.random() * FARMER_FAKEOUT_LINES.length)];
+                melonState.speechUntil = now + 2000;
+              } else if (mIdx >= 0) {
+                melonState.autoPickIdx = -1;
+                isPlaying = false;
+                pickMelonByIndex(mIdx);
+              }
+            }
+          } else if (melonState.targetX !== null && melonState.targetY !== null) {
+            const vx = melonState.targetX - melonState.farmerX;
+            const vy = melonState.targetY - melonState.farmerY;
+            const dist = Math.hypot(vx, vy);
+            if (dist > 0.032) {
+              // Slow down gently as farmer gets close to a melon
+              const slowFactor = dist < 0.12 ? 0.65 : 1;
+              melonState.farmerX += (vx / dist) * autoSpeed * slowFactor;
+              melonState.farmerY += (vy / dist) * autoSpeed * 1.25 * slowFactor;
+              melonState.stepPhase += 0.16 * slowFactor;
+            } else {
+              melonState.targetX = null;
+              melonState.targetY = null;
+              if (melonState.autoPickIdx >= 0) {
+                const currIdx = melonState.autoPickIdx;
+                melonState.inspectMelonIdx = currIdx;
+                melonState.inspectKnockDone = false;
+                melonState.inspectUntil = now + 1150;
+                if (melonState.melons[currIdx]) {
+                  melonState.melons[currIdx].wobble = 1;
+                }
+                SoundFX.knock();
+                melonState.speechText = 'Bộp bộp... nghe thử quả này...';
+                melonState.speechUntil = now + 1150;
+              }
+            }
+          }
+
+          // Clamp farmer inside garden bounds
+          melonState.farmerX = Math.max(0.06, Math.min(0.94, melonState.farmerX));
+          melonState.farmerY = Math.max(0.27, Math.min(0.91, melonState.farmerY));
+
+          // Find nearest melon within picking range
+          let bestIdx = -1;
+          let bestDist = 0.11;
+          melonState.melons.forEach((m, idx) => {
+            const d = Math.hypot((m.nx - melonState.farmerX) * 1.1, m.ny - melonState.farmerY);
+            if (d < bestDist) {
+              bestDist = d;
+              bestIdx = idx;
+            }
+            if (m.wobble > 0) m.wobble = Math.max(0, m.wobble - 0.05);
+          });
+
+          if (bestIdx !== melonState.nearIdx) {
+            melonState.nearIdx = bestIdx;
+            if (bestIdx >= 0) {
+              melonState.melons[bestIdx].wobble = 1;
+              SoundFX.tick(520);
+            }
+            updateMelonPickUI();
+          }
+        }
+
+        drawMelonHarvest();
+        melonState.loopId = requestAnimationFrame(tick);
+      }
+      melonState.loopId = requestAnimationFrame(tick);
+    }
+
+    function updateMelonPickUI() {
+      const pickBtn = document.getElementById('melonPickBtn');
+      if (!pickBtn) return;
+      if (melonState.nearIdx >= 0) {
+        pickBtn.classList.remove('opacity-60');
+        pickBtn.classList.add('ring-2', 'ring-amber-300');
+      } else {
+        pickBtn.classList.add('opacity-60');
+        pickBtn.classList.remove('ring-2', 'ring-amber-300');
+      }
+      if (state.activeGame === 'melon') updatePlayButtonState();
+    }
+
+    function animateWheel() {
+      if (animId) cancelAnimationFrame(animId);
+      const pool = getAvailableStudents();
+      const sliceAngle = (Math.PI * 2) / pool.length;
+
+      function step() {
+        wheelState.angle = (wheelState.angle + wheelState.velocity) % (Math.PI * 2);
+        wheelState.velocity *= 0.986;
+        wheelState.ledPhase += 0.25;
+
+        // Calculate current pointer slice (pointer is at -PI/2 => 1.5 * PI)
+        const normalized = ((Math.PI * 1.5 - wheelState.angle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        const currentIdx = Math.floor(normalized / sliceAngle) % pool.length;
+        if (currentIdx !== wheelState.lastSliceIndex) {
+          wheelState.lastSliceIndex = currentIdx;
+          SoundFX.tick(520 + Math.min(400, wheelState.velocity * 900));
+        }
+
+        drawWheel();
+
+        if (wheelState.velocity > 0.0022) {
+          animId = requestAnimationFrame(step);
+        } else {
+          isPlaying = false;
+          updatePlayButtonState();
+          const winner = pool[currentIdx];
+          if (winner) triggerWinner(winner);
+        }
+      }
+      animId = requestAnimationFrame(step);
+    }
+
+    function animateDuckRace() {
+      if (animId) cancelAnimationFrame(animId);
+      let frameCount = 0;
+
+      function step() {
+        frameCount++;
+        duckState.wavePhase += 0.09;
+        let winner = null;
+
+        duckState.racers.forEach(r => {
+          r.boostTimer--;
+          if (r.boostTimer <= 0) {
+            r.speed = 0.0014 + Math.random() * 0.0044;
+            r.boostTimer = 18 + Math.floor(Math.random() * 35);
+          }
+          r.x += r.speed;
+          if (r.x >= 0.87 && !winner) {
+            winner = r.student;
+          }
+        });
+
+        if (frameCount % 38 === 0) SoundFX.quack();
+        drawDuckRace();
+
+        if (!winner) {
+          animId = requestAnimationFrame(step);
+        } else {
+          isPlaying = false;
+          updatePlayButtonState();
+          triggerWinner(winner);
+        }
+      }
+      animId = requestAnimationFrame(step);
+    }
+
+    function animateRocketGame() {
+      if (animId) cancelAnimationFrame(animId);
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      const count = rocketState.rockets.length;
+      const colW = w / Math.max(1, count);
+      let frameCount = 0;
+
+      function step() {
+        frameCount++;
+        let winner = null;
+
+        // Scroll stars downward for speed illusion
+        rocketState.stars.forEach(s => {
+          s.y += s.speed * 4;
+          if (s.y > h) {
+            s.y = 0;
+            s.x = Math.random() * w;
+          }
+        });
+
+        rocketState.rockets.forEach((r, idx) => {
+          if (frameCount % 20 === 0) {
+            r.vy = 0.0018 + Math.random() * 0.0046;
+          }
+          r.y -= r.vy;
+
+          // Spawn exhaust smoke/sparks
+          if (Math.random() < 0.5) {
+            rocketState.particles.push({
+              x: colW * idx + colW / 2 + (Math.random() - 0.5) * 10,
+              y: r.y * h + 22,
+              size: Math.random() * 3.5 + 1.5,
+              color: Math.random() > 0.4 ? '#fb923c' : '#fde047',
+              life: 0.9
+            });
+          }
+
+          if (r.y <= 0.16 && !winner) {
+            winner = r.student;
+          }
+        });
+
+        rocketState.particles.forEach(p => {
+          p.y += 2.2;
+          p.life -= 0.04;
+        });
+        rocketState.particles = rocketState.particles.filter(p => p.life > 0);
+
+        if (frameCount % 35 === 0) SoundFX.tick(340 + Math.random() * 140);
+        drawRocketGame();
+
+        if (!winner) {
+          animId = requestAnimationFrame(step);
+        } else {
+          isPlaying = false;
+          rocketState.launched = false;
+          updatePlayButtonState();
+          triggerWinner(winner);
+        }
+      }
+      animId = requestAnimationFrame(step);
+    }
+
+    // ==================== WINNER MODAL & TIMER ====================
+    let winnerTimerInterval = null;
+    let remainingSeconds = 60;
+    let timerRunning = false;
+
+    function triggerWinner(student) {
+      currentWinner = student;
+      SoundFX.fanfare();
+
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 90, spread: 75, origin: { y: 0.58 } });
+        setTimeout(() => {
+          confetti({ particleCount: 55, angle: 60, spread: 55, origin: { x: 0.1 } });
+          confetti({ particleCount: 55, angle: 120, spread: 55, origin: { x: 0.9 } });
+        }, 250);
+      }
+
+      document.getElementById('winnerNameText').textContent = student.name;
+      const promptEl = document.getElementById('winnerFunPrompt');
+      if (state.showFunPrompt) {
+        promptEl.textContent = FUN_PROMPTS[Math.floor(Math.random() * FUN_PROMPTS.length)];
+        promptEl.classList.remove('hidden');
+      } else {
+        promptEl.classList.add('hidden');
+      }
+
+      // Timer Setup
+      clearWinnerTimer();
+      const timerBox = document.getElementById('winnerTimerBox');
+      if (state.timerSeconds > 0 && getEffectivePermissions(currentUser.id).features.includes('timer')) {
+        timerBox.classList.remove('hidden');
+        remainingSeconds = state.timerSeconds;
+        timerRunning = false;
+        updateTimerDisplay();
+        document.getElementById('timerStartPauseBtn').textContent = 'Bắt đầu đếm';
+      } else {
+        timerBox.classList.add('hidden');
+      }
+
+      document.getElementById('winnerModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function clearWinnerTimer() {
+      if (winnerTimerInterval) {
+        clearInterval(winnerTimerInterval);
+        winnerTimerInterval = null;
+      }
+      timerRunning = false;
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+      const secs = String(remainingSeconds % 60).padStart(2, '0');
+      const el = document.getElementById('winnerTimerDisplay');
+      el.textContent = `${mins}:${secs}`;
+      el.className = `text-2xl font-black font-mono ${remainingSeconds <= 10 ? 'text-rose-400' : 'text-white'}`;
+    }
+
+    document.getElementById('timerStartPauseBtn').addEventListener('click', () => {
+      if (timerRunning) {
+        clearWinnerTimer();
+        document.getElementById('timerStartPauseBtn').textContent = 'Tiếp tục';
+      } else {
+        if (remainingSeconds <= 0) remainingSeconds = state.timerSeconds;
+        timerRunning = true;
+        document.getElementById('timerStartPauseBtn').textContent = 'Tạm dừng';
+        winnerTimerInterval = setInterval(() => {
+          remainingSeconds--;
+          updateTimerDisplay();
+          if (remainingSeconds <= 5 && remainingSeconds > 0) SoundFX.tick(760);
+          if (remainingSeconds <= 0) {
+            clearWinnerTimer();
+            SoundFX.alarm();
+            document.getElementById('timerStartPauseBtn').textContent = 'Hết giờ!';
+            showToast('⏰ Hết thời gian trả lời bài cũ!', 'warn');
+          }
+        }, 1000);
+      }
+    });
+
+    document.getElementById('timerResetBtn').addEventListener('click', () => {
+      clearWinnerTimer();
+      remainingSeconds = state.timerSeconds;
+      updateTimerDisplay();
+      document.getElementById('timerStartPauseBtn').textContent = 'Bắt đầu đếm';
+    });
+
+    function handleWinnerChoice(removeFromPool) {
+      if (!currentWinner) return;
+      clearWinnerTimer();
+      const cls = getActiveClass();
+      const pickedName = currentWinner.name;
+
+      if (removeFromPool) {
+        const target = cls.students.find(s => s.id === currentWinner.id);
+        if (target) target.called = true;
+      }
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      cls.history.unshift({
+        id: uid(),
+        studentName: pickedName,
+        status: removeFromPool ? 'removed' : 'kept',
+        time: timeStr,
+        game: state.activeGame
+      });
+
+      saveState();
+      document.getElementById('winnerModal').classList.add('hidden');
+      currentWinner = null;
+      refreshAllUI();
+
+      if (removeFromPool) {
+        showToast(`Đã bỏ ${pickedName} khỏi vòng — sẵn sàng quay tiếp!`, 'success');
+      } else {
+        showToast(`Vẫn giữ ${pickedName} trong vòng — sẵn sàng quay tiếp!`, 'info');
+      }
+    }
+
+    document.getElementById('winnerKeepBtn').addEventListener('click', () => handleWinnerChoice(false));
+    document.getElementById('winnerRemoveBtn').addEventListener('click', () => handleWinnerChoice(true));
+
+    // ==================== UI RENDERING & BINDINGS ====================
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function updatePlayButtonState() {
+      const btn = document.getElementById('playActionBtn');
+      const lbl = document.getElementById('playActionLabel');
+      const pool = getAvailableStudents();
+      btn.disabled = isPlaying || pool.length === 0;
+
+      const labels = {
+        wheel: isPlaying ? 'ĐANG QUAY...' : 'QUAY NGAY!',
+        duck: isPlaying ? 'VỊT ĐANG ĐUA...' : 'XUẤT PHÁT ĐUA VỊT!',
+        rocket: isPlaying ? 'ĐANG PHÓNG...' : 'PHÓNG TÊN LỬA!',
+        gift: isPlaying ? 'ĐANG MỞ HỘP...' : 'MỞ HỘP NGẪU NHIÊN!',
+                melon: isPlaying ? 'BÁC ĐANG ĐI HÁI...' : (melonState.nearIdx >= 0 ? 'HÁI QUẢ DƯA NÀY!' : 'TỰ ĐỘNG HÁI NGẪU NHIÊN'),
+        claw: isPlaying ? 'CÀNG ĐANG GẮP...' : 'TỰ ĐỘNG GẮP NGẪU NHIÊN'
+      };
+      lbl.textContent = labels[state.activeGame] || 'BẮT ĐẦU!';
+    }
+
+    function renderClassSelect() {
+      const sel = document.getElementById('classSelect');
+      sel.innerHTML = '';
+      state.classes.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = c.name;
+        opt.className = 'bg-slate-900 text-white';
+        if (c.id === state.activeClassId) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderStudentsList() {
+      const cls = getActiveClass();
+      const listEl = document.getElementById('studentListEl');
+      const avail = getAvailableStudents();
+
+      document.getElementById('sideCountStudents').textContent = cls.students.length;
+      document.getElementById('poolCountBadge').textContent = `Còn ${avail.length} / ${cls.students.length} học sinh`;
+
+      const emptyOverlay = document.getElementById('emptyPoolOverlay');
+      if (avail.length === 0 && cls.students.length > 0) {
+        emptyOverlay.classList.remove('hidden');
+      } else {
+        emptyOverlay.classList.add('hidden');
+      }
+
+      if (cls.students.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-10 text-xs text-slate-400">Chưa có học sinh nào. Hãy thêm tên hoặc dán danh sách ở trên!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = '';
+      cls.students.forEach((s, idx) => {
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between gap-2 px-3 py-2 rounded-xl border transition ${
+          s.called
+            ? 'bg-slate-900/35 border-white/5 opacity-60'
+            : 'bg-slate-900/70 border-white/10 hover:border-white/25'
+        }`;
+        row.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-6 h-6 rounded-lg text-[11px] font-bold flex items-center justify-center shrink-0" style="background:${PALETTE[idx % PALETTE.length]}33; color:${PALETTE[idx % PALETTE.length]}">${idx + 1}</span>
+            <span class="text-sm font-medium truncate ${s.called ? 'line-through text-slate-400' : 'text-white'}">${escapeHtml(s.name)}</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button data-act="toggle" title="${s.called ? 'Đánh dấu chưa gọi' : 'Đánh dấu đã gọi'}" class="p-1.5 rounded-lg hover:bg-white/10 text-xs ${s.called ? 'text-amber-300' : 'text-emerald-400'}">
+              <i data-lucide="${s.called ? 'rotate-ccw' : 'check'}" class="w-3.5 h-3.5"></i>
+            </button>
+            <button data-act="delete" title="Xóa học sinh" class="p-1.5 rounded-lg hover:bg-rose-500/20 text-slate-400 hover:text-rose-300">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `;
+        row.querySelector('[data-act="toggle"]').addEventListener('click', () => {
+          s.called = !s.called;
+          saveState();
+          refreshAllUI();
+        });
+        row.querySelector('[data-act="delete"]').addEventListener('click', () => {
+          cls.students = cls.students.filter(item => item.id !== s.id);
+          saveState();
+          refreshAllUI();
+        });
+        listEl.appendChild(row);
+      });
+      lucide.createIcons();
+    }
+
+    function renderHistoryList() {
+      const cls = getActiveClass();
+      const el = document.getElementById('historyListEl');
+      document.getElementById('sideCountHistory').textContent = cls.history.length;
+
+      if (cls.history.length === 0) {
+        el.innerHTML = `<div class="text-center py-10 text-xs text-slate-400">Chưa có lượt kiểm tra bài cũ nào.</div>`;
+        return;
+      }
+
+      const gameIcons = { wheel: '🎡', duck: '🦆', rocket: '🚀', gift: '🎁', melon: '🍉', claw: '🧸' };
+      el.innerHTML = '';
+      cls.history.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'glass-card rounded-xl p-3 flex items-start justify-between gap-2';
+        const isKept = item.status === 'kept';
+        card.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span>${gameIcons[item.game] || '🎯'}</span>
+              <span class="text-sm font-bold text-white truncate">${escapeHtml(item.studentName)}</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-0.5">${item.time}</p>
+          </div>
+          <div class="shrink-0">
+            ${isKept
+              ? `<span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/35 text-sky-200 text-[11px] font-bold">Giữ lại</span>`
+              : `<span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/35 text-amber-200 text-[11px] font-bold">Đã bỏ</span>`
+            }
+          </div>
+        `;
+        el.appendChild(card);
+      });
+    }
+
+    function renderGameModeUI() {
+      const badges = {
+        wheel: '🎡 Vòng Quay Kỳ Diệu',
+        duck: '🦆 Đua Vịt Vui Nhộn',
+        rocket: '🚀 Phóng Tên Lửa Vũ Trụ',
+        gift: '🎁 Hộp Quà Bí Ẩn',
+        melon: '🍉 Bác Nông Dân Đi Hái Dưa',
+        claw: '🧸 Máy Gắp Thú Bông'
+      };
+      document.getElementById('stageBadge').textContent = badges[state.activeGame];
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.game === state.activeGame);
+      });
+
+      const canvasWrap = document.getElementById('canvasStageWrap');
+      const giftWrap = document.getElementById('giftStageWrap');
+      const melonCtrl = document.getElementById('melonControlsOverlay');
+      const clawCtrl = document.getElementById('clawControlsOverlay');
+      if (state.activeGame === 'gift') {
+        canvasWrap.classList.add('hidden');
+        giftWrap.classList.remove('hidden');
+        if (melonCtrl) melonCtrl.classList.add('hidden');
+        if (clawCtrl) clawCtrl.classList.add('hidden');
+      } else {
+        giftWrap.classList.add('hidden');
+        canvasWrap.classList.remove('hidden');
+        if (melonCtrl) melonCtrl.classList.toggle('hidden', state.activeGame !== 'melon');
+        if (clawCtrl) clawCtrl.classList.toggle('hidden', state.activeGame !== 'claw');
+        resizeCanvas();
+        if (state.activeGame === 'melon') {
+          updateMelonPickUI();
+          startMelonLoop();
+        } else if (state.activeGame === 'claw') {
+          startClawLoop();
+        }
+      }
+      updatePlayButtonState();
+    }
+
+    function renderSettingsUI() {
+      document.getElementById('noRepeatToggle').checked = state.noRepeat;
+      document.getElementById('showPromptToggle').checked = state.showFunPrompt;
+      document.getElementById('timerSettingLabel').textContent = state.timerSeconds > 0 ? `${state.timerSeconds} giây` : 'Tắt';
+      document.querySelectorAll('.timer-opt').forEach(btn => {
+        const val = Number(btn.dataset.timer);
+        if (val === state.timerSeconds) {
+          btn.className = 'timer-opt active py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950';
+        } else {
+          btn.className = 'timer-opt py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-300 hover:bg-white/15';
+        }
+      });
+
+      const soundBtn = document.getElementById('soundToggleBtn');
+      soundBtn.innerHTML = state.soundEnabled
+        ? `<i data-lucide="volume-2" class="w-4 h-4 text-emerald-400"></i><span>Âm thanh: Bật</span>`
+        : `<i data-lucide="volume-x" class="w-4 h-4 text-rose-400"></i><span>Âm thanh: Tắt</span>`;
+      lucide.createIcons();
+    }
+
+    function applyPermissionsToUI() {
+      const perms = getEffectivePermissions(currentUser.id);
+      const allowedGames = Array.isArray(perms.games) && perms.games.length > 0 ? perms.games : ['wheel'];
+      const allowedFeatures = Array.isArray(perms.features) ? perms.features : [];
+
+      document.querySelectorAll('#mainNav .tab-btn').forEach(btn => {
+        const g = btn.dataset.game;
+        const ok = allowedGames.includes(g);
+        btn.classList.toggle('hidden', !ok);
+      });
+
+      if (!allowedGames.includes(state.activeGame)) {
+        state.activeGame = allowedGames[0];
+      }
+
+      const csvBtn = document.getElementById('exportCsvBtn');
+      if (csvBtn) csvBtn.classList.toggle('hidden', !allowedFeatures.includes('exportCsv'));
+      const presBtn = document.getElementById('presentModeBtn');
+      if (presBtn) presBtn.classList.toggle('hidden', !allowedFeatures.includes('presentMode'));
+
+      const adminBtn = document.getElementById('openAdminPanelBtn');
+      if (adminBtn) adminBtn.classList.toggle('hidden', !isAdminSession);
+    }
+
+    function renderAccountHeader() {
+      const lbl = document.getElementById('currentUserNameLabel');
+      if (lbl) {
+        lbl.textContent = isAdminSession
+          ? '🛡️ Quản trị viên (admin)'
+          : `${currentUser.displayName} (${currentUser.id})`;
+      }
+      applyPermissionsToUI();
+    }
+
+    function renderSavedUsersList() {
+      const box = document.getElementById('savedUsersList');
+      if (!box) return;
+      box.innerHTML = '';
+      usersIndex.forEach(u => {
+        const isCurrent = u.id === currentUser.id;
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${
+          isCurrent ? 'bg-indigo-500/25 border-indigo-400/50' : 'bg-slate-900/65 border-white/10'
+        }`;
+        row.innerHTML = `
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-white truncate">${escapeHtml(u.displayName)} <span class="text-slate-400 font-normal">(${escapeHtml(u.id)})</span></p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${isCurrent
+              ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/25 text-emerald-200 text-[10px] font-bold">Đang dùng</span>`
+              : `<button type="button" data-switch="${escapeHtml(u.id)}" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition">Chuyển</button>`
+            }
+          </div>
+        `;
+        const sw = row.querySelector('[data-switch]');
+        if (sw) {
+          sw.addEventListener('click', () => switchToUser(u));
+        }
+        box.appendChild(row);
+      });
+    }
+
+    async function switchToUser(userObj) {
+      currentUser = userObj;
+      try { localStorage.setItem(ACTIVE_USER_KEY, userObj.id); } catch (e) {}
+      state = loadStateForUser(userObj.id);
+      SoundFX.setEnabled(state.soundEnabled);
+      refreshAllUI();
+      renderSavedUsersList();
+      document.getElementById('accountModal').classList.add('hidden');
+      showToast(`Đã chuyển sang tài khoản ${userObj.displayName}`, 'success');
+      if (getCloudUrl()) {
+        await pullStateFromCloud(userObj, false);
+      }
+    }
+
+    function refreshAllUI() {
+      renderAccountHeader();
+      renderClassSelect();
+      renderStudentsList();
+      renderHistoryList();
+      renderSettingsUI();
+      setupGameParticipants();
+      renderGameModeUI();
+      drawCurrentFrame();
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (isPlaying) return;
+        state.activeGame = btn.dataset.game;
+        saveState();
+        renderGameModeUI();
+        drawCurrentFrame();
+      });
+    });
+
+    document.querySelectorAll('.side-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.side;
+        document.querySelectorAll('.side-tab').forEach(b => {
+          const isAct = b.dataset.side === target;
+          b.className = isAct
+            ? 'side-tab active py-2 rounded-lg text-xs font-bold bg-indigo-500 text-white transition'
+            : 'side-tab py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+        });
+        document.getElementById('sidePanelStudents').classList.toggle('hidden', target !== 'students');
+        document.getElementById('sidePanelStudents').classList.toggle('flex', target === 'students');
+        document.getElementById('sidePanelHistory').classList.toggle('hidden', target !== 'history');
+        document.getElementById('sidePanelHistory').classList.toggle('flex', target === 'history');
+        document.getElementById('sidePanelSettings').classList.toggle('hidden', target !== 'settings');
+        document.getElementById('sidePanelSettings').classList.toggle('flex', target === 'settings');
+      });
+    });
+
+    document.getElementById('playActionBtn').addEventListener('click', startActiveGame);
+
+    document.getElementById('shufflePoolBtn').addEventListener('click', () => {
+      if (isPlaying) return;
+      const cls = getActiveClass();
+      for (let i = cls.students.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cls.students[i], cls.students[j]] = [cls.students[j], cls.students[i]];
+      }
+      saveState();
+      refreshAllUI();
+      SoundFX.tick(620);
+      showToast('Đã xáo trộn thứ tự học sinh!', 'info');
+    });
+
+    function resetAllCalled() {
+      const cls = getActiveClass();
+      cls.students.forEach(s => s.called = false);
+      saveState();
+      refreshAllUI();
+      showToast('Đã đặt lại toàn bộ học sinh về trạng thái chưa gọi!', 'success');
+    }
+    document.getElementById('resetCalledBtn').addEventListener('click', resetAllCalled);
+    document.getElementById('emptyResetBtn').addEventListener('click', resetAllCalled);
+
+    // Quick Add Student
+    function addSingleStudent() {
+      const inp = document.getElementById('quickAddInput');
+      const name = inp.value.trim();
+      if (!name) return;
+      getActiveClass().students.push({ id: uid(), name, called: false });
+      inp.value = '';
+      saveState();
+      refreshAllUI();
+      showToast(`Đã thêm "${name}"`, 'success');
+    }
+    document.getElementById('quickAddBtn').addEventListener('click', addSingleStudent);
+    document.getElementById('quickAddInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') addSingleStudent();
+    });
+
+    // Bulk Modal
+    document.getElementById('openBulkModalBtn').addEventListener('click', () => {
+      document.getElementById('bulkTextarea').value = getActiveClass().students.map(s => s.name).join('\n');
+      document.getElementById('bulkModal').classList.remove('hidden');
+    });
+    function closeBulkModal() {
+      document.getElementById('bulkModal').classList.add('hidden');
+    }
+    document.getElementById('closeBulkModalBtn').addEventListener('click', closeBulkModal);
+    document.getElementById('cancelBulkBtn').addEventListener('click', closeBulkModal);
+    document.getElementById('saveBulkBtn').addEventListener('click', () => {
+      const raw = document.getElementById('bulkTextarea').value;
+      const lines = raw
+        .split(/\r?\n/)
+        .map(line => line.replace(/^\s*\d+[\.\-\)\s]+/, '').trim())
+        .filter(Boolean);
+      if (lines.length === 0) {
+        showToast('Vui lòng nhập ít nhất 1 tên học sinh!', 'warn');
+        return;
+      }
+      const cls = getActiveClass();
+      const replace = document.getElementById('bulkReplaceToggle').checked;
+      const newItems = lines.map(name => ({ id: uid(), name, called: false }));
+      cls.students = replace ? newItems : cls.students.concat(newItems);
+      saveState();
+      closeBulkModal();
+      refreshAllUI();
+      showToast(`Đã cập nhật ${lines.length} học sinh!`, 'success');
+    });
+
+    // File Import (.txt / .csv)
+    document.getElementById('importFileInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const text = String(ev.target.result || '');
+        const lines = text
+          .split(/\r?\n/)
+          .map(l => l.split(',')[0].replace(/^["']|["']$/g, '').replace(/^\s*\d+[\.\-\)\s]+/, '').trim())
+          .filter(l => l && l.toLowerCase() !== 'họ tên' && l.toLowerCase() !== 'tên' && l.toLowerCase() !== 'name');
+        if (lines.length === 0) {
+          showToast('Không tìm thấy tên học sinh hợp lệ trong tệp!', 'warn');
+          return;
+        }
+        getActiveClass().students = lines.map(name => ({ id: uid(), name, called: false }));
+        saveState();
+        refreshAllUI();
+        showToast(`Đã nhập ${lines.length} học sinh từ tệp!`, 'success');
+      };
+      reader.readAsText(file, 'UTF-8');
+      e.target.value = '';
+    });
+
+    function toNoAccent(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D');
+    }
+
+    // Export CSV (ASCII without Vietnamese diacritics to prevent font issues)
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const cls = getActiveClass();
+      if (cls.history.length === 0) {
+        showToast('Chưa có lịch sử để xuất tệp!', 'warn');
+        return;
+      }
+      const safeClassName = toNoAccent(cls.name);
+      const rows = [['STT', 'Lop', 'Ho_va_ten', 'Trang_thai', 'Thoi_gian']];
+      cls.history.forEach((h, i) => {
+        rows.push([
+          i + 1,
+          safeClassName,
+          toNoAccent(h.studentName),
+          h.status === 'kept' ? 'Giu lai quay tiep' : 'Da bo khoi vong',
+          toNoAccent(h.time)
+        ]);
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=ascii;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const safeFileSlug = safeClassName.replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'Lop';
+      a.download = `KiemTraBaiCu_${safeFileSlug}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Đã tải xuống tệp CSV không dấu!', 'success');
+    });
+
+    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+      getActiveClass().history = [];
+      saveState();
+      renderHistoryList();
+      showToast('Đã xóa lịch sử gọi tên!', 'info');
+    });
+
+    // Settings Listeners
+    document.getElementById('noRepeatToggle').addEventListener('change', e => {
+      state.noRepeat = e.target.checked;
+      saveState();
+      refreshAllUI();
+    });
+    document.getElementById('showPromptToggle').addEventListener('change', e => {
+      state.showFunPrompt = e.target.checked;
+      saveState();
+    });
+    document.querySelectorAll('.timer-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.timerSeconds = Number(btn.dataset.timer);
+        saveState();
+        renderSettingsUI();
+      });
+    });
+
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      SoundFX.setEnabled(state.soundEnabled);
+      saveState();
+      renderSettingsUI();
+      if (state.soundEnabled) SoundFX.tick(720);
+    });
+
+    // Presentation Mode (Full Screen)
+    function applyPresentMode(enable) {
+      state.presentMode = enable;
+      const btn = document.getElementById('presentModeBtn');
+      if (enable) {
+        document.body.classList.add('present-full');
+        btn.innerHTML = `<i data-lucide="minimize-2" class="w-4 h-4"></i><span>Thoát chiếu lớn</span>`;
+      } else {
+        document.body.classList.remove('present-full');
+        btn.innerHTML = `<i data-lucide="maximize-2" class="w-4 h-4"></i><span>Chiếu lớn</span>`;
+      }
+      lucide.createIcons();
+      setTimeout(resizeCanvas, 80);
+      setTimeout(resizeCanvas, 260);
+    }
+
+    function togglePresentMode() {
+      const nextState = !state.presentMode;
+      applyPresentMode(nextState);
+      try {
+        if (nextState) {
+          const el = document.documentElement;
+          if (!document.fullscreenElement && el.requestFullscreen) {
+            el.requestFullscreen().catch(() => {});
+          }
+        } else {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+        }
+      } catch (e) {}
+    }
+
+    document.getElementById('presentModeBtn').addEventListener('click', togglePresentMode);
+    document.getElementById('exitPresentBtn').addEventListener('click', () => {
+      if (state.presentMode) togglePresentMode();
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && state.presentMode) {
+        applyPresentMode(false);
+      } else {
+        setTimeout(resizeCanvas, 100);
+      }
+    });
+
+    // Class Management
+    document.getElementById('classSelect').addEventListener('change', e => {
+      state.activeClassId = e.target.value;
+      saveState();
+      refreshAllUI();
+    });
+
+    let textModalCallback = null;
+    function openTextModal(title, initialVal, cb) {
+      document.getElementById('textInputModalTitle').textContent = title;
+      const inp = document.getElementById('textInputModalField');
+      inp.value = initialVal || '';
+      textModalCallback = cb;
+      document.getElementById('textInputModal').classList.remove('hidden');
+      setTimeout(() => inp.focus(), 50);
+    }
+    function closeTextModal() {
+      document.getElementById('textInputModal').classList.add('hidden');
+      textModalCallback = null;
+    }
+    document.getElementById('textInputCancelBtn').addEventListener('click', closeTextModal);
+    document.getElementById('textInputConfirmBtn').addEventListener('click', () => {
+      const val = document.getElementById('textInputModalField').value.trim();
+      if (val && textModalCallback) textModalCallback(val);
+      closeTextModal();
+    });
+    document.getElementById('textInputModalField').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('textInputConfirmBtn').click();
+    });
+
+    document.getElementById('addClassBtn').addEventListener('click', () => {
+      openTextModal('Thêm lớp học mới', '', name => {
+        const newCls = {
+          id: uid(),
+          name,
+          students: SAMPLE_STUDENTS.slice(0, 10).map(n => ({ id: uid(), name: n, called: false })),
+          history: []
+        };
+        state.classes.push(newCls);
+        state.activeClassId = newCls.id;
+        saveState();
+        refreshAllUI();
+        showToast(`Đã tạo lớp "${name}"`, 'success');
+      });
+    });
+
+    document.getElementById('renameClassBtn').addEventListener('click', () => {
+      const cls = getActiveClass();
+      openTextModal('Đổi tên lớp', cls.name, name => {
+        cls.name = name;
+        saveState();
+        refreshAllUI();
+        showToast(`Đã đổi tên thành "${name}"`, 'success');
+      });
+    });
+
+    document.getElementById('deleteClassBtn').addEventListener('click', () => {
+      if (state.classes.length <= 1) {
+        showToast('Cần giữ lại ít nhất 1 lớp học!', 'warn');
+        return;
+      }
+      const cls = getActiveClass();
+      state.classes = state.classes.filter(c => c.id !== cls.id);
+      state.activeClassId = state.classes[0].id;
+      saveState();
+      refreshAllUI();
+      showToast(`Đã xóa lớp "${cls.name}"`, 'info');
+    });
+
+    // Melon D-Pad Controls (Mouse & Touch hold)
+    document.querySelectorAll('.melon-dpad').forEach(btn => {
+      const dir = btn.dataset.dir;
+      const startMove = e => {
+        e.preventDefault();
+        melonState.keys[dir] = true;
+      };
+      const stopMove = () => {
+        melonState.keys[dir] = false;
+      };
+      btn.addEventListener('pointerdown', startMove);
+      btn.addEventListener('pointerup', stopMove);
+      btn.addEventListener('pointerleave', stopMove);
+      btn.addEventListener('pointercancel', stopMove);
+    });
+
+    // Claw Machine D-Pad Controls
+    document.querySelectorAll('.claw-dpad').forEach(btn => {
+      const dir = btn.dataset.clawdir;
+      const startMove = e => {
+        e.preventDefault();
+        clawState.keys[dir] = true;
+      };
+      const stopMove = () => {
+        clawState.keys[dir] = false;
+      };
+      btn.addEventListener('pointerdown', startMove);
+      btn.addEventListener('pointerup', stopMove);
+      btn.addEventListener('pointerleave', stopMove);
+      btn.addEventListener('pointercancel', stopMove);
+    });
+
+    document.getElementById('clawDropBtn').addEventListener('click', triggerManualClawDrop);
+
+    document.getElementById('melonPickBtn').addEventListener('click', () => {
+      if (state.activeGame !== 'melon') return;
+      if (melonState.nearIdx >= 0) {
+        pickMelonByIndex(melonState.nearIdx);
+      } else {
+        showToast('Hãy di chuyển bác nông dân lại gần 1 quả dưa rồi bấm HÁI!', 'info');
+      }
+    });
+
+    // Click/tap anywhere on the melon garden to walk there (or pick if clicking a melon)
+    canvas.addEventListener('pointerdown', e => {
+      if (state.activeGame !== 'melon' || isPlaying) return;
+      const rect = canvas.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width;
+      const ny = (e.clientY - rect.top) / rect.height;
+      if (ny < 0.22) return;
+      melonState.targetX = Math.max(0.06, Math.min(0.94, nx));
+      melonState.targetY = Math.max(0.27, Math.min(0.91, ny));
+      // Check if clicked directly on a melon
+      let hitIdx = -1;
+      melonState.melons.forEach((m, idx) => {
+        if (Math.hypot((m.nx - nx) * 1.1, m.ny - ny) < 0.065) hitIdx = idx;
+      });
+      melonState.visitQueue = [];
+      melonState.inspectUntil = 0;
+      melonState.autoPickIdx = hitIdx;
+    });
+
+    // Keyboard Shortcuts (Spacebar to play, Arrow/WASD to walk farmer)
+    const dirKeyMap = {
+      ArrowUp: 'up', KeyW: 'up',
+      ArrowDown: 'down', KeyS: 'down',
+      ArrowLeft: 'left', KeyA: 'left',
+      ArrowRight: 'right', KeyD: 'right'
+    };
+    window.addEventListener('keydown', e => {
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      const modalOpen = !document.getElementById('winnerModal').classList.contains('hidden')
+        || !document.getElementById('bulkModal').classList.contains('hidden')
+        || !document.getElementById('textInputModal').classList.contains('hidden') || !document.getElementById('accountModal').classList.contains('hidden') || !document.getElementById('welcomeLoginScreen').classList.contains('hidden') || !document.getElementById('adminPanelModal').classList.contains('hidden');
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) || modalOpen) return;
+
+      if (state.activeGame === 'melon' && dirKeyMap[e.code]) {
+        e.preventDefault();
+        melonState.keys[dirKeyMap[e.code]] = true;
+        return;
+      }
+      if (state.activeGame === 'claw' && (dirKeyMap[e.code] === 'left' || dirKeyMap[e.code] === 'right')) {
+        e.preventDefault();
+        clawState.keys[dirKeyMap[e.code]] = true;
+        return;
+      }
+      if (e.code === 'Space' && tag !== 'BUTTON') {
+        e.preventDefault();
+        startActiveGame();
+      } else if (e.code === 'Enter' && state.activeGame === 'melon' && melonState.nearIdx >= 0 && tag !== 'BUTTON') {
+        e.preventDefault();
+        pickMelonByIndex(melonState.nearIdx);
+      } else if (e.code === 'Enter' && state.activeGame === 'claw' && tag !== 'BUTTON') {
+        e.preventDefault();
+        triggerManualClawDrop();
+      }
+    });
+    window.addEventListener('keyup', e => {
+      if (dirKeyMap[e.code]) {
+        melonState.keys[dirKeyMap[e.code]] = false;
+        if (dirKeyMap[e.code] === 'left' || dirKeyMap[e.code] === 'right') {
+          clawState.keys[dirKeyMap[e.code]] = false;
+        }
+      }
+    });
+
+    // Account Modal Listeners (Clean for all users)
+    document.getElementById('openAccountModalBtn').addEventListener('click', () => {
+      renderSavedUsersList();
+      document.getElementById('accountModal').classList.remove('hidden');
+      lucide.createIcons();
+    });
+
+    document.getElementById('closeAccountModalBtn').addEventListener('click', () => {
+      document.getElementById('accountModal').classList.add('hidden');
+    });
+
+    document.getElementById('loginSubmitBtn').addEventListener('click', async () => {
+      const rawId = document.getElementById('loginUserIdInput').value.trim();
+      const safeId = toNoAccent(rawId).toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      const display = document.getElementById('loginDisplayNameInput').value.trim() || rawId;
+      const pin = document.getElementById('loginPinInput').value.trim();
+      if (!safeId || !pin) {
+        showToast('Vui lòng nhập đầy đủ Tên đăng nhập và Mật khẩu/PIN!', 'warn');
+        return;
+      }
+      if (safeId === ADMIN_USERNAME) {
+        if (pin !== ADMIN_PASSWORD) {
+          showToast('Sai mật khẩu quản trị Admin!', 'warn');
+          return;
+        }
+        isAdminSession = true;
+        currentUser = { id: ADMIN_USERNAME, displayName: 'Quản trị viên', pin: ADMIN_PASSWORD };
+        state = loadStateForUser(ADMIN_USERNAME);
+        document.getElementById('accountModal').classList.add('hidden');
+        refreshAllUI();
+        showToast('Đã đăng nhập chế độ Quản trị Admin!', 'success');
+        return;
+      }
+      isAdminSession = false;
+      let existing = usersIndex.find(u => u.id === safeId);
+      if (existing) {
+        existing.pin = pin;
+        if (display) existing.displayName = display;
+      } else {
+        existing = { id: safeId, displayName: display || safeId, pin };
+        usersIndex.push(existing);
+      }
+      saveUsersIndex(usersIndex);
+      document.getElementById('loginUserIdInput').value = '';
+      document.getElementById('loginDisplayNameInput').value = '';
+      document.getElementById('loginPinInput').value = '';
+      await switchToUser(existing);
+      if (getCloudUrl()) {
+        await pushStateToCloud(false);
+      }
+    });
+
+    // ==================== ADMIN CONTROL CENTER LISTENERS ====================
+    function renderAdminTargetDropdown(selectedId) {
+      const sel = document.getElementById('adminTargetUserSelect');
+      if (!sel) return;
+      sel.innerHTML = '';
+      const defOpt = document.createElement('option');
+      defOpt.value = '__default__';
+      defOpt.textContent = '⭐ Mặc định cho tài khoản mới / tài khoản thường';
+      defOpt.className = 'bg-slate-900 text-white';
+      sel.appendChild(defOpt);
+
+      const allIds = new Set(usersIndex.map(u => u.id));
+      Object.keys(permissionsMap).forEach(k => {
+        if (k !== '__default__') allIds.add(k);
+      });
+      allIds.forEach(uidStr => {
+        const uObj = usersIndex.find(u => u.id === uidStr);
+        const opt = document.createElement('option');
+        opt.value = uidStr;
+        opt.textContent = uObj ? `👤 ${uObj.displayName} (${uidStr})` : `👤 Tài khoản: ${uidStr}`;
+        opt.className = 'bg-slate-900 text-white';
+        sel.appendChild(opt);
+      });
+      sel.value = selectedId || '__default__';
+      renderAdminCheckboxesFor(sel.value);
+    }
+
+    function renderAdminCheckboxesFor(targetId) {
+      const cfg = permissionsMap[targetId] || permissionsMap.__default__ || getDefaultPermissions().__default__;
+      const gWrap = document.getElementById('adminGamesCheckList');
+      const fWrap = document.getElementById('adminFeaturesCheckList');
+      gWrap.innerHTML = '';
+      ALL_GAMES_META.forEach(g => {
+        const checked = cfg.games.includes(g.id);
+        const lbl = document.createElement('label');
+        lbl.className = 'flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-950/70 border border-white/10 hover:border-amber-400/50 cursor-pointer text-xs font-bold text-white';
+        lbl.innerHTML = `<input type="checkbox" value="${g.id}" ${checked ? 'checked' : ''} class="admin-game-cb accent-amber-400 w-4 h-4 rounded"><span>${g.label}</span>`;
+        gWrap.appendChild(lbl);
+      });
+      fWrap.innerHTML = '';
+      ALL_FEATURES_META.forEach(f => {
+        const checked = cfg.features.includes(f.id);
+        const lbl = document.createElement('label');
+        lbl.className = 'flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-950/70 border border-white/10 hover:border-sky-400/50 cursor-pointer text-xs font-semibold text-slate-100';
+        lbl.innerHTML = `<input type="checkbox" value="${f.id}" ${checked ? 'checked' : ''} class="admin-feat-cb accent-sky-400 w-4 h-4 rounded"><span>${f.label}</span>`;
+        fWrap.appendChild(lbl);
+      });
+    }
+
+    async function pushPermissionsToCloud() {
+      const url = getCloudUrl();
+      if (!url) return;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            user_id: '__admin_permissions__',
+            display_name: 'Admin Permissions',
+            pin: ADMIN_PASSWORD,
+            data_json: JSON.stringify(permissionsMap)
+          })
+        });
+      } catch (e) {}
+    }
+
+    document.getElementById('openAdminPanelBtn').addEventListener('click', () => {
+      if (!isAdminSession) return;
+      renderAdminTargetDropdown('__default__');
+      document.getElementById('cloudUrlInput').value = getCloudUrl();
+      document.getElementById('cloudDiagText').textContent = getCloudUrl()
+        ? 'Trạng thái: Đã cấu hình URL Google Apps Script.'
+        : 'Trạng thái: Chưa dán URL Web App Apps Script.';
+      document.getElementById('adminPanelModal').classList.remove('hidden');
+      lucide.createIcons();
+    });
+
+    document.getElementById('closeAdminPanelBtn').addEventListener('click', () => {
+      document.getElementById('adminPanelModal').classList.add('hidden');
+    });
+
+    document.querySelectorAll('.admin-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.admintab;
+        document.querySelectorAll('.admin-tab').forEach(b => {
+          const act = b.dataset.admintab === target;
+          b.className = act
+            ? 'admin-tab active py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition'
+            : 'admin-tab py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+        });
+        document.getElementById('adminPanelPerms').classList.toggle('hidden', target !== 'perms');
+        document.getElementById('adminPanelPerms').classList.toggle('flex', target === 'perms');
+        document.getElementById('adminPanelSheet').classList.toggle('hidden', target !== 'sheet');
+        document.getElementById('adminPanelSheet').classList.toggle('flex', target === 'sheet');
+      });
+    });
+
+    document.getElementById('adminTargetUserSelect').addEventListener('change', e => {
+      renderAdminCheckboxesFor(e.target.value);
+    });
+
+    document.getElementById('adminAddTargetUserBtn').addEventListener('click', () => {
+      const inp = document.getElementById('adminAddTargetUserInput');
+      const safeId = toNoAccent(inp.value.trim()).toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      if (!safeId || safeId === ADMIN_USERNAME) {
+        showToast('Vui lòng nhập mã tài khoản hợp lệ (VD: colan)!', 'warn');
+        return;
+      }
+      if (!permissionsMap[safeId]) {
+        permissionsMap[safeId] = JSON.parse(JSON.stringify(permissionsMap.__default__ || getDefaultPermissions().__default__));
+        savePermissions(permissionsMap);
+      }
+      inp.value = '';
+      renderAdminTargetDropdown(safeId);
+      showToast(`Đã thêm "${safeId}" vào danh sách phân quyền!`, 'success');
+    });
+
+    document.getElementById('adminEnableAllBtn').addEventListener('click', () => {
+      document.querySelectorAll('.admin-game-cb, .admin-feat-cb').forEach(cb => cb.checked = true);
+    });
+
+    document.getElementById('adminSavePermsBtn').addEventListener('click', async () => {
+      const targetId = document.getElementById('adminTargetUserSelect').value;
+      const games = Array.from(document.querySelectorAll('.admin-game-cb:checked')).map(cb => cb.value);
+      const features = Array.from(document.querySelectorAll('.admin-feat-cb:checked')).map(cb => cb.value);
+      if (games.length === 0) {
+        showToast('Cần bật ít nhất 1 trò chơi cho tài khoản!', 'warn');
+        return;
+      }
+      permissionsMap[targetId] = { games, features };
+      savePermissions(permissionsMap);
+      await pushPermissionsToCloud();
+      showToast(`Đã lưu phân quyền cho "${targetId === '__default__' ? 'Mặc định' : targetId}"!`, 'success');
+    });
+
+    document.getElementById('saveCloudUrlBtn').addEventListener('click', async () => {
+      const url = document.getElementById('cloudUrlInput').value.trim();
+      setCloudUrl(url);
+      if (!url) {
+        document.getElementById('cloudDiagText').textContent = 'Đã xóa URL đồng bộ — chuyển về lưu cục bộ.';
+        return;
+      }
+      document.getElementById('cloudDiagText').textContent = 'Đang đồng bộ dữ liệu & phân quyền lên Google Sheet...';
+      await pushStateToCloud(true);
+      await pushPermissionsToCloud();
+      document.getElementById('cloudDiagText').textContent = 'Đã lưu URL! Mọi thay đổi sẽ tự động đồng bộ.';
+    });
+
+    document.getElementById('pullCloudNowBtn').addEventListener('click', async () => {
+      const url = document.getElementById('cloudUrlInput').value.trim();
+      if (url) setCloudUrl(url);
+      if (!getCloudUrl()) {
+        showToast('Vui lòng dán URL Web App Apps Script trước!', 'warn');
+        return;
+      }
+      await pullStateFromCloud(currentUser, true);
+    });
+
+    document.getElementById('copyAppsScriptBtn').addEventListener('click', () => {
+      const done = () => showToast('Đã sao chép mã Google Apps Script!', 'success');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(APPS_SCRIPT_TEMPLATE).then(done).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = APPS_SCRIPT_TEMPLATE;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          done();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = APPS_SCRIPT_TEMPLATE;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        done();
+      }
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    // ==================== WELCOME LOGIN / REGISTER SCREEN ====================
+    let welcomeMode = 'login';
+
+    function renderWelcomeQuickProfiles() {
+      const wrap = document.getElementById('welcomeQuickProfiles');
+      const outer = document.getElementById('welcomeQuickProfilesWrap');
+      if (!wrap) return;
+      const visibleUsers = usersIndex.filter(u => u.id !== ADMIN_USERNAME);
+      if (outer) outer.classList.toggle('hidden', visibleUsers.length === 0);
+      wrap.innerHTML = '';
+      visibleUsers.forEach(u => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'px-2.5 py-1 rounded-lg bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-semibold text-slate-100 transition flex items-center gap-1';
+        chip.innerHTML = `<span>👤</span><span>${escapeHtml(u.displayName)}</span>`;
+        chip.addEventListener('click', () => {
+          setWelcomeMode('login');
+          document.getElementById('welcomeUserIdInput').value = u.id;
+          document.getElementById('welcomePinInput').value = '';
+          document.getElementById('welcomePinInput').focus();
+        });
+        wrap.appendChild(chip);
+      });
+    }
+
+    function setWelcomeMode(mode) {
+      welcomeMode = mode;
+      document.querySelectorAll('.welcome-tab').forEach(btn => {
+        const act = btn.dataset.welcometab === mode;
+        btn.className = act
+          ? 'welcome-tab active py-2 rounded-lg text-xs font-extrabold bg-indigo-500 text-white transition'
+          : 'welcome-tab py-2 rounded-lg text-xs font-extrabold text-slate-300 hover:text-white transition';
+      });
+      const dispWrap = document.getElementById('welcomeDisplayNameWrap');
+      dispWrap.classList.toggle('hidden', mode !== 'register');
+      dispWrap.classList.toggle('flex', mode === 'register');
+      document.getElementById('welcomeSubmitLabel').textContent = mode === 'register'
+        ? 'TẠO TÀI KHOẢN & BẮT ĐẦU'
+        : 'ĐĂNG NHẬP & VÀO LỚP';
+      document.getElementById('welcomeErrorMsg').classList.add('hidden');
+    }
+
+    document.querySelectorAll('.welcome-tab').forEach(btn => {
+      btn.addEventListener('click', () => setWelcomeMode(btn.dataset.welcometab));
+    });
+
+    document.getElementById('welcomeDisplayNameInput').addEventListener('input', e => {
+      if (welcomeMode !== 'register') return;
+      const slug = toNoAccent(e.target.value).toLowerCase().replace(/[^a-z0-9]/g, '');
+      document.getElementById('welcomeUserIdInput').value = slug;
+    });
+
+    document.getElementById('welcomeAuthForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const errEl = document.getElementById('welcomeErrorMsg');
+      errEl.classList.add('hidden');
+
+      const rawId = document.getElementById('welcomeUserIdInput').value.trim();
+      const safeId = toNoAccent(rawId).toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      const pin = document.getElementById('welcomePinInput').value.trim();
+      const displayInput = document.getElementById('welcomeDisplayNameInput').value.trim();
+
+      if (!safeId || !pin) {
+        errEl.textContent = 'Vui lòng nhập đầy đủ Tên đăng nhập và Mật khẩu / Mã PIN.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      // Check Admin Login (admin / kiemtrabaicu)
+      if (safeId === ADMIN_USERNAME) {
+        if (pin !== ADMIN_PASSWORD) {
+          errEl.textContent = 'Sai mật khẩu tài khoản quản trị Admin!';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        isAdminSession = true;
+        currentUser = { id: ADMIN_USERNAME, displayName: 'Quản trị viên', pin: ADMIN_PASSWORD };
+        state = loadStateForUser(ADMIN_USERNAME);
+        SoundFX.setEnabled(state.soundEnabled);
+        document.getElementById('welcomeLoginScreen').classList.add('hidden');
+        refreshAllUI();
+        resizeCanvas();
+        showToast('🛡️ Xin chào Quản trị viên! Bấm biểu tượng khiên ở góc phải để cấp quyền trò chơi.', 'success');
+        return;
+      }
+
+      isAdminSession = false;
+      const submitBtn = document.getElementById('welcomeSubmitBtn');
+      const submitLbl = document.getElementById('welcomeSubmitLabel');
+      const prevLabel = submitLbl.textContent;
+      submitBtn.disabled = true;
+      submitLbl.textContent = 'Đang đăng nhập...';
+
+      let userObj = usersIndex.find(u => u.id === safeId);
+
+      if (welcomeMode === 'register') {
+        if (!userObj) {
+          userObj = { id: safeId, displayName: displayInput || rawId, pin };
+          usersIndex.push(userObj);
+        } else {
+          userObj.displayName = displayInput || userObj.displayName;
+          userObj.pin = pin;
+        }
+        saveUsersIndex(usersIndex);
+        currentUser = userObj;
+        try { localStorage.setItem(ACTIVE_USER_KEY, userObj.id); } catch (ex) {}
+        state = createDefaultState();
+        SoundFX.setEnabled(state.soundEnabled);
+        saveState();
+        if (getCloudUrl()) {
+          await pushStateToCloud(false);
+        }
+      } else {
+        if (userObj && userObj.pin && userObj.pin !== pin && !getCloudUrl()) {
+          errEl.textContent = 'Sai mã PIN cho tài khoản này! Vui lòng kiểm tra lại.';
+          errEl.classList.remove('hidden');
+          submitBtn.disabled = false;
+          submitLbl.textContent = prevLabel;
+          return;
+        }
+        if (!userObj) {
+          userObj = { id: safeId, displayName: rawId, pin };
+          usersIndex.push(userObj);
+          saveUsersIndex(usersIndex);
+        } else {
+          userObj.pin = pin;
+          saveUsersIndex(usersIndex);
+        }
+        currentUser = userObj;
+        try { localStorage.setItem(ACTIVE_USER_KEY, userObj.id); } catch (ex) {}
+        state = loadStateForUser(userObj.id);
+        SoundFX.setEnabled(state.soundEnabled);
+
+        if (getCloudUrl()) {
+          const url = getCloudUrl();
+          try {
+            const q = `${url}${url.includes('?') ? '&' : '?'}user_id=${encodeURIComponent(userObj.id)}&pin=${encodeURIComponent(pin)}`;
+            const res = await fetch(q, { method: 'GET' });
+            const data = await res.json();
+            if (data && data.ok === false) {
+              errEl.textContent = data.error || 'Sai mã PIN tài khoản!';
+              errEl.classList.remove('hidden');
+              submitBtn.disabled = false;
+              submitLbl.textContent = prevLabel;
+              return;
+            }
+            if (data && data.perms_json) {
+              try {
+                const cloudPerms = JSON.parse(data.perms_json);
+                if (cloudPerms && cloudPerms.__default__) {
+                  permissionsMap = cloudPerms;
+                  savePermissions(permissionsMap);
+                }
+              } catch (ex) {}
+            }
+            if (data && data.found && data.data_json) {
+              const parsed = JSON.parse(data.data_json);
+              if (parsed && Array.isArray(parsed.classes) && parsed.classes.length > 0) {
+                state = parsed;
+                if (data.display_name) userObj.displayName = data.display_name;
+                saveUsersIndex(usersIndex);
+                try { localStorage.setItem(getUserStorageKey(userObj.id), JSON.stringify(state)); } catch (ex) {}
+              }
+              setSyncStatus('☁️ Đã đồng bộ dữ liệu lớp', 'ok');
+            } else {
+              await pushStateToCloud(false);
+            }
+          } catch (ex) {
+            setSyncStatus('Đang dùng dữ liệu trên máy', 'ok');
+          }
+        }
+      }
+
+      submitBtn.disabled = false;
+      submitLbl.textContent = prevLabel;
+      document.getElementById('welcomeLoginScreen').classList.add('hidden');
+      refreshAllUI();
+      resizeCanvas();
+      showToast(`Chào mừng ${currentUser.displayName} vào lớp!`, 'success');
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      isAdminSession = false;
+      renderWelcomeQuickProfiles();
+      document.getElementById('welcomeUserIdInput').value = '';
+      document.getElementById('welcomePinInput').value = '';
+      document.getElementById('welcomeErrorMsg').classList.add('hidden');
+      document.getElementById('welcomeLoginScreen').classList.remove('hidden');
+      lucide.createIcons();
+    });
+
+    // Include #adminPanelModal in keyboard guard
+    window.addEventListener('load', () => {
+      lucide.createIcons();
+      refreshAllUI();
+      resizeCanvas();
+      renderWelcomeQuickProfiles();
+    });
+  </script>
+</body>
+</html>
