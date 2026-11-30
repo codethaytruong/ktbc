@@ -348,7 +348,7 @@
           <div id="giftGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 my-auto">
           </div>
           <div class="text-center text-xs text-slate-400">
-            Hiển thị tối đa 12 hộp quà bí ẩn mỗi lượt — bấm "Xáo trộn" để đổi vị trí
+            Hiển thị đầy đủ toàn bộ học sinh trong danh sách — bấm "Xáo trộn" để đổi vị trí
           </div>
         </div>
 
@@ -381,198 +381,195 @@
       </div>
     </section>
 
-    <!-- RIGHT VERTICAL DOCK: Title, Quick Tools, Game Switcher & Class Sidebar -->
-    <aside id="rightDock" class="w-full lg:w-[345px] xl:w-[370px] shrink-0 glass-panel rounded-3xl p-3.5 flex flex-col gap-3 lg:h-full lg:overflow-hidden">
-      <!-- Vertical Header & Title + Multi-User Account Button -->
-      <header id="mainHeader" class="flex flex-col gap-2 pb-2.5 border-b border-white/10 shrink-0">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-pink-500 flex items-center justify-center shadow-lg shadow-orange-500/30 shrink-0">
-            <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+    <!-- RIGHT VERTICAL DOCK: Compact Header, 4x2 Game Grid & Spacious Class Manager -->
+    <aside id="rightDock" class="w-full lg:w-[360px] xl:w-[385px] shrink-0 glass-panel rounded-3xl p-3 flex flex-col gap-2.5 lg:h-full lg:overflow-hidden">
+      <!-- Compact Top Bar: Brand + Quick Action Icons -->
+      <header id="mainHeader" class="flex items-center justify-between gap-2 pb-2 border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-pink-500 flex items-center justify-center shadow-md shadow-orange-500/30 shrink-0">
+            <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
           </div>
-          <div class="min-w-0 flex-1">
-            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight truncate">
+          <div class="min-w-0">
+            <h1 class="text-sm font-extrabold tracking-tight text-white leading-tight truncate">
               Kiểm Tra Bài Cũ <span class="text-amber-300">Siêu Vui</span>
             </h1>
-            <p class="text-[11px] text-slate-300 truncate">Nhiều người dùng • Tự lưu dữ liệu lớp</p>
+            <p id="cloudSyncStatusLabel" class="text-[10px] text-emerald-300 truncate">Tự động lưu theo tài khoản</p>
           </div>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button id="openAccountModalBtn" type="button" class="flex-1 min-w-0 flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900/70 hover:bg-slate-800/90 border border-white/15 transition text-left">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="w-6 h-6 rounded-full bg-indigo-500/40 border border-indigo-300/40 flex items-center justify-center text-xs shrink-0">👤</span>
-              <div class="min-w-0">
-                <p id="currentUserNameLabel" class="text-xs font-bold text-white truncate">Thầy Trường (thaytruong)</p>
-                <p id="cloudSyncStatusLabel" class="text-[10px] text-emerald-300 truncate">Tự động lưu theo tài khoản</p>
-              </div>
-            </div>
-            <i data-lucide="cloud" class="w-4 h-4 text-sky-300 shrink-0"></i>
+
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="soundToggleBtn" type="button" title="Bật / Tắt âm thanh" class="p-2 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-white/15 text-emerald-400 transition">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
           </button>
-          <button id="openAdminPanelBtn" type="button" title="Quản trị ẩn/hiện trò chơi & Sheet" class="hidden p-2.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/45 text-amber-200 transition shrink-0">
+          <button id="presentModeBtn" type="button" title="Chiếu lớn toàn màn hình" class="p-2 rounded-xl bg-indigo-500/30 hover:bg-indigo-500/45 border border-indigo-400/40 text-indigo-100 transition">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          </button>
+          <button id="openAdminPanelBtn" type="button" title="Bảng Quản Trị Admin" class="hidden p-2 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/45 text-amber-200 transition">
             <i data-lucide="shield-check" class="w-4 h-4"></i>
           </button>
-          <button id="logoutBtn" type="button" title="Đăng xuất / Đổi tài khoản" class="p-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/30 text-rose-200 transition shrink-0">
+          <button id="logoutBtn" type="button" title="Đăng xuất / Đổi tài khoản" class="p-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/30 text-rose-200 transition">
             <i data-lucide="log-out" class="w-4 h-4"></i>
           </button>
         </div>
       </header>
 
-      <!-- Quick Controls Row: Class + Sound + Fullscreen -->
-      <div class="flex flex-col gap-2 shrink-0">
-        <div class="flex items-center gap-1.5 bg-slate-900/65 border border-white/15 rounded-xl px-2.5 py-1.5">
-          <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-300 shrink-0"></i>
-          <select id="classSelect" class="flex-1 bg-transparent text-xs sm:text-sm font-semibold text-white focus:outline-none cursor-pointer min-w-0">
+      <!-- Account & Class Selector Row (Single Clean Line) -->
+      <div class="grid grid-cols-2 gap-1.5 shrink-0">
+        <button id="openAccountModalBtn" type="button" title="Đổi tài khoản giáo viên" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900/70 hover:bg-slate-800/90 border border-white/15 transition min-w-0 text-left">
+          <span class="text-xs shrink-0">👤</span>
+          <span id="currentUserNameLabel" class="text-xs font-bold text-white truncate">Thầy Trường</span>
+        </button>
+
+        <div class="flex items-center gap-1 bg-slate-900/70 border border-white/15 rounded-xl px-2 py-1 min-w-0">
+          <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
+          <select id="classSelect" class="flex-1 bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer min-w-0 truncate">
           </select>
-          <button id="addClassBtn" title="Thêm lớp mới" class="p-1 rounded-lg hover:bg-white/10 text-emerald-300 transition shrink-0">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-          </button>
-        </div>
-
-        <div class="grid grid-cols-2 gap-1.5">
-          <button id="soundToggleBtn" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-900/65 hover:bg-slate-800/80 border border-white/15 text-xs font-semibold transition">
-            <i data-lucide="volume-2" class="w-4 h-4 text-emerald-400"></i>
-            <span>Âm thanh: Bật</span>
-          </button>
-          <button id="presentModeBtn" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-indigo-500/30 hover:bg-indigo-500/45 border border-indigo-400/35 text-xs font-bold text-indigo-100 transition">
-            <i data-lucide="maximize-2" class="w-4 h-4"></i>
-            <span>Chiếu lớn</span>
+          <button id="addClassBtn" type="button" title="Thêm lớp mới" class="p-1 rounded-lg hover:bg-white/10 text-emerald-300 transition shrink-0">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
           </button>
         </div>
       </div>
 
-      <!-- Vertical Game Mode Switcher (2x2 compact grid) -->
-      <nav id="mainNav" class="grid grid-cols-2 gap-1.5 bg-slate-900/50 p-1.5 rounded-2xl border border-white/10 shrink-0" aria-label="Chọn trò chơi">
-        <button data-game="wheel" class="tab-btn active flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold border border-transparent text-slate-200 hover:bg-white/10">
-          <span>🎡</span>
-          <span class="truncate">Vòng Quay</span>
-        </button>
-        <button data-game="duck" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold border border-transparent text-slate-200 hover:bg-white/10">
-          <span>🦆</span>
-          <span class="truncate">Đua Vịt</span>
-        </button>
-        <button data-game="rocket" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold border border-transparent text-slate-200 hover:bg-white/10">
-          <span>🚀</span>
-          <span class="truncate">Tên Lửa</span>
-        </button>
-        <button data-game="gift" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold border border-transparent text-slate-200 hover:bg-white/10">
-          <span>🎁</span>
-          <span class="truncate">Hộp Quà</span>
-        </button>
-        <button data-game="melon" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold border border-transparent text-slate-200 hover:bg-white/10">
-          <span>🍉</span>
-          <span class="truncate">Hái Dưa</span>
-        </button>
-        <button data-game="claw" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold border border-transparent text-slate-200 hover:bg-white/10">
-          <span>🧸</span>
-          <span class="truncate">Gắp Thú</span>
-        </button>
-        <button data-game="genie" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold border border-transparent text-slate-200 hover:bg-white/10">
-          <span>🧞</span>
-          <span class="truncate">Thần Đèn</span>
-        </button>
-        <button data-game="bomb" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold border border-transparent text-slate-200 hover:bg-white/10">
-          <span>💣</span>
-          <span class="truncate">Chuyền Bom</span>
-        </button>
-      </nav>
-
-      <!-- Sidebar Tabs -->
-      <div class="grid grid-cols-3 gap-1 bg-slate-900/60 p-1 rounded-xl border border-white/10 shrink-0">
-        <button data-side="students" class="side-tab active py-1.5 rounded-lg text-xs font-bold bg-indigo-500 text-white transition">
-          Học sinh (<span id="sideCountStudents">20</span>)
-        </button>
-        <button data-side="history" class="side-tab py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
-          Đã gọi (<span id="sideCountHistory">0</span>)
-        </button>
-        <button data-side="settings" class="side-tab py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
-          Cài đặt
-        </button>
+      <!-- 9-Game Compact Tile Grid (3 columns x 3 rows) -->
+      <div class="flex flex-col gap-1 shrink-0">
+        <div class="flex items-center justify-between px-0.5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Chọn trò chơi (10 chế độ)</span>
+        </div>
+        <nav id="mainNav" class="grid grid-cols-3 gap-1 bg-slate-900/55 p-1.5 rounded-2xl border border-white/10" aria-label="Chọn trò chơi">
+          <button data-game="wheel" class="tab-btn active flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-xl text-[11px] font-bold border border-transparent text-slate-200 hover:bg-white/10">
+            <span>🎡</span><span class="truncate">Vòng Quay</span>
+          </button>
+          <button data-game="duck" class="tab-btn flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-xl text-[11px] font-bold border border-transparent text-slate-200 hover:bg-white/10">
+            <span>🦆</span><span class="truncate">Đua Vịt</span>
+          </button>
+          <button data-game="rocket" class="tab-btn flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-xl text-[11px] font-bold border border-transparent text-slate-200 hover:bg-white/10">
+            <span>🚀</span><span class="truncate">Tên Lửa</span>
+          </button>
+          <button data-game="gift" class="tab-btn flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-xl text-[11px] font-bold border border-transparent text-slate-200 hover:bg-white/10">
+            <span>🎁</span><span class="truncate">Hộp Quà</span>
+          </button>
+          <button data-game="melon" class="tab-btn flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-xl text-[11px] font-bold border border-transparent text-slate-200 hover:bg-white/10">
+            <span>🍉</span><span class="truncate">Hái Dưa</span>
+          </button>
+          <button data-game="claw" class="tab-btn flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-xl text-[11px] font-bold border border-transparent text-slate-200 hover:bg-white/10">
+            <span>🧸</span><span class="truncate">Gắp Thú</span>
+          </button>
+          <button data-game="genie" class="tab-btn flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-xl text-[11px] font-bold border border-transparent text-slate-200 hover:bg-white/10">
+            <span>🧞</span><span class="truncate">Thần Đèn</span>
+          </button>
+          <button data-game="bomb" class="tab-btn flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-xl text-[11px] font-bold border border-transparent text-slate-200 hover:bg-white/10">
+            <span>💣</span><span class="truncate">Chuyền Bom</span>
+          </button>
+          <button data-game="sack" class="tab-btn flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-xl text-[11px] font-bold border border-transparent text-slate-200 hover:bg-white/10">
+            <span>🏃</span><span class="truncate">Bao Bố</span>
+          </button>
+          <button data-game="goat" class="tab-btn col-span-3 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-[11px] font-bold border border-transparent text-slate-200 hover:bg-white/10">
+            <span>🙈</span><span class="truncate">Bịt Mắt Bắt Dê</span>
+          </button>
+        </nav>
       </div>
 
-      <!-- Panel 1: Students List -->
-      <div id="sidePanelStudents" class="flex-1 min-h-0 flex flex-col gap-2">
-        <div class="flex gap-1.5 shrink-0">
-          <input id="quickAddInput" type="text" placeholder="Nhập tên học sinh mới..." class="flex-1 min-w-0 bg-slate-900/70 border border-white/15 rounded-xl px-3 py-1.5 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
-          <button id="quickAddBtn" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition flex items-center gap-1 shrink-0">
-            <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
-            <span>Thêm</span>
+      <!-- Class Management Panel (Takes All Remaining Vertical Space) -->
+      <div class="flex-1 min-h-0 flex flex-col gap-2 bg-slate-950/35 rounded-2xl p-2 border border-white/10">
+        <!-- Sidebar Tabs -->
+        <div class="grid grid-cols-3 gap-1 bg-slate-900/75 p-1 rounded-xl border border-white/10 shrink-0">
+          <button data-side="students" class="side-tab active py-1.5 rounded-lg text-xs font-bold bg-indigo-500 text-white transition">
+            Học sinh (<span id="sideCountStudents">20</span>)
+          </button>
+          <button data-side="history" class="side-tab py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+            Đã gọi (<span id="sideCountHistory">0</span>)
+          </button>
+          <button data-side="settings" class="side-tab py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+            Cài đặt
           </button>
         </div>
 
-        <div class="flex items-center justify-between gap-1.5 shrink-0">
-          <button id="openBulkModalBtn" class="flex-1 flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-[11px] font-semibold text-amber-200 transition">
-            <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
-            <span>Dán danh sách</span>
-          </button>
-          <label class="flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-[11px] font-semibold text-sky-200 transition cursor-pointer">
-            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-            <span>.txt/.csv</span>
-            <input id="importFileInput" type="file" accept=".txt,.csv" class="hidden">
-          </label>
-        </div>
-
-        <div id="studentListEl" class="custom-scroll flex-1 min-h-[180px] overflow-y-auto flex flex-col gap-1.5 pr-1">
-        </div>
-      </div>
-
-      <!-- Panel 2: History -->
-      <div id="sidePanelHistory" class="hidden flex-1 min-h-0 flex-col gap-2">
-        <div class="flex items-center justify-between gap-2 shrink-0">
-          <span class="text-xs text-slate-300 font-medium">Lịch sử đã gọi</span>
-          <div class="flex items-center gap-1.5">
-            <button id="exportCsvBtn" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 text-xs font-semibold transition">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>Xuất CSV</span>
-            </button>
-            <button id="clearHistoryBtn" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-200 text-xs font-semibold transition">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              <span>Xóa</span>
+        <!-- Panel 1: Students List -->
+        <div id="sidePanelStudents" class="flex-1 min-h-0 flex flex-col gap-2">
+          <div class="flex gap-1.5 shrink-0">
+            <input id="quickAddInput" type="text" placeholder="Thêm nhanh tên học sinh..." class="flex-1 min-w-0 bg-slate-900/80 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+            <button id="quickAddBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition flex items-center gap-1 shrink-0">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+              <span>Thêm</span>
             </button>
           </div>
-        </div>
-        <div id="historyListEl" class="custom-scroll flex-1 min-h-[180px] overflow-y-auto flex flex-col gap-2 pr-1">
-        </div>
-      </div>
 
-      <!-- Panel 3: Settings -->
-      <div id="sidePanelSettings" class="hidden flex-1 min-h-0 overflow-y-auto custom-scroll flex-col gap-2.5 pr-1">
-        <div class="glass-card rounded-2xl p-3 flex items-center justify-between gap-2">
-          <div>
-            <p class="text-xs font-bold text-white">Không gọi trùng lặp</p>
-            <p class="text-[11px] text-slate-400">Ẩn bạn đã chọn bỏ khỏi vòng</p>
+          <div class="grid grid-cols-2 gap-1.5 shrink-0">
+            <button id="openBulkModalBtn" type="button" class="flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-[11px] font-bold text-amber-200 transition">
+              <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
+              <span>Dán danh sách</span>
+            </button>
+            <label class="flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl bg-sky-400/15 hover:bg-sky-400/25 border border-sky-400/30 text-[11px] font-bold text-sky-200 transition cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Nhập .txt/.csv</span>
+              <input id="importFileInput" type="file" accept=".txt,.csv" class="hidden">
+            </label>
           </div>
-          <label class="relative inline-flex items-center cursor-pointer shrink-0">
-            <input id="noRepeatToggle" type="checkbox" checked class="sr-only peer">
-            <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div>
-          </label>
-        </div>
 
-        <div class="glass-card rounded-2xl p-3 flex flex-col gap-2">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-bold text-white">Đồng hồ trả lời bài cũ</p>
-            <span class="text-xs text-amber-300 font-semibold" id="timerSettingLabel">60 giây</span>
-          </div>
-          <div class="grid grid-cols-4 gap-1.5">
-            <button data-timer="0" class="timer-opt py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-300 hover:bg-white/15">Tắt</button>
-            <button data-timer="30" class="timer-opt py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-300 hover:bg-white/15">30s</button>
-            <button data-timer="60" class="timer-opt active py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">60s</button>
-            <button data-timer="90" class="timer-opt py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-300 hover:bg-white/15">90s</button>
+          <div id="studentListEl" class="custom-scroll flex-1 min-h-[220px] overflow-y-auto flex flex-col gap-1 pr-1">
           </div>
         </div>
 
-        <div class="glass-card rounded-2xl p-3 flex flex-col gap-2">
-          <p class="text-xs font-bold text-white">Quản lý lớp hiện tại</p>
-          <div class="flex gap-2">
-            <button id="renameClassBtn" class="flex-1 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition">Đổi tên lớp</button>
-            <button id="deleteClassBtn" class="flex-1 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/30 text-xs font-semibold text-rose-200 transition">Xóa lớp này</button>
+        <!-- Panel 2: History -->
+        <div id="sidePanelHistory" class="hidden flex-1 min-h-0 flex-col gap-2">
+          <div class="flex items-center justify-between gap-2 shrink-0">
+            <span class="text-xs text-slate-300 font-semibold">Lịch sử đã gọi</span>
+            <div class="flex items-center gap-1.5">
+              <button id="exportCsvBtn" type="button" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 text-xs font-semibold transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Xuất CSV</span>
+              </button>
+              <button id="clearHistoryBtn" type="button" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-200 text-xs font-semibold transition">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>Xóa</span>
+              </button>
+            </div>
+          </div>
+          <div id="historyListEl" class="custom-scroll flex-1 min-h-[220px] overflow-y-auto flex flex-col gap-1.5 pr-1">
           </div>
         </div>
 
-        <div class="glass-card rounded-2xl p-3 flex flex-col gap-1.5">
-          <p class="text-xs font-bold text-white">Thẻ cổ vũ / thử thách vui</p>
-          <label class="inline-flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
-            <input id="showPromptToggle" type="checkbox" checked class="rounded accent-amber-400 w-4 h-4">
-            <span>Hiện lời chúc khi học sinh lên bảng</span>
-          </label>
+        <!-- Panel 3: Settings -->
+        <div id="sidePanelSettings" class="hidden flex-1 min-h-0 overflow-y-auto custom-scroll flex-col gap-2 pr-1">
+          <div class="glass-card rounded-xl p-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold text-white">Không gọi trùng lặp</p>
+              <p class="text-[11px] text-slate-400">Ẩn bạn đã chọn bỏ khỏi vòng</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input id="noRepeatToggle" type="checkbox" checked class="sr-only peer">
+              <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div>
+            </label>
+          </div>
+
+          <div class="glass-card rounded-xl p-2.5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold text-white">Đồng hồ trả lời bài cũ</p>
+              <span class="text-xs text-amber-300 font-semibold" id="timerSettingLabel">60 giây</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button data-timer="0" class="timer-opt py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-300 hover:bg-white/15">Tắt</button>
+              <button data-timer="30" class="timer-opt py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-300 hover:bg-white/15">30s</button>
+              <button data-timer="60" class="timer-opt active py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">60s</button>
+              <button data-timer="90" class="timer-opt py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-300 hover:bg-white/15">90s</button>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl p-2.5 flex flex-col gap-2">
+            <p class="text-xs font-bold text-white">Quản lý lớp hiện tại</p>
+            <div class="flex gap-2">
+              <button id="renameClassBtn" type="button" class="flex-1 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition">Đổi tên lớp</button>
+              <button id="deleteClassBtn" type="button" class="flex-1 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/30 text-xs font-semibold text-rose-200 transition">Xóa lớp này</button>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl p-2.5 flex flex-col gap-1.5">
+            <p class="text-xs font-bold text-white">Thẻ cổ vũ / thử thách vui</p>
+            <label class="inline-flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+              <input id="showPromptToggle" type="checkbox" checked class="rounded accent-amber-400 w-4 h-4">
+              <span>Hiện lời chúc khi học sinh lên bảng</span>
+            </label>
+          </div>
         </div>
       </div>
     </aside>
@@ -1012,7 +1009,7 @@
     const USERS_INDEX_KEY = 'kiem_tra_bai_cu_users_index_v2';
     const ACTIVE_USER_KEY = 'kiem_tra_bai_cu_active_user_v2';
     const CLOUD_URL_KEY = 'kiem_tra_bai_cu_cloud_url_v2';
-    const PERMS_KEY = 'kiem_tra_bai_cu_permissions_v4';
+    const PERMS_KEY = 'kiem_tra_bai_cu_permissions_v6';
 
     const ALL_GAMES_META = [
       { id: 'wheel', label: '🎡 Vòng Quay' },
@@ -1022,7 +1019,9 @@
       { id: 'melon', label: '🍉 Hái Dưa' },
       { id: 'claw', label: '🧸 Gắp Thú' },
       { id: 'genie', label: '🧞 Thần Đèn' },
-      { id: 'bomb', label: '💣 Chuyền Bom' }
+      { id: 'bomb', label: '💣 Chuyền Bom' },
+      { id: 'sack', label: '🏃 Nhảy Bao Bố' },
+      { id: 'goat', label: '🙈 Bịt Mắt Bắt Dê' }
     ];
     const ALL_FEATURES_META = [
       { id: 'exportCsv', label: '📥 Xuất tệp CSV' },
@@ -1406,7 +1405,9 @@ function doPost(e) {
       racers: [],
       wavePhase: 0,
       finished: false,
-      winnerId: null
+      winnerId: null,
+      commentary: '',
+      commentaryUntil: 0
     };
 
     // Rocket State
@@ -1415,8 +1416,11 @@ function doPost(e) {
       stars: [],
       particles: [],
       countdown: 0,
+      countdownText: '',
       launched: false,
-      winnerId: null
+      winnerId: null,
+      commentary: '',
+      commentaryUntil: 0
     };
 
     // Gift State
@@ -1530,6 +1534,76 @@ function doPost(e) {
       loopId: null
     };
 
+    // High School Sack Race State (Nam / Nữ THPT)
+    const FEMALE_NAME_TOKENS = new Set([
+      'thi', 'ngoc', 'thao', 'linh', 'han', 'vy', 'yen', 'truc', 'chi', 'uyen',
+      'phuong', 'hoa', 'lan', 'huong', 'trang', 'mai', 'nhung', 'ha', 'thu',
+      'nhi', 'tam', 'quynh', 'my', 'nga', 'van', 'diep', 'huyen', 'thuy',
+      'trinh', 'nhu', 'chau', 'khanh', 'tuyet', 'loan', 'oanh', 'ly', 'duyen',
+      'tram', 'tien', 'hien', 'dung', 'bich', 'diem', 'kim', 'xuan', 'ngan', 'hang'
+    ]);
+    const MALE_NAME_TOKENS = new Set([
+      'bao', 'huy', 'duc', 'nam', 'kiet', 'quan', 'minh', 'khang', 'tuan',
+      'hung', 'khoa', 'long', 'phong', 'dat', 'phuc', 'hoang', 'thinh', 'viet',
+      'tung', 'son', 'cuong', 'hai', 'manh', 'trung', 'tri', 'vinh', 'tan',
+      'loc', 'phat', 'tai', 'nghia', 'hieu', 'dung', 'binh', 'quang', 'khai'
+    ]);
+
+    function guessStudentGender(fullName) {
+      const clean = toNoAccent(fullName).toLowerCase().trim();
+      const parts = clean.split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return 'male';
+      if (parts.includes('thi')) return 'female';
+      const last = parts[parts.length - 1];
+      const mid = parts.length >= 2 ? parts[parts.length - 2] : '';
+      if (last === 'anh') {
+        if (['duc', 'tuan', 'hoang', 'quoc', 'gia', 'duy', 'nhat', 'the', 'viet'].includes(mid)) return 'male';
+        return 'female';
+      }
+      if (FEMALE_NAME_TOKENS.has(last)) return 'female';
+      if (MALE_NAME_TOKENS.has(last)) return 'male';
+      if (FEMALE_NAME_TOKENS.has(mid)) return 'female';
+      return 'male';
+    }
+
+    const sackState = {
+      racers: [],
+      dust: [],
+      flagPhase: 0,
+      finished: false
+    };
+
+    // Blindfold Catch the Goat State (Bịt Mắt Bắt Dê THPT)
+    const GOAT_DODGE_LINES = [
+      'Hụt rồi! Lêu lêu!',
+      'Xém nữa thì dính nha!',
+      'Be be... chạy sang bên kia rồi!',
+      'Né mượt như sunsilk!',
+      'Chưa bắt được đâu!'
+    ];
+
+    const GOAT_ESCAPE_LINES = [
+      '💨 ÚI TUỘT TAY! CHẠY THOÁT RỒI!!',
+      '😱 BẮT RỒI MÀ VẪN SỔNG! ĐUỔI TIẾP!!',
+      '😂 HÚ HỒN! TƯỞNG LÊN BẢNG ĐẾN NƠI RỒI!',
+      '⚡ VÙNG RA KỊP! BẮT LẠI NÀO!!'
+    ];
+
+    const goatState = {
+      goats: [],
+      seeker: { x: 0.5, y: 0.55, vx: 0, vy: 0, step: 0, facing: 1 },
+      phase: 'idle', // idle, chasing, struggling, caught
+      targetIdx: -1,
+      dodgesLeft: 0,
+      fakeCatchesLeft: 0,
+      struggleUntil: 0,
+      caughtIdx: -1,
+      speechText: '',
+      speechUntil: 0,
+      radarPhase: 0,
+      loopId: null
+    };
+
     function resizeCanvas() {
       const wrap = document.getElementById('canvasStageWrap');
       if (!wrap || wrap.classList.contains('hidden')) return;
@@ -1563,8 +1637,10 @@ function doPost(e) {
 
     function setupGameParticipants() {
       const pool = getAvailableStudents();
-      // Setup Ducks (up to 10 visible lanes for crisp graphics)
-      const duckList = pickSubset(pool, Math.min(10, pool.length));
+      const total = pool.length;
+
+      // 1. Setup Ducks — ALL students in pool!
+      const duckList = pickSubset(pool, total);
       duckState.racers = duckList.map((s, idx) => ({
         student: s,
         x: 0.06,
@@ -1576,21 +1652,32 @@ function doPost(e) {
       duckState.finished = false;
       duckState.winnerId = null;
 
-      // Setup Rockets (up to 8 launch pads)
-      const rocketList = pickSubset(pool, Math.min(8, pool.length));
-      rocketState.rockets = rocketList.map((s, idx) => ({
-        student: s,
-        y: 0.84,
-        vy: 0,
-        flame: 0,
-        color: PALETTE[(idx * 2) % PALETTE.length]
-      }));
+      // 2. Setup Rockets — ALL students in pool! (Multi-row staggered launch pads when > 14)
+      const rocketList = pickSubset(pool, total);
+      const rRows = total <= 14 ? 1 : (total <= 28 ? 2 : 3);
+      const rPerRow = Math.ceil(total / rRows);
+      rocketState.rockets = rocketList.map((s, idx) => {
+        const row = Math.floor(idx / rPerRow);
+        const col = idx % rPerRow;
+        const rowCount = row === rRows - 1 ? (total - row * rPerRow) : rPerRow;
+        const nx = (col + 0.5) / Math.max(1, rowCount);
+        const startY = 0.85 - row * 0.065;
+        return {
+          student: s,
+          nx,
+          startY,
+          y: startY,
+          vy: 0,
+          flame: 0,
+          color: PALETTE[(idx * 2) % PALETTE.length]
+        };
+      });
       rocketState.launched = false;
       rocketState.winnerId = null;
       rocketState.particles = [];
 
-      // Setup Gifts (up to 12 mystery boxes)
-      const giftList = pickSubset(pool, Math.min(12, pool.length));
+      // 3. Setup Gifts — ALL students in pool!
+      const giftList = pickSubset(pool, total);
       giftState.boxes = giftList.map((s, idx) => ({
         student: s,
         opened: false,
@@ -1607,36 +1694,41 @@ function doPost(e) {
       giftState.opening = false;
       renderGiftGrid();
 
-      // Setup Melon Harvest (up to 16 mystery watermelons randomly scattered across the garden)
-      const melonList = pickSubset(pool, Math.min(16, pool.length));
-      const placed = [];
-      melonList.forEach((s, idx) => {
-        let rx = 0.5, ry = 0.58;
-        for (let attempt = 0; attempt < 90; attempt++) {
-          const cx = 0.1 + Math.random() * 0.8;
-          const cy = 0.31 + Math.random() * 0.54;
-          // Keep clear of D-pad bottom-left corner and farmer start center
-          const inDpadZone = cx < 0.34 && cy > 0.72;
-          const tooCloseCenter = Math.hypot(cx - 0.5, cy - 0.58) < 0.11;
-          const overlaps = placed.some(p => Math.hypot((p.nx - cx) * 1.35, p.ny - cy) < 0.135);
-          if (!inDpadZone && !tooCloseCenter && !overlaps) {
-            rx = cx;
-            ry = cy;
-            break;
-          }
-          rx = cx;
-          ry = cy;
+      // 4. Setup Melon Harvest — ALL students in pool! (Smart jittered grid so 40-50+ melons spread cleanly without overlapping)
+      const melonList = pickSubset(pool, total);
+      const mCols = Math.max(4, Math.ceil(Math.sqrt(Math.max(1, total) * 1.65)));
+      const mRows = Math.max(2, Math.ceil(total / mCols));
+      const slots = [];
+      for (let r = 0; r < mRows; r++) {
+        for (let c = 0; c < mCols; c++) {
+          const baseX = 0.07 + ((c + 0.5) / mCols) * 0.86;
+          const baseY = 0.30 + ((r + 0.5) / mRows) * 0.58;
+          // Push items out of the bottom-left D-pad zone cleanly
+          if (baseX < 0.32 && baseY > 0.74) continue;
+          slots.push({
+            nx: Math.max(0.06, Math.min(0.94, baseX + (Math.random() - 0.5) * (0.42 / mCols))),
+            ny: Math.max(0.29, Math.min(0.89, baseY + (Math.random() - 0.5) * (0.36 / mRows)))
+          });
         }
-        placed.push({
-          student: s,
-          idx,
-          nx: rx,
-          ny: ry,
-          wobble: 0,
-          revealed: false
-        });
-      });
-      melonState.melons = placed;
+      }
+      // If D-pad exclusion reduced slots below total, add extra clean slots in right/upper area
+      while (slots.length < total) {
+        const cx = 0.34 + Math.random() * 0.6;
+        const cy = 0.30 + Math.random() * 0.58;
+        slots.push({ nx: cx, ny: cy });
+      }
+      for (let i = slots.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [slots[i], slots[j]] = [slots[j], slots[i]];
+      }
+      melonState.melons = melonList.map((s, idx) => ({
+        student: s,
+        idx,
+        nx: slots[idx].nx,
+        ny: slots[idx].ny,
+        wobble: 0,
+        revealed: false
+      }));
       melonState.farmerX = 0.5;
       melonState.farmerY = 0.58;
       melonState.targetX = null;
@@ -1644,7 +1736,6 @@ function doPost(e) {
       melonState.autoPickIdx = -1;
       melonState.autoMode = false;
       melonState.visitQueue = [];
-      melonState.autoMode = false;
       melonState.inspectUntil = 0;
       melonState.inspectMelonIdx = -1;
       melonState.inspectKnockDone = false;
@@ -1653,30 +1744,34 @@ function doPost(e) {
       melonState.nearIdx = -1;
       melonState.pickedIdx = -1;
 
-      // Setup Claw Machine Plushies (up to 14 cute plush toys piled in 2 neat rows inside cabinet)
-      const clawList = pickSubset(pool, Math.min(14, pool.length));
-      const backCount = Math.ceil(clawList.length / 2);
-      const frontCount = clawList.length - backCount;
+      // 5. Setup Claw Machine Blindboxes — ALL students in pool! (Adaptive 2-5 rows inside cabinet)
+      const clawList = pickSubset(pool, total);
+      const cRows = total <= 14 ? 2 : (total <= 26 ? 3 : (total <= 40 ? 4 : 5));
+      const cPerRow = Math.ceil(total / cRows);
       const plushies = [];
       clawList.forEach((s, idx) => {
-        const isBack = idx < backCount;
-        const rowIdx = isBack ? idx : (idx - backCount);
-        const rowTotal = isBack ? backCount : Math.max(1, frontCount);
-        const minX = 0.29;
-        const maxX = 0.88;
-        const nx = rowTotal === 1
+        const row = Math.floor(idx / cPerRow);
+        const col = idx % cPerRow;
+        const rowCount = row === cRows - 1 ? (total - row * cPerRow) : cPerRow;
+        const minX = 0.28;
+        const maxX = 0.89;
+        const nx = rowCount === 1
           ? 0.58
-          : minX + (rowIdx / (rowTotal - 1)) * (maxX - minX) + (isBack ? 0 : 0.02);
-        const ny = isBack ? (0.69 + (rowIdx % 2) * 0.015) : (0.81 + (rowIdx % 2) * 0.015);
+          : minX + (col / (rowCount - 1)) * (maxX - minX) + (row % 2 === 1 ? 0.012 : 0);
+        const minY = cRows >= 4 ? 0.50 : 0.62;
+        const maxY = 0.84;
+        const ny = cRows === 1
+          ? 0.78
+          : minY + (row / (cRows - 1)) * (maxY - minY);
         plushies.push({
           student: s,
           idx,
-          nx: Math.max(0.28, Math.min(0.89, nx)),
+          nx: Math.max(0.27, Math.min(0.90, nx)),
           ny,
-          baseNx: Math.max(0.28, Math.min(0.89, nx)),
+          baseNx: Math.max(0.27, Math.min(0.90, nx)),
           baseNy: ny,
           style: PLUSH_TYPES[idx % PLUSH_TYPES.length],
-          rot: (Math.random() - 0.5) * 0.16,
+          rot: (Math.random() - 0.5) * 0.14,
           revealed: false
         });
       });
@@ -1694,8 +1789,8 @@ function doPost(e) {
       clawState.speechUntil = 0;
       clawState.pauseUntil = 0;
 
-      // Setup Genie Magic Balls (up to 20 bouncy balls)
-      const genieList = pickSubset(pool, Math.min(20, pool.length));
+      // 6. Setup Genie Magic Balls — ALL students in pool!
+      const genieList = pickSubset(pool, total);
       genieState.balls = genieList.map((s, idx) => ({
         student: s,
         idx,
@@ -1716,8 +1811,8 @@ function doPost(e) {
       genieState.speechText = '';
       genieState.speechUntil = 0;
 
-      // Setup Hot Potato Bomb players (up to 16 seated in a circle)
-      const bombList = pickSubset(pool, Math.min(16, pool.length));
+      // 7. Setup Hot Potato Bomb players — ALL students in pool!
+      const bombList = pickSubset(pool, total);
       bombState.players = bombList.map((s, idx) => ({
         student: s,
         idx,
@@ -1733,6 +1828,48 @@ function doPost(e) {
       bombState.blastRadius = 0;
       bombState.sparks = [];
       bombState.statusText = 'Bấm "CHÂM NGÒI BOM!" để bắt đầu chuyền vòng tròn!';
+
+      // 8. Setup High School Sack Race — ALL students in pool!
+      const sackList = pickSubset(pool, total);
+      sackState.racers = sackList.map((s, idx) => ({
+        student: s,
+        gender: guessStudentGender(s.name),
+        x: 0.08,
+        speed: 0,
+        hopPhase: Math.random() * Math.PI * 2,
+        stumbleTimer: 0,
+        burstTimer: 0,
+        color: PALETTE[idx % PALETTE.length]
+      }));
+      sackState.dust = [];
+      sackState.finished = false;
+
+      // 9. Setup Blindfold Catch the Goat — ALL students in pool!
+      const goatList = pickSubset(pool, total);
+      goatState.goats = goatList.map((s, idx) => {
+        const angle = (idx / Math.max(1, total)) * Math.PI * 2;
+        const ring = total > 20 ? (idx % 2 === 0 ? 0.34 : 0.23) : 0.31;
+        return {
+          student: s,
+          gender: guessStudentGender(s.name),
+          x: 0.5 + Math.cos(angle) * ring * 1.15,
+          y: 0.55 + Math.sin(angle) * ring,
+          vx: (Math.random() - 0.5) * 0.004,
+          vy: (Math.random() - 0.5) * 0.004,
+          step: Math.random() * Math.PI * 2,
+          color: PALETTE[idx % PALETTE.length],
+          dodgeCooldown: 0
+        };
+      });
+      goatState.seeker = { x: 0.5, y: 0.55, vx: 0, vy: 0, step: 0, facing: 1 };
+      goatState.phase = 'idle';
+      goatState.targetIdx = -1;
+      goatState.dodgesLeft = 0;
+      goatState.fakeCatchesLeft = 0;
+      goatState.struggleUntil = 0;
+      goatState.caughtIdx = -1;
+      goatState.speechText = '';
+      goatState.speechUntil = 0;
     }
 
     // ==================== DRAW: LUCKY WHEEL (STUDIO NEON) ====================
@@ -1821,7 +1958,7 @@ function doPost(e) {
         ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = '#f8fafc';
-        const fontSize = Math.max(10.5, Math.min(15, Math.floor(245 / Math.max(8, pool.length))));
+        const fontSize = Math.max(8, Math.min(15, Math.floor(260 / Math.max(8, pool.length))));
         ctx.font = `700 ${fontSize}px "Be Vietnam Pro", sans-serif`;
         ctx.shadowColor = 'rgba(2, 6, 23, 0.65)';
         ctx.shadowBlur = 4;
@@ -1932,7 +2069,7 @@ function doPost(e) {
 
         const dx = r.x * w;
         const bob = Math.sin(duckState.wavePhase * 2.4 + r.bobOffset) * 2.5;
-        const duckSize = Math.min(18, laneH * 0.34);
+        const duckSize = Math.max(5.5, Math.min(18, laneH * 0.38));
 
         // Nitro boost wake trail when racing
         if (isPlaying) {
@@ -1994,15 +2131,17 @@ function doPost(e) {
 
         // Esports Nameplate
         const shortName = r.student.name.length > 16 ? r.student.name.slice(0, 15) + '…' : r.student.name;
-        ctx.font = `700 ${Math.max(10, Math.min(12.5, laneH * 0.35))}px "Be Vietnam Pro", sans-serif`;
-        const tagW = ctx.measureText(shortName).width + 16;
-        const tagX = Math.max(8, dx - duckSize - tagW - 10);
-        const tagY = cy - 11;
+        const tagH = Math.max(11, Math.min(22, laneH * 0.85));
+        const tagFs = Math.max(8, Math.min(12.5, laneH * 0.58));
+        ctx.font = `700 ${tagFs}px "Be Vietnam Pro", sans-serif`;
+        const tagW = ctx.measureText(shortName).width + 12;
+        const tagX = Math.max(8, dx - duckSize - tagW - 8);
+        const tagY = cy - tagH / 2;
         ctx.fillStyle = 'rgba(2, 6, 23, 0.84)';
-        roundRect(ctx, tagX, tagY, tagW, 22, 6);
+        roundRect(ctx, tagX, tagY, tagW, tagH, 4);
         ctx.fill();
         ctx.fillStyle = r.color;
-        ctx.fillRect(tagX, tagY + 3, 3.5, 16);
+        ctx.fillRect(tagX, tagY + 2, 3, Math.max(6, tagH - 4));
         ctx.strokeStyle = 'rgba(255,255,255,0.16)';
         ctx.lineWidth = 1;
         ctx.stroke();
@@ -2011,6 +2150,16 @@ function doPost(e) {
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillText(shortName, tagX + 9, cy);
+        // Event micro-badge on duck (Nitro boost or Whirlpool stall)
+        if (isPlaying && (r.eventType === 'nitro' || r.eventType === 'whirlpool')) {
+          ctx.save();
+          ctx.font = '800 10px "Be Vietnam Pro", sans-serif';
+          ctx.fillStyle = r.eventType === 'nitro' ? '#fde047' : '#38bdf8';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(r.eventType === 'nitro' ? '⚡NITRO' : '🌀XOÁY', dx + duckSize + 6, cy - 2);
+          ctx.restore();
+        }
       });
 
       ctx.save();
@@ -2019,6 +2168,25 @@ function doPost(e) {
       ctx.textAlign = 'center';
       ctx.fillText('FINISH', finishX + sq, 13);
       ctx.restore();
+
+      // Live Race Commentary HUD
+      if (duckState.commentary && performance.now() < duckState.commentaryUntil) {
+        ctx.save();
+        ctx.font = '800 12px "Be Vietnam Pro", sans-serif';
+        const msg = duckState.commentary;
+        const bw = Math.min(w - 40, ctx.measureText(msg).width + 24);
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.85)';
+        roundRect(ctx, (w - bw) / 2, 8, bw, 26, 13);
+        ctx.fill();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.fillStyle = '#fef08a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(msg, w / 2, 21, bw - 14);
+        ctx.restore();
+      }
     }
 
     // ==================== DRAW: SPACE ROCKET (SCI-FI AEROSPACE) ====================
@@ -2096,25 +2264,29 @@ function doPost(e) {
       if (count === 0) return;
       const colW = w / count;
 
+      const rScale = count > 24 ? 0.62 : (count > 14 ? 0.78 : 1);
       rocketState.rockets.forEach((r, idx) => {
-        const cx = colW * idx + colW / 2;
+        const cx = (r.nx !== undefined ? r.nx * w : (colW * idx + colW / 2));
         const cy = r.y * h;
 
         ctx.save();
         ctx.translate(cx, cy);
+        ctx.scale(rScale, rScale);
 
-        // Plasma ion thruster flame
+        // Plasma ion thruster flame (extra huge during WARP BOOST, flickering low during STALL!)
         if (isPlaying && rocketState.launched) {
-          const fh = 22 + Math.random() * 22;
+          const isBoost = r.eventType === 'boost';
+          const isStall = r.eventType === 'stall';
+          const fh = isBoost ? (42 + Math.random() * 26) : (isStall ? (8 + Math.random() * 8) : (20 + Math.random() * 18));
           const flameGrad = ctx.createLinearGradient(0, 18, 0, 18 + fh);
           flameGrad.addColorStop(0, '#ffffff');
-          flameGrad.addColorStop(0.35, '#38bdf8');
-          flameGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
+          flameGrad.addColorStop(0.35, isBoost ? '#facc15' : (isStall ? '#ef4444' : '#38bdf8'));
+          flameGrad.addColorStop(1, isBoost ? 'rgba(236, 72, 153, 0)' : 'rgba(249, 115, 22, 0)');
           ctx.fillStyle = flameGrad;
           ctx.beginPath();
-          ctx.moveTo(-7, 18);
+          ctx.moveTo(isBoost ? -10 : -7, 18);
           ctx.lineTo(0, 18 + fh);
-          ctx.lineTo(7, 18);
+          ctx.lineTo(isBoost ? 10 : 7, 18);
           ctx.closePath();
           ctx.fill();
         }
@@ -2185,7 +2357,52 @@ function doPost(e) {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(display.length > 12 ? display.slice(0, 11) + '…' : display, cx, cy + 36);
+
+        if (isPlaying && rocketState.launched && (r.eventType === 'boost' || r.eventType === 'stall')) {
+          ctx.save();
+          ctx.font = '800 9.5px "Be Vietnam Pro", sans-serif';
+          ctx.fillStyle = r.eventType === 'boost' ? '#fde047' : '#f87171';
+          ctx.textAlign = 'center';
+          ctx.fillText(r.eventType === 'boost' ? '⚡BOOST!' : '⚠️MẤT ĐÀ', cx, cy - 32 * rScale);
+          ctx.restore();
+        }
       });
+
+      // Countdown Big Overlay (3 - 2 - 1 - PHÓNG!)
+      if (isPlaying && !rocketState.launched && rocketState.countdownText) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.55)';
+        roundRect(ctx, w / 2 - 110, h / 2 - 46, 220, 92, 22);
+        ctx.fill();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.fillStyle = '#fde047';
+        ctx.font = '900 44px "Be Vietnam Pro", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(rocketState.countdownText, w / 2, h / 2);
+        ctx.restore();
+      }
+
+      // Mission Control Live Commentary HUD
+      if (rocketState.commentary && performance.now() < rocketState.commentaryUntil) {
+        ctx.save();
+        ctx.font = '800 12px "Be Vietnam Pro", sans-serif';
+        const msg = rocketState.commentary;
+        const bw = Math.min(w - 40, ctx.measureText(msg).width + 24);
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.85)';
+        roundRect(ctx, (w - bw) / 2, goalY + 12, bw, 26, 13);
+        ctx.fill();
+        ctx.strokeStyle = '#ec4899';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.fillStyle = '#fef08a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(msg, w / 2, goalY + 25, bw - 14);
+        ctx.restore();
+      }
     }
 
     // ==================== DRAW: MELON HARVEST (STYLIZED GOLDEN-HOUR INDIE ART) ====================
@@ -2469,7 +2686,7 @@ function doPost(e) {
       ctx.restore();
 
       const melons = melonState.melons;
-      const melonRadius = Math.max(16, Math.min(25, Math.min(w, h) * 0.045));
+      const melonRadius = melons.length > 30 ? Math.max(11, Math.min(16, Math.min(w, h) * 0.028)) : (melons.length > 18 ? Math.max(13, Math.min(19, Math.min(w, h) * 0.035)) : Math.max(16, Math.min(25, Math.min(w, h) * 0.045)));
       const fx = melonState.farmerX * w;
       const fy = melonState.farmerY * h;
 
@@ -2711,7 +2928,7 @@ function doPost(e) {
 
       const cx = clawState.clawX * w;
       const cy = clawState.clawY * h;
-      const plushRadius = Math.max(17, Math.min(24, Math.min(w, h) * 0.043));
+      const pCount = clawState.plushies.length; const plushRadius = pCount > 30 ? Math.max(11, Math.min(15, Math.min(w, h) * 0.027)) : (pCount > 18 ? Math.max(13, Math.min(19, Math.min(w, h) * 0.034)) : Math.max(17, Math.min(24, Math.min(w, h) * 0.043)));
 
       const restPlush = clawState.plushies.filter((_, i) => i !== clawState.grabbedIdx);
       restPlush.sort((a, b) => a.ny - b.ny);
@@ -3034,7 +3251,7 @@ function doPost(e) {
       }
 
       // Draw Energy Orbs
-      const baseR = Math.max(20, Math.min(28, Math.min(w, h) * 0.052));
+      const gCount = genieState.balls.length; const baseR = gCount > 30 ? Math.max(14, Math.min(19, Math.min(w, h) * 0.034)) : (gCount > 20 ? Math.max(17, Math.min(22, Math.min(w, h) * 0.042)) : Math.max(20, Math.min(28, Math.min(w, h) * 0.052)));
       genieState.balls.forEach((b, idx) => {
         if (!b.released) return;
         const bx = b.x * w;
@@ -3102,14 +3319,23 @@ function doPost(e) {
     function getBombPlayerPos(idx, total, w, h) {
       const cx = w / 2;
       const cy = h * 0.52;
-      const rx = Math.min(w * 0.39, 320);
-      const ry = Math.min(h * 0.35, 190);
-      const a = (idx / Math.max(1, total)) * Math.PI * 2 - Math.PI / 2;
-      return {
-        x: cx + Math.cos(a) * rx,
-        y: cy + Math.sin(a) * ry,
-        angle: a
-      };
+      const outerRx = Math.min(w * 0.42, 355);
+      const outerRy = Math.min(h * 0.38, 210);
+      if (total <= 20) {
+        const a = (idx / Math.max(1, total)) * Math.PI * 2 - Math.PI / 2;
+        return { x: cx + Math.cos(a) * outerRx, y: cy + Math.sin(a) * outerRy, angle: a };
+      }
+      // Split into 2 clean concentric rings for 21-50+ students
+      const outerCount = Math.ceil(total * 0.6);
+      const innerCount = total - outerCount;
+      if (idx < outerCount) {
+        const a = (idx / outerCount) * Math.PI * 2 - Math.PI / 2;
+        return { x: cx + Math.cos(a) * outerRx, y: cy + Math.sin(a) * outerRy, angle: a };
+      } else {
+        const innerIdx = idx - outerCount;
+        const a = (innerIdx / Math.max(1, innerCount)) * Math.PI * 2 - Math.PI / 2 + Math.PI / Math.max(1, innerCount);
+        return { x: cx + Math.cos(a) * (outerRx * 0.66), y: cy + Math.sin(a) * (outerRy * 0.64), angle: a };
+      }
     }
 
     function drawBombIcon(x, y, fuseLeft, urgency, isExploded) {
@@ -3254,7 +3480,7 @@ function doPost(e) {
       ctx.restore();
 
       // Draw Students as Sleek Esports Player Badges (Initials + Neon Ring + Alert Pulse)
-      const badgeR = Math.max(16, Math.min(22, Math.min(w, h) * 0.04));
+      const badgeR = total > 24 ? Math.max(11, Math.min(15, Math.min(w, h) * 0.027)) : Math.max(16, Math.min(22, Math.min(w, h) * 0.04));
       players.forEach((p, idx) => {
         const pos = getBombPlayerPos(idx, total, w, h);
         const isHolder = bombState.phase !== 'idle' && idx === bombState.holderIdx;
@@ -3361,22 +3587,556 @@ function doPost(e) {
       else if (state.activeGame === 'claw') drawClawMachine();
       else if (state.activeGame === 'genie') drawGenieGame();
       else if (state.activeGame === 'bomb') drawBombGame();
+      else if (state.activeGame === 'sack') drawSackRace();
+      else if (state.activeGame === 'goat') drawGoatGame();
+    }
+
+    // ==================== DRAW: BLINDFOLD CATCH THE GOAT (BỊT MẮT BẮT DÊ) ====================
+    function drawGoatRunner(x, y, scale, gender, color, step, isCaught) {
+      ctx.save();
+      const bob = Math.abs(Math.sin(step)) * 3.5 * scale;
+      ctx.translate(x, y);
+
+      // Shadow
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.32)';
+      ctx.beginPath();
+      ctx.ellipse(0, 12 * scale, 10 * scale, 3.5 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.translate(0, -bob);
+
+      if (isCaught) {
+        ctx.beginPath();
+        ctx.arc(0, -2 * scale, 22 * scale, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(253, 224, 71, 0.45)';
+        ctx.fill();
+      }
+
+      // Legs running
+      const leg = Math.sin(step) * 4.5 * scale;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = Math.max(1.8, 3 * scale);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-3 * scale, 5 * scale);
+      ctx.lineTo(-4 * scale - leg, 12 * scale);
+      ctx.moveTo(3 * scale, 5 * scale);
+      ctx.lineTo(4 * scale + leg, 12 * scale);
+      ctx.stroke();
+
+      // Uniform torso
+      ctx.fillStyle = '#f8fafc';
+      roundRect(ctx, -6.5 * scale, -6 * scale, 13 * scale, 11 * scale, 3 * scale);
+      ctx.fill();
+      ctx.fillStyle = color;
+      ctx.fillRect(-6.5 * scale, 1 * scale, 13 * scale, 3.5 * scale);
+
+      // Female ponytail
+      if (gender === 'female') {
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.ellipse(-6.5 * scale, -11 * scale, 3.5 * scale, 5.5 * scale, 0.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Head
+      ctx.fillStyle = '#fed7aa';
+      ctx.beginPath();
+      ctx.arc(0, -12 * scale, 6 * scale, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cute Goat-Ear Headband (Bờm tai dê vui nhộn cho trò Bắt Dê)
+      ctx.fillStyle = '#f8fafc';
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = Math.max(0.8, 1 * scale);
+      ctx.beginPath();
+      ctx.ellipse(-5.5 * scale, -17 * scale, 3.2 * scale, 1.8 * scale, -0.5, 0, Math.PI * 2);
+      ctx.ellipse(5.5 * scale, -17 * scale, 3.2 * scale, 1.8 * scale, 0.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Hair
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(0, -13 * scale, 6.2 * scale, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawBlindfoldSeeker(x, y, step, facing, radarPhase, isChasing) {
+      ctx.save();
+      const bob = isChasing ? Math.abs(Math.sin(step)) * 4 : 0;
+      ctx.translate(x, y);
+
+      // Sound-wave listening rings around blindfolded seeker
+      if (isChasing) {
+        const r1 = 22 + (radarPhase % 30);
+        ctx.save();
+        ctx.strokeStyle = `rgba(253, 224, 71, ${Math.max(0, 0.7 - (r1 - 22) / 34)})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, -6, r1, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Shadow
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.38)';
+      ctx.beginPath();
+      ctx.ellipse(0, 17, 14, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.translate(0, -bob);
+
+      // Legs
+      const leg = isChasing ? Math.sin(step) * 6 : 0;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 4.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-4, 7);
+      ctx.lineTo(-5 - leg, 17);
+      ctx.moveTo(4, 7);
+      ctx.lineTo(5 + leg, 17);
+      ctx.stroke();
+
+      // THPT Uniform Shirt + Navy Tie
+      ctx.fillStyle = '#f8fafc';
+      roundRect(ctx, -9, -9, 18, 17, 5);
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillRect(-1.5, -7, 3, 10);
+
+      // Outstretched groping arms in front!
+      const armDir = facing >= 0 ? 1 : -1;
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(armDir * 7, -5);
+      ctx.lineTo(armDir * 21, -8 + Math.sin(step * 1.5) * 3);
+      ctx.moveTo(armDir * 7, -1);
+      ctx.lineTo(armDir * 20, 2 - Math.sin(step * 1.5) * 3);
+      ctx.stroke();
+      ctx.fillStyle = '#fed7aa';
+      ctx.beginPath();
+      ctx.arc(armDir * 22, -8 + Math.sin(step * 1.5) * 3, 3.2, 0, Math.PI * 2);
+      ctx.arc(armDir * 21, 2 - Math.sin(step * 1.5) * 3, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Head
+      ctx.fillStyle = '#fed7aa';
+      ctx.beginPath();
+      ctx.arc(0, -17, 9, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hair
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(0, -19, 9.2, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      // Red Blindfold Scarf (Khăn đỏ bịt mắt + đuôi khăn bay!)
+      ctx.fillStyle = '#e11d48';
+      roundRect(ctx, -9.5, -20, 19, 5.5, 2.5);
+      ctx.fill();
+      ctx.strokeStyle = '#be123c';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(-armDir * 9, -17.5);
+      ctx.lineTo(-armDir * 17, -13 + Math.sin(step) * 2);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawGoatGame() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      // Schoolyard Turf Arena
+      const bg = ctx.createRadialGradient(w / 2, h * 0.55, 20, w / 2, h * 0.55, Math.max(w, h) * 0.65);
+      bg.addColorStop(0, '#15803d');
+      bg.addColorStop(0.65, '#166534');
+      bg.addColorStop(1, '#064e3b');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Top Header Banner
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
+      roundRect(ctx, w / 2 - 175, 10, 350, 28, 14);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.4)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = '#fef08a';
+      ctx.font = '800 12px "Be Vietnam Pro", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🙈 BỊT MẮT BẮT DÊ — SÂN CHƠI THPT 🙈', w / 2, 24);
+
+      // White Chalk Circle Arena Boundary
+      const cx = w / 2;
+      const cy = h * 0.55;
+      const rx = w * 0.44;
+      const ry = h * 0.39;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([12, 8]);
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      const total = goatState.goats.length;
+      const gScale = total > 30 ? 0.68 : (total > 18 ? 0.82 : 1);
+
+      // Depth-sort goats & seeker by Y
+      const items = goatState.goats.map((g, idx) => ({ type: 'goat', y: g.y * h, g, idx }));
+      items.push({ type: 'seeker', y: goatState.seeker.y * h + 4 });
+      items.sort((a, b) => a.y - b.y);
+
+      items.forEach(it => {
+        if (it.type === 'goat') {
+          const g = it.g;
+          const gx = g.x * w;
+          const gy = g.y * h;
+          const isStruggling = goatState.phase === 'struggling' && it.idx === goatState.targetIdx;
+          const isCaught = it.idx === goatState.caughtIdx || isStruggling;
+          const sxOff = isStruggling ? (Math.random() - 0.5) * 7 : 0;
+          const syOff = isStruggling ? (Math.random() - 0.5) * 7 : 0;
+          drawGoatRunner(gx + sxOff, gy + syOff, gScale, g.gender, g.color, g.step, isCaught);
+
+          // Name tag under student
+          const parts = g.student.name.trim().split(/\s+/);
+          const shortName = parts.length >= 2 ? parts.slice(-1)[0] : g.student.name;
+          const label = shortName.length > 10 ? shortName.slice(0, 9) + '…' : shortName;
+          ctx.font = `800 ${total > 28 ? 9.5 : 10.5}px "Be Vietnam Pro", sans-serif`;
+          const tw = ctx.measureText(label).width + 10;
+          const ty = gy + 13 * gScale;
+          ctx.fillStyle = isCaught ? '#fde047' : 'rgba(2, 6, 23, 0.82)';
+          roundRect(ctx, gx - tw / 2, ty, tw, 16, 5);
+          ctx.fill();
+          ctx.fillStyle = isCaught ? '#0f172a' : '#f8fafc';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, gx, ty + 8);
+        } else {
+          const sk = goatState.seeker;
+          const sx = sk.x * w;
+          const sy = sk.y * h;
+          drawBlindfoldSeeker(sx, sy, sk.step, sk.facing, goatState.radarPhase, goatState.phase === 'chasing');
+
+          if (goatState.speechText && performance.now() < goatState.speechUntil) {
+            ctx.save();
+            ctx.font = '800 12px "Be Vietnam Pro", sans-serif';
+            const msg = goatState.speechText;
+            const bw = ctx.measureText(msg).width + 20;
+            const bx = Math.max(10, Math.min(w - bw - 10, sx - bw / 2));
+            const by = Math.max(44, sy - 56);
+            ctx.fillStyle = '#020617';
+            roundRect(ctx, bx, by, bw, 25, 11);
+            ctx.fill();
+            ctx.strokeStyle = '#facc15';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+            ctx.fillStyle = '#fef08a';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(msg, bx + bw / 2, by + 12.5);
+            ctx.restore();
+          }
+        }
+      });
+    }
+
+    // ==================== DRAW: HIGH SCHOOL SACK RACE (NAM / NỮ THPT) ====================
+    function drawSackStudent(x, y, scale, gender, color, hopHeight, isStumbled) {
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Ground shadow (shrinks when jumping high)
+      const shScale = Math.max(0.55, 1 - hopHeight / 24);
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.32)';
+      ctx.beginPath();
+      ctx.ellipse(0, 14 * scale, 11 * scale * shScale, 3.8 * scale * shScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Apply jump height & stumble tilt
+      ctx.translate(0, -hopHeight);
+      if (isStumbled) {
+        ctx.rotate(0.28);
+      } else if (hopHeight > 2) {
+        ctx.rotate(0.08);
+      }
+
+      // Burlap Sack (Bao bố vải đay buộc ngang eo)
+      const sackGrad = ctx.createLinearGradient(-10 * scale, 0, 10 * scale, 14 * scale);
+      sackGrad.addColorStop(0, '#d6a36c');
+      sackGrad.addColorStop(1, '#925e2e');
+      ctx.fillStyle = sackGrad;
+      ctx.beginPath();
+      ctx.moveTo(-8 * scale, -1 * scale);
+      ctx.quadraticCurveTo(-11 * scale, 9 * scale, -7 * scale, 14 * scale);
+      ctx.lineTo(7 * scale, 14 * scale);
+      ctx.quadraticCurveTo(11 * scale, 9 * scale, 8 * scale, -1 * scale);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = Math.max(1, 1.3 * scale);
+      ctx.stroke();
+
+      // Colored lane bib stripe on sack
+      ctx.fillStyle = color;
+      ctx.fillRect(-7.5 * scale, 3 * scale, 15 * scale, 3.5 * scale);
+
+      // White THPT School Shirt Torso (Áo sơ mi trắng đồng phục THPT)
+      ctx.fillStyle = '#f8fafc';
+      roundRect(ctx, -7 * scale, -11 * scale, 14 * scale, 11 * scale, 3 * scale);
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = Math.max(0.8, 1 * scale);
+      ctx.stroke();
+
+      // School Tie (Nam: cà vạt xanh navy) or Collar Ribbon (Nữ: nơ đỏ xinh)
+      if (gender === 'female') {
+        ctx.fillStyle = '#e11d48';
+        ctx.beginPath();
+        ctx.moveTo(0, -9 * scale);
+        ctx.lineTo(-3.5 * scale, -6.5 * scale);
+        ctx.lineTo(3.5 * scale, -6.5 * scale);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#1d4ed8';
+        ctx.beginPath();
+        ctx.moveTo(-1.4 * scale, -9.5 * scale);
+        ctx.lineTo(1.4 * scale, -9.5 * scale);
+        ctx.lineTo(2 * scale, -2.5 * scale);
+        ctx.lineTo(0, -1 * scale);
+        ctx.lineTo(-2 * scale, -2.5 * scale);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Arms holding the top edge of the sack tightly
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = Math.max(2, 3.2 * scale);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-6 * scale, -8 * scale);
+      ctx.lineTo(-8.5 * scale, -1 * scale);
+      ctx.moveTo(6 * scale, -8 * scale);
+      ctx.lineTo(8.5 * scale, -1 * scale);
+      ctx.stroke();
+
+      // Female ponytail fluttering behind head
+      if (gender === 'female') {
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.moveTo(-5 * scale, -18 * scale);
+        ctx.quadraticCurveTo(-15 * scale, -16 * scale - hopHeight * 0.15, -13 * scale, -8 * scale);
+        ctx.quadraticCurveTo(-8 * scale, -11 * scale, -5 * scale, -14 * scale);
+        ctx.closePath();
+        ctx.fill();
+        // Hair ribbon
+        ctx.fillStyle = '#f43f5e';
+        ctx.beginPath();
+        ctx.arc(-6 * scale, -17.5 * scale, 2.2 * scale, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Head
+      ctx.fillStyle = '#fed7aa';
+      ctx.beginPath();
+      ctx.arc(0, -17 * scale, 6.5 * scale, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hair cap (Nam: tóc ngắn vuốt gọn; Nữ: tóc mái dịu dàng)
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      if (gender === 'female') {
+        ctx.arc(0, -18 * scale, 6.7 * scale, Math.PI * 0.9, Math.PI * 2.1);
+        ctx.lineTo(6.5 * scale, -14 * scale);
+        ctx.quadraticCurveTo(3 * scale, -19 * scale, -6.5 * scale, -15 * scale);
+      } else {
+        ctx.arc(0, -18.5 * scale, 6.7 * scale, Math.PI, Math.PI * 2);
+        ctx.lineTo(7 * scale, -19 * scale);
+        ctx.lineTo(2 * scale, -23.5 * scale);
+        ctx.lineTo(-6.5 * scale, -18.5 * scale);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      // Eye looking forward to finish line
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(3 * scale, -16.8 * scale, Math.max(1, 1.2 * scale), 0, Math.PI * 2);
+      ctx.fill();
+
+      // Stumble dizzy star indicator
+      if (isStumbled) {
+        ctx.fillStyle = '#fde047';
+        ctx.font = `900 ${Math.max(10, Math.floor(12 * scale))}px "Be Vietnam Pro", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('💫', 0, -28 * scale);
+      }
+
+      ctx.restore();
+    }
+
+    function drawSackRace() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      // Schoolyard Sports Day Backdrop
+      const topH = Math.max(48, h * 0.14);
+      const sky = ctx.createLinearGradient(0, 0, 0, topH);
+      sky.addColorStop(0, '#0f172a');
+      sky.addColorStop(1, '#1e3a8a');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, topH);
+
+      // Festive School Sports Bunting Flags across top
+      const flagColors = ['#ef4444', '#facc15', '#38bdf8', '#22c55e', '#f472b6'];
+      ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(0, 12);
+      ctx.quadraticCurveTo(w / 2, 26, w, 12);
+      ctx.stroke();
+      for (let i = 0; i < 18; i++) {
+        const t = (i + 0.5) / 18;
+        const fx = t * w;
+        const fy = 12 + Math.sin(t * Math.PI) * 14;
+        ctx.fillStyle = flagColors[i % flagColors.length];
+        ctx.beginPath();
+        ctx.moveTo(fx - 7, fy);
+        ctx.lineTo(fx + 7, fy);
+        ctx.lineTo(fx + Math.sin(sackState.flagPhase + i) * 2, fy + 13);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Banner Title
+      ctx.fillStyle = '#fef08a';
+      ctx.font = '900 12.5px "Be Vietnam Pro", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🏃 HỘI THAO THPT — NHẢY BAO BỐ TỐC ĐỘ 🏃', w / 2, topH - 12);
+
+      // Green Athletics Field
+      const fieldGrad = ctx.createLinearGradient(0, topH, 0, h);
+      fieldGrad.addColorStop(0, '#166534');
+      fieldGrad.addColorStop(0.5, '#15803d');
+      fieldGrad.addColorStop(1, '#14532d');
+      ctx.fillStyle = fieldGrad;
+      ctx.fillRect(0, topH, w, h - topH);
+
+      // Alternating mowed grass vertical stripes
+      ctx.fillStyle = 'rgba(255,255,255,0.035)';
+      for (let sx = 0; sx < w; sx += 64) {
+        ctx.fillRect(sx, topH, 32, h - topH);
+      }
+
+      // Start & Finish Tape Lines
+      const startX = w * 0.08;
+      const finishX = w * 0.9;
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(startX, topH);
+      ctx.lineTo(startX, h);
+      ctx.stroke();
+
+      // Red Finish Ribbon
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(finishX, topH, 5, h - topH);
+      ctx.fillStyle = '#fef08a';
+      ctx.font = '900 10.5px "Be Vietnam Pro", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('ĐÍCH', finishX + 2, topH + 12);
+
+      // Dust puffs
+      sackState.dust.forEach(d => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, d.life);
+        ctx.fillStyle = '#fef3c7';
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      const count = sackState.racers.length;
+      if (count === 0) return;
+      const trackH = h - topH - 18;
+      const laneH = trackH / count;
+      const scale = Math.max(0.42, Math.min(1.05, laneH / 32));
+
+      sackState.racers.forEach((r, idx) => {
+        const laneTop = topH + 12 + idx * laneH;
+        const cy = laneTop + laneH * 0.55;
+
+        // Lane line
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.setLineDash([8, 8]);
+        ctx.beginPath();
+        ctx.moveTo(startX, laneTop + laneH);
+        ctx.lineTo(finishX, laneTop + laneH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const rx = r.x * w;
+        const hop = isPlaying && r.stumbleTimer <= 0 ? Math.abs(Math.sin(r.hopPhase)) * (13 * scale) : 0;
+        drawSackStudent(rx, cy, scale, r.gender, r.color, hop, r.stumbleTimer > 0);
+
+        // Nameplate behind student
+        const shortName = r.student.name.length > 15 ? r.student.name.slice(0, 14) + '…' : r.student.name;
+        const tagFs = Math.max(7.8, Math.min(11.5, laneH * 0.52));
+        const tagH = Math.max(10.5, Math.min(19, laneH * 0.8));
+        ctx.font = `700 ${tagFs}px "Be Vietnam Pro", sans-serif`;
+        const tagW = ctx.measureText(shortName).width + 12;
+        const tagX = Math.max(6, rx - 14 * scale - tagW - 4);
+        const tagY = cy - tagH / 2;
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.82)';
+        roundRect(ctx, tagX, tagY, tagW, tagH, 4);
+        ctx.fill();
+        ctx.fillStyle = r.gender === 'female' ? '#f43f5e' : '#38bdf8';
+        ctx.fillRect(tagX, tagY + 2, 3, Math.max(5, tagH - 4));
+        ctx.fillStyle = '#f8fafc';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(shortName, tagX + 7, cy);
+      });
     }
 
     // ==================== GIFT BOXES RENDER ====================
     function renderGiftGrid() {
       const grid = document.getElementById('giftGrid');
+      const count = giftState.boxes.length;
+      const compact = count > 20;
+      grid.className = compact
+        ? 'grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 xl:grid-cols-8 gap-2 my-auto'
+        : 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 my-auto';
       grid.innerHTML = '';
       giftState.boxes.forEach((box, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `gift-card relative rounded-2xl p-4 bg-gradient-to-br ${box.gradient} border border-white/30 shadow-lg flex flex-col items-center justify-center gap-1.5 min-h-[108px] cursor-pointer`;
+        btn.className = compact
+          ? `gift-card relative rounded-xl p-2 bg-gradient-to-br ${box.gradient} border border-white/30 shadow flex flex-col items-center justify-center gap-0.5 min-h-[68px] cursor-pointer`
+          : `gift-card relative rounded-2xl p-4 bg-gradient-to-br ${box.gradient} border border-white/30 shadow-lg flex flex-col items-center justify-center gap-1.5 min-h-[108px] cursor-pointer`;
         btn.dataset.idx = idx;
-        btn.innerHTML = `
-          <span class="absolute top-2 left-2.5 text-[11px] font-black bg-black/25 px-2 py-0.5 rounded-full text-white/90">#${box.boxNumber}</span>
-          <span class="text-4xl drop-shadow">🎁</span>
-          <span class="text-xs font-extrabold text-white tracking-wide uppercase">Hộp bí ẩn</span>
-        `;
+        btn.innerHTML = compact
+          ? `<span class="text-[10px] font-black bg-black/25 px-1.5 py-0.5 rounded-full text-white/95">#${box.boxNumber}</span><span class="text-2xl drop-shadow">🎁</span>`
+          : `<span class="absolute top-2 left-2.5 text-[11px] font-black bg-black/25 px-2 py-0.5 rounded-full text-white/90">#${box.boxNumber}</span><span class="text-4xl drop-shadow">🎁</span><span class="text-xs font-extrabold text-white tracking-wide uppercase">Hộp bí ẩn</span>`;
         btn.addEventListener('click', () => openGiftBox(idx, btn));
         grid.appendChild(btn);
       });
@@ -3436,24 +4196,55 @@ function doPost(e) {
         wheelState.lastSliceIndex = -1;
         animateWheel();
       } else if (state.activeGame === 'duck') {
-        // Reset positions
         duckState.racers.forEach(r => {
           r.x = 0.06;
-          r.speed = 0.002 + Math.random() * 0.002;
-          r.boostTimer = Math.floor(Math.random() * 60);
+          r.speed = 0.0009 + Math.random() * 0.0009;
+          r.boostTimer = 25 + Math.floor(Math.random() * 45);
+          r.eventType = '';
+          r.eventTimer = 0;
         });
         duckState.finished = false;
+        duckState.commentary = '🦆 XUẤT PHÁT! Các tay đua đang bám đuổi cực sát!';
+        duckState.commentaryUntil = performance.now() + 2200;
         SoundFX.quack();
         animateDuckRace();
       } else if (state.activeGame === 'rocket') {
         rocketState.rockets.forEach(r => {
-          r.y = 0.84;
-          r.vy = 0.002 + Math.random() * 0.0025;
+          r.y = r.startY !== undefined ? r.startY : 0.84;
+          r.vy = 0.0008 + Math.random() * 0.0008;
+          r.eventType = '';
+          r.eventTimer = 0;
         });
-        rocketState.launched = true;
+        rocketState.launched = false;
         rocketState.particles = [];
-        SoundFX.rocketBoost();
-        animateRocketGame();
+        rocketState.commentary = '🚀 Khởi động động cơ đẩy... Chuẩn bị phóng!';
+        rocketState.commentaryUntil = performance.now() + 1800;
+        // Dramatic 3-2-1 countdown before liftoff
+        const steps = ['3', '2', '1', 'PHÓNG!'];
+        let stepIdx = 0;
+        rocketState.countdownText = steps[0];
+        SoundFX.beep(660, 0.09);
+        drawRocketGame();
+        const cdInt = setInterval(() => {
+          stepIdx++;
+          if (state.activeGame !== 'rocket') {
+            clearInterval(cdInt);
+            return;
+          }
+          if (stepIdx < steps.length - 1) {
+            rocketState.countdownText = steps[stepIdx];
+            SoundFX.beep(660 + stepIdx * 140, 0.09);
+            drawRocketGame();
+          } else {
+            clearInterval(cdInt);
+            rocketState.countdownText = '';
+            rocketState.launched = true;
+            rocketState.commentary = '🔥 KHAI HỎA! Cuộc đua lên quỹ đạo bắt đầu!';
+            rocketState.commentaryUntil = performance.now() + 2200;
+            SoundFX.rocketBoost();
+            animateRocketGame();
+          }
+        }, 420);
       } else if (state.activeGame === 'melon') {
         const total = melonState.melons.length;
         if (total === 0) {
@@ -3559,7 +4350,247 @@ function doPost(e) {
         bombState.sparks = [];
         bombState.statusText = '🔥 CHUYỀN NHANH LÊN! BOM ĐANG CHÁY!';
         SoundFX.beep(780, 0.08);
+      } else if (state.activeGame === 'sack') {
+        sackState.racers.forEach(r => {
+          r.x = 0.08;
+          r.speed = 0.0018 + Math.random() * 0.0022;
+          r.hopPhase = Math.random() * Math.PI * 2;
+          r.stumbleTimer = 0;
+          r.burstTimer = Math.floor(Math.random() * 40);
+        });
+        sackState.dust = [];
+        sackState.finished = false;
+        SoundFX.beep(920, 0.14);
+        animateSackRace();
+      } else if (state.activeGame === 'goat') {
+        const total = goatState.goats.length;
+        if (total === 0) {
+          isPlaying = false;
+          updatePlayButtonState();
+          return;
+        }
+        goatState.phase = 'chasing';
+        goatState.caughtIdx = -1;
+        goatState.dodgesLeft = total >= 3 ? (1 + Math.floor(Math.random() * 2)) : 0; // 1-2 near-miss dodges
+        goatState.fakeCatchesLeft = total >= 2 ? (Math.random() < 0.78 ? 1 : 0) : 0; // Random "caught then slipped away!" drama
+        goatState.targetIdx = Math.floor(Math.random() * total);
+        goatState.speechText = 'Be be... các bạn chạy đi đâu hết rồi?!';
+        goatState.speechUntil = performance.now() + 2000;
+        SoundFX.beep(840, 0.1);
+        startGoatLoop();
       }
+    }
+
+    function startGoatLoop() {
+      if (goatState.loopId) cancelAnimationFrame(goatState.loopId);
+      function tick() {
+        if (state.activeGame !== 'goat') {
+          goatState.loopId = null;
+          return;
+        }
+        const now = performance.now();
+        const total = goatState.goats.length;
+        goatState.radarPhase += 0.8;
+
+        if (goatState.phase === 'chasing' && total > 0) {
+          const sk = goatState.seeker;
+
+          // Move all goat-students playfully inside the oval arena, fleeing from seeker
+          goatState.goats.forEach((g, idx) => {
+            if (g.dodgeCooldown > 0) g.dodgeCooldown--;
+            const dxS = g.x - sk.x;
+            const dyS = g.y - sk.y;
+            const distS = Math.hypot(dxS, dyS) || 0.001;
+
+            // Gentle wander + flee away from seeker if close
+            g.vx += (Math.random() - 0.5) * 0.0007;
+            g.vy += (Math.random() - 0.5) * 0.0007;
+            if (distS < 0.18 && (idx !== goatState.targetIdx || goatState.dodgesLeft > 0)) {
+              g.vx += (dxS / distS) * 0.0014;
+              g.vy += (dyS / distS) * 0.0014;
+            }
+            const maxV = 0.0058;
+            const curV = Math.hypot(g.vx, g.vy);
+            if (curV > maxV) {
+              g.vx = (g.vx / curV) * maxV;
+              g.vy = (g.vy / curV) * maxV;
+            }
+            g.x += g.vx;
+            g.y += g.vy;
+            g.step += 0.24;
+
+            // Keep inside oval arena
+            const nx = (g.x - 0.5) / 0.41;
+            const ny = (g.y - 0.55) / 0.35;
+            const norm = Math.hypot(nx, ny);
+            if (norm > 1) {
+              g.x = 0.5 + (nx / norm) * 0.41;
+              g.y = 0.55 + (ny / norm) * 0.35;
+              g.vx *= -0.7;
+              g.vy *= -0.7;
+            }
+          });
+
+          // Move blindfolded seeker toward target
+          const target = goatState.goats[goatState.targetIdx];
+          if (target) {
+            const vx = target.x - sk.x;
+            const vy = target.y - sk.y;
+            const dist = Math.hypot(vx, vy) || 0.001;
+            const spd = goatState.dodgesLeft === 0 ? 0.0068 : 0.0056;
+            sk.x += (vx / dist) * spd;
+            sk.y += (vy / dist) * spd;
+            sk.facing = vx >= 0 ? 1 : -1;
+            sk.step += 0.24;
+
+            // Near catch! Either dodge dramatically or catch!
+            if (dist < 0.055) {
+              if (goatState.dodgesLeft > 0) {
+                goatState.dodgesLeft--;
+                // Target bursts away dramatically!
+                target.vx = (vx / dist) * 0.014;
+                target.vy = (vy / dist) * 0.014;
+                // Pick a new target for the next lunge
+                let nextIdx = Math.floor(Math.random() * total);
+                if (total > 1 && nextIdx === goatState.targetIdx) {
+                  nextIdx = (nextIdx + 1) % total;
+                }
+                goatState.targetIdx = nextIdx;
+                goatState.speechText = GOAT_DODGE_LINES[Math.floor(Math.random() * GOAT_DODGE_LINES.length)];
+                goatState.speechUntil = now + 1500;
+                SoundFX.slip();
+              } else if (goatState.fakeCatchesLeft > 0) {
+                // DRAMA: Caught them for 1.15s... then they slip away!
+                goatState.fakeCatchesLeft--;
+                goatState.phase = 'struggling';
+                goatState.struggleUntil = now + 1150;
+                const shortName = target.student.name.trim().split(/\s+/).slice(-2).join(' ');
+                goatState.speechText = `🙌 TÓM ĐƯỢC ${shortName.toUpperCase()} RỒI!! ... Ơ KHOAN?!`;
+                goatState.speechUntil = now + 1200;
+                SoundFX.beep(1040, 0.12);
+              } else {
+                // REALLY CAUGHT!
+                goatState.phase = 'caught';
+                goatState.caughtIdx = goatState.targetIdx;
+                goatState.speechText = `🎉 CHỐT CHẶT ${target.student.name.toUpperCase()}! KHÔNG THOÁT ĐƯỢC NỮA!`;
+                goatState.speechUntil = now + 2200;
+                SoundFX.knock();
+                setTimeout(() => {
+                  isPlaying = false;
+                  updatePlayButtonState();
+                  triggerWinner(target.student);
+                }, 650);
+              }
+            }
+          }
+        } else if (goatState.phase === 'struggling' && total > 0) {
+          const sk = goatState.seeker;
+          const target = goatState.goats[goatState.targetIdx];
+          if (target) {
+            // Keep target locked right beside seeker shaking dramatically
+            target.x = sk.x + sk.facing * 0.032;
+            target.y = sk.y;
+            target.step += 0.45;
+            sk.step += 0.35;
+          }
+          if (now >= goatState.struggleUntil) {
+            // SLIPPED AWAY AT THE LAST SECOND!
+            if (target) {
+              const escAng = Math.random() * Math.PI * 2;
+              target.vx = Math.cos(escAng) * 0.018;
+              target.vy = Math.sin(escAng) * 0.018;
+              target.x = Math.max(0.14, Math.min(0.86, target.x + Math.cos(escAng) * 0.11));
+              target.y = Math.max(0.24, Math.min(0.86, target.y + Math.sin(escAng) * 0.11));
+            }
+            let nextIdx = Math.floor(Math.random() * total);
+            if (total > 1 && nextIdx === goatState.targetIdx) {
+              nextIdx = (nextIdx + 1) % total;
+            }
+            goatState.targetIdx = nextIdx;
+            goatState.phase = 'chasing';
+            goatState.speechText = GOAT_ESCAPE_LINES[Math.floor(Math.random() * GOAT_ESCAPE_LINES.length)];
+            goatState.speechUntil = now + 1800;
+            SoundFX.slip();
+          }
+        }
+
+        drawGoatGame();
+        goatState.loopId = requestAnimationFrame(tick);
+      }
+      goatState.loopId = requestAnimationFrame(tick);
+    }
+
+    function animateSackRace() {
+      if (animId) cancelAnimationFrame(animId);
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      const topH = Math.max(48, h * 0.14);
+      const count = Math.max(1, sackState.racers.length);
+      const laneH = (h - topH - 18) / count;
+      let frame = 0;
+
+      function step() {
+        frame++;
+        sackState.flagPhase += 0.08;
+        let winner = null;
+
+        sackState.racers.forEach((r, idx) => {
+          if (r.stumbleTimer > 0) {
+            r.stumbleTimer--;
+            return;
+          }
+          r.burstTimer--;
+          if (r.burstTimer <= 0) {
+            // Small hilarious chance to stumble briefly for suspense, or burst forward!
+            if (r.x > 0.25 && r.x < 0.82 && Math.random() < 0.09) {
+              r.stumbleTimer = 24 + Math.floor(Math.random() * 20);
+              SoundFX.knock();
+            } else {
+              r.speed = 0.0012 + Math.random() * 0.0042;
+            }
+            r.burstTimer = 22 + Math.floor(Math.random() * 34);
+          }
+
+          const prevSin = Math.sin(r.hopPhase);
+          r.hopPhase += 0.22 + r.speed * 30;
+          const currSin = Math.sin(r.hopPhase);
+          r.x += r.speed;
+
+          // Spawn dust puff on landing
+          if (prevSin * currSin <= 0 && Math.random() < 0.4) {
+            const cy = topH + 12 + idx * laneH + laneH * 0.65;
+            sackState.dust.push({
+              x: r.x * w - 6,
+              y: cy,
+              r: 2 + Math.random() * 2.5,
+              life: 0.8
+            });
+          }
+
+          if (r.x >= 0.88 && !winner) {
+            winner = r.student;
+          }
+        });
+
+        sackState.dust.forEach(d => {
+          d.x -= 0.7;
+          d.y -= 0.25;
+          d.life -= 0.04;
+        });
+        sackState.dust = sackState.dust.filter(d => d.life > 0);
+
+        if (frame % 26 === 0) SoundFX.boing();
+        drawSackRace();
+
+        if (!winner) {
+          animId = requestAnimationFrame(step);
+        } else {
+          isPlaying = false;
+          updatePlayButtonState();
+          triggerWinner(winner);
+        }
+      }
+      animId = requestAnimationFrame(step);
     }
 
     function startBombLoop() {
@@ -3716,14 +4747,22 @@ function doPost(e) {
           genieState.bagTilt = Math.min(2.35, genieState.bagTilt + 0.14);
           genieState.pourTimer++;
           // Release balls rapidly out of the tilted bag
-          if (genieState.pourTimer % 3 === 0) {
-            const nextBall = genieState.balls.find(b => !b.released);
-            if (nextBall) {
-              nextBall.released = true;
-              nextBall.x = 0.56 + (Math.random() - 0.5) * 0.04;
-              nextBall.y = 0.27;
-              nextBall.vx = (Math.random() - 0.5) * 0.022;
-              nextBall.vy = 0.004 + Math.random() * 0.008;
+          const pourStep = genieState.balls.length > 26 ? 2 : 3;
+          const burstCount = genieState.balls.length > 34 ? 2 : 1;
+          if (genieState.pourTimer % pourStep === 0) {
+            let releasedAny = false;
+            for (let k = 0; k < burstCount; k++) {
+              const nextBall = genieState.balls.find(b => !b.released);
+              if (nextBall) {
+                releasedAny = true;
+                nextBall.released = true;
+                nextBall.x = 0.56 + (Math.random() - 0.5) * 0.05;
+                nextBall.y = 0.27;
+                nextBall.vx = (Math.random() - 0.5) * 0.024;
+                nextBall.vy = 0.004 + Math.random() * 0.008;
+              }
+            }
+            if (releasedAny) {
               SoundFX.boing();
             } else {
               genieState.phase = 'bouncing';
@@ -4181,17 +5220,68 @@ function doPost(e) {
     function animateDuckRace() {
       if (animId) cancelAnimationFrame(animId);
       let frameCount = 0;
+      let nextDramaFrame = 110;
 
       function step() {
         frameCount++;
-        duckState.wavePhase += 0.09;
+        duckState.wavePhase += 0.085;
         let winner = null;
 
+        // Track pack leader & average position for thrilling rubber-banding
+        let maxX = 0;
+        let leader = null;
         duckState.racers.forEach(r => {
-          r.boostTimer--;
-          if (r.boostTimer <= 0) {
-            r.speed = 0.0014 + Math.random() * 0.0044;
-            r.boostTimer = 18 + Math.floor(Math.random() * 35);
+          if (r.x > maxX) {
+            maxX = r.x;
+            leader = r;
+          }
+        });
+
+        // Trigger dramatic plot twists (Leader hits whirlpool, or underdogs trigger NITRO!)
+        if (frameCount >= nextDramaFrame && maxX > 0.28 && maxX < 0.8) {
+          nextDramaFrame = frameCount + 85 + Math.floor(Math.random() * 55);
+          const now = performance.now();
+          if (leader && Math.random() < 0.52) {
+            leader.eventType = 'whirlpool';
+            leader.eventTimer = 65;
+            leader.speed = 0.00025;
+            const shortN = leader.student.name.trim().split(/\s+/).slice(-2).join(' ');
+            duckState.commentary = `🌀 ${shortN} gặp xoáy nước khựng lại! Tốp sau đang áp sát!`;
+            duckState.commentaryUntil = now + 2200;
+            SoundFX.slip();
+          } else {
+            const chasers = duckState.racers.filter(r => r !== leader && r.x > maxX - 0.25);
+            const poolChasers = chasers.length > 0 ? chasers : duckState.racers;
+            const hero = poolChasers[Math.floor(Math.random() * poolChasers.length)];
+            if (hero) {
+              hero.eventType = 'nitro';
+              hero.eventTimer = 70;
+              hero.speed = 0.0029 + Math.random() * 0.0009;
+              const shortN = hero.student.name.trim().split(/\s+/).slice(-2).join(' ');
+              duckState.commentary = `⚡ ${shortN} bất ngờ bật TURBO NITRO bứt phá ngoạn mục!`;
+              duckState.commentaryUntil = now + 2200;
+              SoundFX.rocketBoost();
+            }
+          }
+        }
+
+        if (maxX > 0.76 && performance.now() > duckState.commentaryUntil) {
+          duckState.commentary = '🔥 SÁT VẠCH ĐÍCH RỒI! AI SẼ VỀ NHẤT ĐÂY?!';
+          duckState.commentaryUntil = performance.now() + 1400;
+        }
+
+        duckState.racers.forEach(r => {
+          if (r.eventTimer > 0) {
+            r.eventTimer--;
+            if (r.eventTimer === 0) r.eventType = '';
+          } else {
+            r.boostTimer--;
+            if (r.boostTimer <= 0) {
+              // Gentle catch-up boost for trailing ducks so the race stays super close (~7.5-9s total)
+              const trailingBonus = (maxX - r.x) * 0.0038;
+              r.speed = 0.00075 + Math.random() * 0.00175 + trailingBonus;
+              r.boostTimer = 28 + Math.floor(Math.random() * 44);
+            }
           }
           r.x += r.speed;
           if (r.x >= 0.87 && !winner) {
@@ -4199,7 +5289,7 @@ function doPost(e) {
           }
         });
 
-        if (frameCount % 38 === 0) SoundFX.quack();
+        if (frameCount % 55 === 0) SoundFX.quack();
         drawDuckRace();
 
         if (!winner) {
@@ -4220,33 +5310,80 @@ function doPost(e) {
       const count = rocketState.rockets.length;
       const colW = w / Math.max(1, count);
       let frameCount = 0;
+      let nextDramaFrame = 100;
 
       function step() {
         frameCount++;
         let winner = null;
 
-        // Scroll stars downward for speed illusion
+        // Scroll stars downward for space speed illusion
         rocketState.stars.forEach(s => {
-          s.y += s.speed * 4;
+          s.y += s.speed * 3.5;
           if (s.y > h) {
             s.y = 0;
             s.x = Math.random() * w;
           }
         });
 
+        // Find highest rocket (lowest y)
+        let minY = 1;
+        let leader = null;
+        rocketState.rockets.forEach(r => {
+          if (r.y < minY) {
+            minY = r.y;
+            leader = r;
+          }
+        });
+
+        // Dramatic space plot twists: Leader hits gravity/fuel stall OR underdog fires WARP BOOST!
+        if (frameCount >= nextDramaFrame && minY < 0.7 && minY > 0.24) {
+          nextDramaFrame = frameCount + 85 + Math.floor(Math.random() * 55);
+          const now = performance.now();
+          if (leader && Math.random() < 0.5) {
+            leader.eventType = 'stall';
+            leader.eventTimer = 68;
+            leader.vy = 0.0002;
+            const shortN = leader.student.name.trim().split(/\s+/).slice(-2).join(' ');
+            rocketState.commentary = `⚠️ ${shortN} bị nhiễu từ mất đà! Các tên lửa sau đang vượt lên!`;
+            rocketState.commentaryUntil = now + 2200;
+            SoundFX.slip();
+          } else {
+            const chasers = rocketState.rockets.filter(r => r !== leader && r.y < minY + 0.25);
+            const poolChasers = chasers.length > 0 ? chasers : rocketState.rockets;
+            const hero = poolChasers[Math.floor(Math.random() * poolChasers.length)];
+            if (hero) {
+              hero.eventType = 'boost';
+              hero.eventTimer = 72;
+              hero.vy = 0.0026 + Math.random() * 0.0008;
+              const shortN = hero.student.name.trim().split(/\s+/).slice(-2).join(' ');
+              rocketState.commentary = `⚡ ${shortN} kích hoạt SIÊU ĐẨY PLASMA phóng vút lên top đầu!`;
+              rocketState.commentaryUntil = now + 2200;
+              SoundFX.rocketBoost();
+            }
+          }
+        }
+
+        if (minY < 0.26 && performance.now() > rocketState.commentaryUntil) {
+          rocketState.commentary = '🌟 SẮP CHẠM QUỸ ĐẠO RỒI! CÚ LẬT KÈO PHÚT CHÓT!!';
+          rocketState.commentaryUntil = performance.now() + 1400;
+        }
+
         rocketState.rockets.forEach((r, idx) => {
-          if (frameCount % 20 === 0) {
-            r.vy = 0.0018 + Math.random() * 0.0046;
+          if (r.eventTimer > 0) {
+            r.eventTimer--;
+            if (r.eventTimer === 0) r.eventType = '';
+          } else if (frameCount % 26 === 0) {
+            const trailingBonus = (r.y - minY) * 0.0036;
+            r.vy = 0.00065 + Math.random() * 0.0016 + trailingBonus;
           }
           r.y -= r.vy;
 
-          // Spawn exhaust smoke/sparks
-          if (Math.random() < 0.5) {
+          if (Math.random() < (r.eventType === 'boost' ? 0.85 : 0.45)) {
             rocketState.particles.push({
-              x: colW * idx + colW / 2 + (Math.random() - 0.5) * 10,
+              x: (r.nx !== undefined ? r.nx * w : (colW * idx + colW / 2)) + (Math.random() - 0.5) * 8,
               y: r.y * h + 22,
-              size: Math.random() * 3.5 + 1.5,
-              color: Math.random() > 0.4 ? '#fb923c' : '#fde047',
+              size: r.eventType === 'boost' ? (Math.random() * 4 + 2.5) : (Math.random() * 3 + 1.2),
+              color: r.eventType === 'boost' ? '#fde047' : (Math.random() > 0.4 ? '#38bdf8' : '#fb923c'),
               life: 0.9
             });
           }
@@ -4262,7 +5399,7 @@ function doPost(e) {
         });
         rocketState.particles = rocketState.particles.filter(p => p.life > 0);
 
-        if (frameCount % 35 === 0) SoundFX.tick(340 + Math.random() * 140);
+        if (frameCount % 45 === 0) SoundFX.tick(340 + Math.random() * 140);
         drawRocketGame();
 
         if (!winner) {
@@ -4422,7 +5559,9 @@ function doPost(e) {
                 melon: isPlaying ? 'BÁC ĐANG ĐI HÁI...' : (melonState.nearIdx >= 0 ? 'HÁI QUẢ DƯA NÀY!' : 'TỰ ĐỘNG HÁI NGẪU NHIÊN'),
         claw: isPlaying ? 'CÀNG ĐANG GẮP...' : 'TỰ ĐỘNG GẮP NGẪU NHIÊN',
         genie: isPlaying ? 'THẦN ĐÈN ĐANG BỐC...' : 'GỌI THẦN ĐÈN ĐỔ BÓNG!',
-        bomb: isPlaying ? 'BOM ĐANG CHUYỀN...' : 'CHÂM NGÒI BOM!'
+        bomb: isPlaying ? 'BOM ĐANG CHUYỀN...' : 'CHÂM NGÒI BOM!',
+        sack: isPlaying ? 'ĐANG NHẢY BAO BỐ...' : 'XUẤT PHÁT NHẢY BAO BỐ!',
+        goat: isPlaying ? 'ĐANG MÒ MẪM BẮT DÊ...' : 'BẮT ĐẦU BỊT MẮT BẮT DÊ!'
       };
       lbl.textContent = labels[state.activeGame] || 'BẮT ĐẦU!';
     }
@@ -4463,7 +5602,7 @@ function doPost(e) {
       listEl.innerHTML = '';
       cls.students.forEach((s, idx) => {
         const row = document.createElement('div');
-        row.className = `flex items-center justify-between gap-2 px-3 py-2 rounded-xl border transition ${
+        row.className = `flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border transition ${
           s.called
             ? 'bg-slate-900/35 border-white/5 opacity-60'
             : 'bg-slate-900/70 border-white/10 hover:border-white/25'
@@ -4507,7 +5646,7 @@ function doPost(e) {
         return;
       }
 
-      const gameIcons = { wheel: '🎡', duck: '🦆', rocket: '🚀', gift: '🎁', melon: '🍉', claw: '🧸', genie: '🧞', bomb: '💣' };
+      const gameIcons = { wheel: '🎡', duck: '🦆', rocket: '🚀', gift: '🎁', melon: '🍉', claw: '🧸', genie: '🧞', bomb: '💣', sack: '🏃', goat: '🙈' };
       el.innerHTML = '';
       cls.history.forEach(item => {
         const card = document.createElement('div');
@@ -4541,7 +5680,9 @@ function doPost(e) {
         melon: '🍉 Bác Nông Dân Đi Hái Dưa',
         claw: '🧸 Máy Gắp Thú Bông',
         genie: '🧞 Thần Đèn Bốc Bóng',
-        bomb: '💣 Chuyền Bom Hẹn Giờ'
+        bomb: '💣 Chuyền Bom Hẹn Giờ',
+        sack: '🏃 Hội Thao THPT — Nhảy Bao Bố',
+        goat: '🙈 Bịt Mắt Bắt Dê — Sân Trường THPT'
       };
       document.getElementById('stageBadge').textContent = badges[state.activeGame];
 
@@ -4573,6 +5714,8 @@ function doPost(e) {
           startGenieLoop();
         } else if (state.activeGame === 'bomb') {
           startBombLoop();
+        } else if (state.activeGame === 'goat') {
+          startGoatLoop();
         }
       }
       updatePlayButtonState();
@@ -4592,9 +5735,10 @@ function doPost(e) {
       });
 
       const soundBtn = document.getElementById('soundToggleBtn');
+      soundBtn.title = state.soundEnabled ? 'Âm thanh: Đang bật (Bấm để tắt)' : 'Âm thanh: Đang tắt (Bấm để bật)';
       soundBtn.innerHTML = state.soundEnabled
-        ? `<i data-lucide="volume-2" class="w-4 h-4 text-emerald-400"></i><span>Âm thanh: Bật</span>`
-        : `<i data-lucide="volume-x" class="w-4 h-4 text-rose-400"></i><span>Âm thanh: Tắt</span>`;
+        ? `<i data-lucide="volume-2" class="w-4 h-4 text-emerald-400"></i>`
+        : `<i data-lucide="volume-x" class="w-4 h-4 text-rose-400"></i>`;
       lucide.createIcons();
     }
 
@@ -4895,10 +6039,10 @@ function doPost(e) {
       const btn = document.getElementById('presentModeBtn');
       if (enable) {
         document.body.classList.add('present-full');
-        btn.innerHTML = `<i data-lucide="minimize-2" class="w-4 h-4"></i><span>Thoát chiếu lớn</span>`;
+        btn.innerHTML = `<i data-lucide="minimize-2" class="w-4 h-4"></i>`;
       } else {
         document.body.classList.remove('present-full');
-        btn.innerHTML = `<i data-lucide="maximize-2" class="w-4 h-4"></i><span>Chiếu lớn</span>`;
+        btn.innerHTML = `<i data-lucide="maximize-2" class="w-4 h-4"></i>`;
       }
       lucide.createIcons();
       setTimeout(resizeCanvas, 80);
